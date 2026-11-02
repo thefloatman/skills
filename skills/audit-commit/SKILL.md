@@ -1,0 +1,37 @@
+---
+name: audit-commit
+description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session. Use for /floatman:audit-commit.
+disable-model-invocation: true
+---
+
+# Audit commit
+
+Commit the staged changes. You write only the human text; a script supplies the audit
+trailers from real session data. Never type trailer values yourself.
+
+## Steps
+
+1. Run `git status` and `git diff --staged`.
+   - Nothing staged: ask the user what to stage. Never run `git add -A` or `git add .` on your own.
+2. Write the message to a file in your scratchpad directory (not the repo):
+   - Title: imperative, max 50 characters.
+   - Blank line, then a body: what changed and why, wrapped at 72 columns.
+   - No trailers, no `Co-authored-by` line.
+3. Get the trailer args (`scripts/` sits next to this SKILL.md, in the skill's base directory):
+   ```bash
+   python3 <skill base directory>/scripts/trailers.py
+   ```
+   It prints one `--trailer '...'` arg per line. Report any `warning:` lines to the user.
+4. Commit, passing the printed args unchanged:
+   ```bash
+   git commit -F <msgfile> --trailer '...' --trailer '...'
+   ```
+   Let pre-commit hooks run. Never use `--no-verify`. If a hook fails, fix the cause,
+   re-stage, and commit again (new commit, not `--amend`).
+5. Run `git log -1 --format=%B` and end your reply with that exact output in this fence:
+
+   ````
+   ```git-commit-block
+   <message>
+   ```
+   ````

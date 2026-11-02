@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "floatman",
+  "description": "thefloatman's personal Claude Code skills.",
+  "owner": {
+    "name": "thefloatman"
+  },
+  "plugins": [
+    {
+      "name": "floatman",
+      "description": "Personal skills by thefloatman.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
