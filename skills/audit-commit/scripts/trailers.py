@@ -57,7 +57,7 @@ def build_trailers(env: dict) -> list[tuple[str, str]]:
     if tools:
         trailers.append(("AI-Tools-Invoked", ", ".join(tools)))
     if transcript:
-        trailers.append(("AI-Tool-Logs", str(transcript)))
+        trailers.append(("AI-Tool-Logs", transcript.name))  # file name only, no local path
 
     missing = {"AI-Model", "AI-Execution-ID", "AI-Effort", "AI-Tools-Invoked", "AI-Tool-Logs"}
     for key in sorted(missing - {k for k, _ in trailers}):
