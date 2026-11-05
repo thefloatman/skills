@@ -1,10 +1,10 @@
 ---
-name: audit-commit
-description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session. Use for /floatman:audit-commit.
+name: commit
+description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session. Use for /floatman:commit.
 disable-model-invocation: true
 ---
 
-# Audit commit
+# Commit
 
 Commit the staged changes. You write only the human text; a script supplies the audit
 trailers from real session data. Never type trailer values yourself.
