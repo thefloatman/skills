@@ -1,46 +1,45 @@
 ---
 name: ticket-ship
-description: Ticket workflow step 5 - land an approved git-bug ticket on main as one commit per session, close the ticket and push, each only after the user says yes. Use for /floatman:ticket-ship or after ticket-review approves. Do not use for a normal "commit this" request outside the ticket workflow - use /floatman:commit for that.
+description: Ticket workflow step 5 - squash an approved git-bug ticket branch into one commit on main, close the ticket and push, each only after the user says yes. Use for /floatman:ticket-ship or after ticket-review approves. Do not use for a normal "commit this" request outside the ticket workflow - use /floatman:commit for that.
 ---
 
 # Ticket ship
 
 Commands and identity switching: [../ticket-pick/reference/git-bug.md](../ticket-pick/reference/git-bug.md).
 
-**Input:** ticket branch, uncommitted changes approved by ticket-review.
-**Leaves:** on full ship - one new commit on `main` (checked out, linear history, no merge commit),
-ticket branch deleted, ticket closed without `in-progress`, git-bug pushed.
-On "Commit on branch" - one commit on the ticket branch, ticket still `in-progress`.
+**Input:** ticket branch with its ticket-implement commits, approved by ticket-review, clean tree.
+**Leaves:** on ship - one new commit on `main` (checked out, linear history, no merge commit) holding
+all the branch's commits squashed, ticket branch deleted, ticket closed without `in-progress`,
+git-bug pushed. On "Stop" - branch and its commits untouched, ticket still `in-progress`.
 
-Rule: one commit per ticket per session. Never squash commits from earlier sessions together,
-and never create merge commits.
+Rule: one commit on `main` per ticket. Never create merge commits.
 
-Never commit, close or push without the user's explicit yes. Never run `git commit` yourself:
-commits go through `/floatman:commit`, which only the user can start.
+Never commit to `main`, close or push without the user's explicit yes. Never run `git commit` on
+`main` yourself: that commit goes through `/floatman:commit`, which only the user can start.
 
 ## Steps
 
-1. Show the proposed commit message (title max 50 chars, body says what and why, references the
-   ticket ID) and `git diff --stat`.
-2. Ask with AskUserQuestion: "Commit to main", "Commit on branch", "Edit message", "Stop".
+1. Tree not clean (`git status --porcelain`): stop and show it. Never stash or discard.
+2. Show `git log --oneline main..<branch>`, `git diff --stat main...<branch>` and the proposed
+   commit message (title max 50 chars, body says what and why across all branch commits,
+   references the ticket ID).
+3. Ask with AskUserQuestion: "Squash to main", "Edit message", "Stop".
    - Edit message: ask what to change, show it again, ask again.
-   - Stop: leave everything as is.
-   - Commit on branch (pause the ticket): stage only the ticket's files, ask the user to run
-     `/floatman:commit`, and stop after the commit.
-3. Commit to main. Count earlier session commits: `git rev-list --count main..<branch>`.
-   - **0** (usual case): take the uncommitted changes to main with `git switch main`, then
-     `git pull --ff-only`. Either refuses because of conflicting changes: stop, show the error,
-     ask the user. Do not stash, reset or force on your own.
-   - **1 or more:** stage the ticket's files and ask the user to run `/floatman:commit` on the branch.
-     Then `git rebase main`, then `git switch main && git pull --ff-only && git merge --ff-only <branch>`.
-     Rebase conflicts: stop, show `git diff --name-only --diff-filter=U`, ask the user.
-4. In the **0** case: stage only the files the ticket changed (never `git add -A` or `git add .`),
-   ask the user to run `/floatman:commit` on `main`, and wait until `git log -1` shows the commit.
-5. Run the repo's tests for the changed components on `main`. Fail: stop and show the output.
-6. Delete the ticket branch with `git branch -d <branch>` (never `-D`). Refused: leave it and say so.
-7. As the Claude identity: `GB bug label rm <id> in-progress`,
+   - Stop (pause the ticket): leave everything as is.
+4. Squash to main:
+   1. `git switch main && git pull --ff-only` (skip the pull if no remote).
+   2. `git switch <branch> && git rebase main`, so the branch tree equals what lands on `main`.
+      Conflicts: stop, show `git diff --name-only --diff-filter=U`, ask the user.
+   3. `git switch main && git merge --squash <branch>`. This stages the whole ticket.
+   Any step refuses: stop, show the error, ask the user. Do not stash, reset or force on your own.
+5. Ask the user to run `/floatman:commit` on `main` with the message, and wait until `git log -1`
+   shows the commit.
+6. Run the repo's tests for the changed components on `main`. Fail: stop and show the output.
+7. Delete the ticket branch. A squash leaves it unmerged, so `git branch -d` refuses. Only if
+   `git diff --quiet <branch> main` exits 0: `git branch -D <branch>`. Otherwise keep it and say so.
+8. As the Claude identity: `GB bug label rm <id> in-progress`,
    `GB bug comment new <id> -m "Landed on main in <hash>" --non-interactive`, `GB bug status close <id>`.
    Switch identity back.
-8. Remote exists (`git remote`): ask, then `git push <remote> main` and `GB push <remote>`.
+9. Remote exists (`git remote`): ask, then `git push <remote> main` and `GB push <remote>`.
 
-End with: commit hash(es) on main, ticket status, what was pushed.
+End with: commit hash on main, number of branch commits squashed, ticket status, what was pushed.

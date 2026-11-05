@@ -10,7 +10,8 @@ disable-model-invocation: true
 Ticket ID (optional): `$ARGUMENTS`
 
 Runs the floatman ticket skills in order. Each step's own rules apply, including:
-never commit, merge, close or push without the user's explicit yes.
+ticket-implement commits each round on the ticket branch; never commit to `main`, close or
+push without the user's explicit yes.
 
 ## Steps
 
@@ -33,8 +34,8 @@ never commit, merge, close or push without the user's explicit yes.
 3. `ticket-pick` with the chosen ID.
 4. `ticket-plan`. Wait for approval.
 5. `ticket-implement`. Plan turns out wrong: back to step 4 with the reason.
-6. `ticket-review`. `changes requested`: back to step 4 with the feedback.
-7. `ticket-ship`. User picks "Stop" or "Commit on branch": end the loop here with a summary.
+6. `ticket-review` (agent review in Plannotator, then your verdict). `changes requested`: back to step 4 with the feedback.
+7. `ticket-ship`. User picks "Stop": end the loop here with a summary.
 8. Summary in two lines: ticket ID + title, commit hash on main. Ask with AskUserQuestion whether to pick up
    the next ticket. If the conversation is long, suggest `/clear` first, then `/floatman:ticket-loop`.
    Yes without `/clear`: go to step 2 with no ticket ID.

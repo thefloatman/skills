@@ -1,12 +1,12 @@
 ---
 name: ticket-implement
-description: Ticket workflow step 3 - implement the approved ticket plan and run the repo's checks, without committing. Use for /floatman:ticket-implement or right after ticket-plan is approved. Do not use without an approved plan for the current git-bug ticket.
+description: Ticket workflow step 3 - implement the approved ticket plan and run the repo's checks, then commit the result on the ticket branch. Use for /floatman:ticket-implement or right after ticket-plan is approved. Do not use without an approved plan for the current git-bug ticket.
 ---
 
 # Ticket implement
 
 **Input:** ticket branch, plan approved by the user in this conversation.
-**Leaves:** uncommitted changes, checks passing, each acceptance criterion marked met or not met.
+**Leaves:** one new commit on the ticket branch, clean tree, checks passing, each acceptance criterion marked met or not met.
 
 ## Steps
 
@@ -17,8 +17,15 @@ description: Ticket workflow step 3 - implement the approved ticket plan and run
    (see `AGENTS.md`, `Makefile`, `package.json`). Fix failures and run them again.
 4. The plan turns out wrong (missing file, wrong approach, scope change): stop. Say what is wrong
    and go back to ticket-plan with that reason. Do not improvise around it.
-5. Do not commit, stage, push or touch the ticket.
-6. Repo has a `.logs/` session-log convention: add the ticket ID and a one-line summary.
+5. Repo has a `.logs/` session-log convention: add the ticket ID and a one-line summary.
+6. Commit on the ticket branch, so ticket-review sees only this round's changes. Never on `main`.
+   - Stage only the files this round changed (never `git add -A` or `git add .`).
+   - Message in a scratchpad file: title `<id>: <what this round did>`, max 50 chars, and a short
+     body. These commits are squashed by ticket-ship, so keep them brief.
+   - Trailers: `python3 <skill base directory>/../commit/scripts/trailers.py`. Pass its printed
+     `--trailer` args unchanged: `git commit -F <msgfile> --trailer '...'`. Report `warning:` lines.
+   - Let hooks run. Never `--no-verify` or `--amend`. Hook fails: fix the cause, re-stage, commit again.
+7. Do not push or touch the ticket.
 
-End with: files changed, commands run with pass/fail, each acceptance criterion with evidence
+End with: commit hash, files changed, commands run with pass/fail, each acceptance criterion with evidence
 (test name or command output).
