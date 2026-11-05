@@ -21,7 +21,7 @@ never commit, merge, close or push without the user's explicit yes.
 3. `ticket-plan`. Wait for approval.
 4. `ticket-implement`. Plan turns out wrong: back to step 3 with the reason.
 5. `ticket-review`. `changes requested`: back to step 3 with the feedback.
-6. `ticket-ship`. User picks "Stop" or "Commit only": end the loop here with a summary.
-7. Summary in two lines: ticket ID + title, merge hash. Ask with AskUserQuestion whether to pick up
+6. `ticket-ship`. User picks "Stop" or "Commit on branch": end the loop here with a summary.
+7. Summary in two lines: ticket ID + title, commit hash on main. Ask with AskUserQuestion whether to pick up
    the next ticket. If the conversation is long, suggest `/clear` first, then `/floatman:ticket-loop`.
    Yes without `/clear`: go to step 2 with no ticket ID.
