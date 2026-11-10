@@ -14,6 +14,7 @@ Optional: review feedback or a reason the last plan failed.
 ## Steps
 
 1. Get the ticket ID from the branch. Re-read the ticket and its comments if not in context.
+   Ticket has the `design` label and its `product.md` has no `**Design:**` link: run `floatman:design-ticket` first.
 2. Call `EnterPlanMode`. Explore read-only. Do not edit any file except the plan file.
 3. Write the plan with these sections:
    - Goal (ticket ID + title)

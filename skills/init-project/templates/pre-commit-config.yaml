@@ -1,0 +1,30 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+
+  # Each component's tests run when its files change. Add its linters with `files: ^codebase/<component>/`.
+  # - repo: local
+  #   hooks:
+  #     - id: cli-tests
+  #       name: cli tests
+  #       entry: bash -c 'cd codebase/cli && pytest -q'
+  #       language: system
+  #       files: ^codebase/cli/
+  #       pass_filenames: false
+  #     - id: backend-tests
+  #       name: backend tests
+  #       entry: bash -c 'cd codebase/backend && go test ./...'
+  #       language: system
+  #       files: ^codebase/backend/
+  #       pass_filenames: false
+  #     - id: frontend-tests
+  #       name: frontend tests
+  #       entry: bash -c 'cd codebase/frontend && npm test'
+  #       language: system
+  #       files: ^codebase/frontend/
+  #       pass_filenames: false

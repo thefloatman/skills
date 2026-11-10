@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run git-bug with extensions.worktreeconfig hidden: git-bug's Git library rejects that
+# extension, which Claude Code worktrees set. The value is restored afterwards.
+set -u
+
+had=$(git config --get extensions.worktreeconfig || true)
+restore() { [ -n "$had" ] && git config extensions.worktreeconfig "$had"; }
+trap restore INT TERM
+
+[ -n "$had" ] && git config --unset extensions.worktreeconfig
+git-bug "$@"
+rc=$?
+restore
+exit $rc
