@@ -1,11 +1,11 @@
 ---
 name: ticket-review
-description: Ticket workflow step 4 - run an agent code review, post its findings into Plannotator, have the user review the latest ticket commit there and decide whether to ship or go back to planning. Use for /floatman:ticket-review or after ticket-implement. Do not use for general code review or for diffs outside a git-bug ticket branch.
+description: Ticket workflow step 4 - run an agent code review, post its findings into Plannotator, have the user review the latest ticket commit there and decide whether to ship or go back to planning. Use for /floatman:ticket-review or after ticket-implement. Do not use for general code review or for diffs outside a ticket branch.
 ---
 
 # Ticket review
 
-Commands and identity switching: [../ticket-pick/reference/git-bug.md](../ticket-pick/reference/git-bug.md).
+Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
 
 **Input:** ticket branch whose last commit is the latest ticket-implement round.
 Only that commit's code is reviewed: earlier rounds were reviewed already.
@@ -42,9 +42,8 @@ Feedback is saved as a ticket comment. Code is not changed.
    - Approved, no annotations or requested changes: verdict `approved`.
    - Rejected, or any annotation or requested change: verdict `changes requested`.
    - Unclear: ask with AskUserQuestion, options "Approve" and "Request changes".
-8. `changes requested`: as the Claude identity, add the feedback to the ticket with
-   `GB bug comment new <id> -F <file> --non-interactive` (write the feedback to a scratchpad file
-   first, quoted as the user gave it). Switch identity back. Then go to ticket-plan with that feedback.
+8. `changes requested`: as Claude, **comment** the feedback on the ticket (write it to a scratchpad
+   file first, quoted as the user gave it). Then go to ticket-plan with that feedback.
    Do not fix the code directly.
 
 End with the verdict, the number of agent findings posted and, for `changes requested`, the

@@ -1,0 +1,47 @@
+# Ticket operations for the ticket skills
+
+The ticket skills name the operations below. The repo's platform adapter says how to run each one.
+
+## Which platform
+- Repo `AGENTS.md`, section `## Task Tracking`, line `Ticket platform: <name>`.
+- No such line: `git-bug` (repos set up before the line existed).
+- Adapters: `git-bug` -> [git-bug.md](git-bug.md), `jira` -> [jira.md](jira.md).
+  Any other value: say the platform is not supported yet and stop.
+- Read the adapter before the first ticket operation in a session. Its setup steps come first.
+
+## Concepts
+Skills speak in these terms. The adapter maps each one to the platform.
+
+| Concept | Meaning |
+|---|---|
+| ID | The platform's ticket ID, used as-is in branch names, spec folders and commit bodies. |
+| `type:` | Exactly one per ticket: `feature`, `bug`, `refactor`, `test`, `docs`, `chore`. Picks the branch prefix. |
+| `story:` | Exactly one per open ticket: the epic it belongs to. Listed in `AGENTS.md`. |
+| components | Labels from `AGENTS.md`, plus `design` and `adr`. |
+| `in-progress` | Someone works on it. Set by ticket-pick (**start**), cleared by ticket-ship (**close**). |
+| `blocked` | Skip when picking or recommending. |
+| `Depends on <id>` | A line in the body's Technical notes. Portable; ranking reads it from the body. |
+
+## Operations
+
+| Operation | Input | Result |
+|---|---|---|
+| **list-open** | - | Open tickets, oldest first: ID, title, labels, `type:`, `story:`, `in-progress`, `blocked`, created. |
+| **list-closed** | - | Closed tickets, newest first: ID, title, labels, last comment if cheap. |
+| **show** | ID | Title, body, labels, status, `story:`. Not found: say so. |
+| **comments** | ID | All comments, oldest first. |
+| **create** | title, body file, labels, `story:` | New ticket ID. |
+| **edit** | ID, new title and/or body file | Ticket updated. |
+| **comment** | ID, text or file | Comment added. |
+| **label-add** / **label-rm** | ID, labels | Labels changed. |
+| **start** | ID | Ticket marked `in-progress`. |
+| **close** | ID, closing comment | Comment added, `in-progress` cleared, ticket closed. |
+| **sync** | remote | Local ticket data published. No-op for server platforms. |
+
+Every write (create, edit, comment, label-add, label-rm, start, close) runs **as Claude**, the way the
+adapter says, and the user's own identity is restored afterwards, even after an error.
+
+## Branch name
+Repo `AGENTS.md` / `CLAUDE.md` rule wins (e.g. `<type>/<id>-<slug>` from the `type:` label).
+No repo rule: `ticket/<id>-<slug>`. Slug: 2-4 lowercase kebab-case words from the title.
+The ID keeps the platform's case (Jira `PROJ-123`), so the platform can link the branch.

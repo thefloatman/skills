@@ -1,6 +1,6 @@
 # Tech Spec: <Title>
 
-**Ticket:** <git-bug ticket ID>
+**Ticket:** <ticket ID>
 **Status:** Draft | Approved | Shipped
 **Date:** <Month D, YYYY>
 **Authors:** <names>

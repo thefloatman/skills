@@ -7,7 +7,7 @@ AGENTS.md              this file: workflow rules
 docs/DR/               decision records
 docs/specs/            product and tech specs, one folder per ticket
 design/                brand guide, tokens, components (Claude design system source)
-scripts/               repo tooling (scripts/gb: git-bug wrapper)
+scripts/               repo tooling (scripts/gb: git-bug wrapper, git-bug repos only)
 codebase/<component>/  the code; each component has its own AGENTS.md
 .logs/                 Claude session logs (gitignored)
 ```
@@ -15,21 +15,20 @@ codebase/<component>/  the code; each component has its own AGENTS.md
 Components: {{components}}. Build, lint and test commands live in `codebase/<component>/AGENTS.md`.
 Workflow folders stay at the root; code goes only under `codebase/`.
 
-## Task Tracking (git-bug)
-- All tasks live in git-bug. Claude acts as identity `claude` (`claude@anthropic.com`).
-- Run git-bug through `scripts/gb` (same arguments, e.g. `scripts/gb bug`). Plain `git-bug`
-  fails in worktrees: `core.repositoryformatversion does not support extension: worktreeconfig`.
-- Switch identity before creating or editing tickets: `scripts/gb user adopt {{claude_id}}`,
-  then switch back to the user's identity when done: `scripts/gb user adopt {{user_id}}`.
-- List: `scripts/gb bug`. New: `scripts/gb bug new -t ... -m ... --non-interactive`.
+## Task Tracking
+{{ticket_platform_block}}
+
+- All tasks live on the ticket platform above. The floatman ticket skills read the
+  `Ticket platform:` line to pick their adapter.
 - Reference the ticket ID in the commit body.
 - Every ticket has exactly one `type:` label (`type:feature`, `type:bug`, ...), plus component
   labels ({{components}}, `design`, `adr`).
-- Every open ticket has exactly one `story:` label that groups it by epic: {{stories}}.
+- Every open ticket has exactly one `story:` (a label, or the parent epic on Jira) that groups it by epic: {{stories}}.
   New story: add it here first.
 
 ## Branch Naming
-- Format: `<type>/<ticket-id>-<short-slug>`, lowercase, slug is 2–4 kebab-case words.
+- Format: `<type>/<ticket-id>-<short-slug>`, lowercase except the ticket ID (kept as the
+  platform writes it), slug is 2–4 kebab-case words.
 - `<type>` is the ticket's `type:` label:
 
   | type | use for |
@@ -72,15 +71,16 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 
 - Start from `docs/DR/TEMPLATE.md`: metadata, Context, Options (pros/cons), Outcome,
   Consequences.
-- Link related DRs and git-bug tickets in `Related:`. Never rewrite an accepted DR: write a
+- Link related DRs and tickets in `Related:`. Never rewrite an accepted DR: write a
   new one and mark the old one `Superseded by <KIND><NNN>`.
 
 ### Specs (`docs/specs/`)
-- One folder per git-bug ticket: `docs/specs/<ticket-id>-<short-slug>/`, where `<ticket-id>`
-  is the 7-char git-bug ID and the slug matches the branch slug (e.g. `64bcf26-list-jobs/`).
+- One folder per ticket: `docs/specs/<ticket-id>-<short-slug>/`, where `<ticket-id>`
+  is the ticket ID as the platform writes it and the slug matches the branch slug
+  (e.g. `64bcf26-list-jobs/` on git-bug, `PROJ-42-list-jobs/` on Jira).
 - Each folder holds `product.md` (what and why) and/or `tech.md` (how).
 - Start from `docs/specs/TEMPLATE-product.md` and `docs/specs/TEMPLATE-tech.md`.
-- Link the spec folder in the git-bug ticket. Major technology choices go in a DR; the tech
+- Link the spec folder in the ticket. Major technology choices go in a DR; the tech
   spec links it.
 
 ## Design

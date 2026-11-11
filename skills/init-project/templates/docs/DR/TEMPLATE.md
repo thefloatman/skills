@@ -7,7 +7,7 @@
 **Date:** <Month D, YYYY>
 **Authors:** <names>
 **Impacted Teams:** <cli, backend, frontend, design, data>
-**Related:** <other DRs, git-bug ticket IDs>
+**Related:** <other DRs, ticket IDs>
 
 ---
 

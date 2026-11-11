@@ -1,6 +1,6 @@
 ---
 name: design-ticket
-description: Design the screens of a git-bug ticket as static HTML mockups in the repo's design/ folder, on its local design system, then link the approved mockups in the ticket's product spec. Use for /floatman:design-ticket [ticket-id], or from ticket-plan when a ticket has the design label and no linked design. Do not use for tickets without UI changes.
+description: Design the screens of a ticket as static HTML mockups in the repo's design/ folder, on its local design system, then link the approved mockups in the ticket's product spec. Use for /floatman:design-ticket [ticket-id], or from ticket-plan when a ticket has the design label and no linked design. Do not use for tickets without UI changes.
 argument-hint: "[ticket-id]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[ticket-id]"
 
 Ticket ID (optional, else from the branch name): `$ARGUMENTS`
 
-Commands and identity switching: [../ticket-pick/reference/git-bug.md](../ticket-pick/reference/git-bug.md).
+Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
 
 **Input:** a ticket with the `design` label or a UI change, and its spec folder
 `docs/specs/<id>-<slug>/`.
@@ -41,8 +41,7 @@ and on the ticket. No product code changes.
    to the same files and run it again. Only `approved` goes on to step 4.
 4. **Link** after approval:
    - Add `**Design:** design/mockups/<id>-<slug>/` under `**Related:**` in `product.md`.
-   - As the Claude identity: `GB bug comment new <id> -m "Design: design/mockups/<id>-<slug>/" --non-interactive`.
-     Switch identity back.
+   - As Claude: **comment** "Design: design/mockups/<id>-<slug>/" on the ticket.
    - A new reusable component: `design/components/<Name>/README.md` and `preview.html`, its CSS
      moved from `mockup.css` into `design/components/bundle.css`.
    - Stage only the files this skill created or edited. Called from ticket-plan or ticket-implement:

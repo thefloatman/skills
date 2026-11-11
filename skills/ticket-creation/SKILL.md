@@ -1,6 +1,6 @@
 ---
 name: ticket-creation
-description: Create a developer-ready git-bug ticket through a step-by-step interview - user story, duplicate check, Given-When-Then acceptance criteria, dependencies, INVEST check - then file it with the repo's labels, or update or merge a matching ticket. Use for /floatman:ticket-creation [idea]. Do not use to pick or plan a ticket.
+description: Create a developer-ready ticket (git-bug or Jira) through a step-by-step interview - user story, duplicate check, Given-When-Then acceptance criteria, dependencies, INVEST check - then file it with the repo's labels, or update or merge a matching ticket. Use for /floatman:ticket-creation [idea]. Do not use to pick or plan a ticket.
 argument-hint: "[feature or problem]"
 ---
 
@@ -8,9 +8,9 @@ argument-hint: "[feature or problem]"
 
 Idea (optional): `$ARGUMENTS`
 
-Commands and identity switching: [../ticket-pick/reference/git-bug.md](../ticket-pick/reference/git-bug.md).
+Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
 
-**Input:** a git repo with git-bug. Optional one-line idea.
+**Input:** a git repo with a ticket platform. Optional one-line idea.
 **Leaves:** one or more new open tickets, or an updated ticket, or a new ticket plus the merged one
 closed. Each ticket has a `type:` label, a `story:` label and component labels. No code or file changes.
 
@@ -21,16 +21,16 @@ own domain (`README.md`, open tickets); none fits: use the e-commerce example gi
 ## Steps
 
 1. Read the repo's `AGENTS.md` / `CLAUDE.md`: allowed `type:`, `story:` and component labels, and
-   rules for specs or DRs. Its rules override this skill. List open tickets
-   (`GB bug status:open --by creation -f json`) for dependencies.
+   rules for specs or DRs. Its rules override this skill. Find the ticket platform and run its
+   adapter's setup. **list-open** for dependencies.
 2. **Core goal and persona.** No idea given: ask what feature or problem to address. Shape it into
    "As a [persona], I want [action], so that [value]."
    Example: "As a returning shopper, I want to save items to a wishlist, so that I can buy them
    later without searching again."
    A bug instead of a feature: ask for steps, actual and expected behavior instead of a story.
 3. **Duplicate check.** Compare the goal, persona and draft title with all tickets
-   (`GB bug status:open -f json` and `GB bug status:closed -f json`). Same component and an
-   overlapping title or goal first; read the likely ones in full (`GB bug show <id>`, `GB bug comment <id>`).
+   (**list-open** and **list-closed**). Same component and an overlapping title or goal first;
+   read the likely ones in full (**show**, **comments**).
    - No match: say "No similar ticket found" in one line and go on.
    - Match: show up to 3 (ID, title, status, labels, one line on what overlaps and what differs).
      Ask with AskUserQuestion:
@@ -62,18 +62,13 @@ own domain (`README.md`, open tickets); none fits: use the e-commerce example gi
      tickets whose body or comments name `<old>` (they will point at a closed ticket; the user
      decides whether to edit them).
    Ask with AskUserQuestion: "Apply", "Edit", "Stop". Edit: change what the user says, preview again.
-9. **Write** as the Claude identity, then switch back (also after an error). Bodies go to scratchpad files.
-   - New: the file's first line is the title, then a blank line, then the body
-     (`bug new -F` takes the title from line 1 and ignores `-t`):
-     `GB bug new -F <file> --non-interactive`, then `GB bug label new <id> <label> ...`.
+9. **Write** as Claude, per the adapter. Bodies go to scratchpad files.
+   - New: **create** with title, body, labels and story.
      Sub-tickets: create the ones others depend on first, so `Depends on <id>` has real IDs.
-   - Update: `GB bug title edit <id> -t "<title>" --non-interactive` if the title changed;
-     `GB bug comment edit <comment-id> -F <file> --non-interactive` with the `#0` comment ID from
-     `GB bug show <id>`; `GB bug label new <id> <label> ...` for missing labels;
-     `GB bug comment new <id> -m "Updated by ticket-creation: <what changed>" --non-interactive`.
-   - Merge: create the new ticket as in New, then
-     `GB bug comment new <old> -m "Merged into <new>" --non-interactive` and `GB bug status close <old>`.
-10. Do not push. Do not pick the ticket.
+   - Update: **edit** the title (if changed) and body, **label-add** the missing labels, then
+     **comment** "Updated by ticket-creation: <what changed>".
+   - Merge: create the new ticket as in New, then **close** `<old>` with the comment "Merged into <new>".
+10. Do not **sync**. Do not pick the ticket.
 
 ## Body format
 

@@ -1,11 +1,11 @@
 ---
 name: ticket-plan
-description: Ticket workflow step 2 - write an implementation plan for the current git-bug ticket and get it approved in Plannotator via ExitPlanMode. Use for /floatman:ticket-plan, after ticket-pick, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a git-bug ticket branch.
+description: Ticket workflow step 2 - write an implementation plan for the current ticket and get it approved in Plannotator via ExitPlanMode. Use for /floatman:ticket-plan, after ticket-pick, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
 ---
 
 # Ticket plan
 
-Commands: [../ticket-pick/reference/git-bug.md](../ticket-pick/reference/git-bug.md).
+Ticket operations: [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
 
 **Input:** on a ticket branch with an `in-progress` ticket (ID is in the branch name).
 Optional: review feedback or a reason the last plan failed.
