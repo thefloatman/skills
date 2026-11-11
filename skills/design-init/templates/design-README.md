@@ -2,7 +2,7 @@
 
 > *"{{tagline}}"*
 
-Design system: none yet
+Design system: local, in `design/`. View with `python3 design/serve.py --open`.
 
 {{one_liner}}
 

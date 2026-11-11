@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  /* Page chrome for the local design-system view. Generic: content comes from tokens.json,
+     README.md and the /manifest.json that serve.py builds. */
+  body { margin: 0; background: var(--bg-base, #fff); }
+  .ds-bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+    padding: 12px 48px; background: var(--bg-base, #fff); box-shadow: inset 0 -1px 0 var(--border-subtle, #ddd); }
+  .ds-bar nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .ds-bar nav a { border: 0; font-size: 14px; font-weight: 700; }
+  .ds-view { display: flex; flex-direction: column; gap: 64px; }
+  .ds-view[hidden] { display: none; }
+  .ds-home { border: 0; color: var(--fg-1, #111); font-size: 18px; font-weight: 900; }
+  .ds-bar a[aria-current="page"] { color: var(--fg-1, #111); text-decoration: underline; text-decoration-color: var(--highlight, #ffde4a);
+    text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .ds-bar nav a { color: var(--fg-2, #555); }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 48px 96px; display: flex; flex-direction: column; gap: 64px; }
+  section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 72px; }
+  section > h2 { margin: 0; }
+  .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .ds-swatch { border-radius: var(--radius-lg, 12px); overflow: hidden; box-shadow: var(--shadow-inset, inset 0 0 0 1px #ddd); background: var(--bg-raised, #fff); }
+  .ds-swatch-chip { height: 72px; box-shadow: inset 0 -1px 0 var(--border-subtle, #ddd); }
+  .ds-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .ds-meta code { font-size: 12px; color: var(--fg-2, #555); }
+  .ds-usage { color: var(--fg-2, #555); font-size: 12px; line-height: 1.45; }
+  .ds-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; box-shadow: inset 0 -1px 0 var(--border-subtle, #ddd); }
+  .ds-row-label { width: 180px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .ds-frame { width: 100%; border: 0; display: block; background: var(--bg-base, #fff); }
+  .ds-card { background: var(--bg-raised, #fff); border-radius: var(--radius-lg, 12px); box-shadow: var(--shadow-inset, inset 0 0 0 1px #ddd); overflow: hidden; }
+  .ds-card-head { padding: 12px 16px; display: flex; align-items: baseline; gap: 12px; box-shadow: inset 0 -1px 0 var(--border-subtle, #ddd); }
+  .ds-card-head a { font-size: 12px; margin-left: auto; }
+  /* Brand guide (rendered README.md): editorial reading layout with a sticky contents list */
+  /* Contents list: fixed at the far right, follows the scroll, quiet until you reach for it */
+  .ds-toc { position: fixed; top: 72px; scrollbar-width: thin; right: 12px; width: 200px; z-index: 5; display: flex; flex-direction: column; gap: 1px;
+    font-size: 12px; line-height: 1.4; max-height: calc(100vh - 88px); overflow: auto; padding: 12px 8px; border-radius: var(--radius-lg, 12px);
+    background: rgba(250, 247, 241, 0.6); box-shadow: inset 0 0 0 1px rgba(16, 19, 26, 0.05);
+  }
+  /* Faded per link, so the current one can stay fully opaque */
+  .ds-toc a, .ds-toc-label { opacity: 0.55; transition: opacity var(--dur-fast, 180ms) var(--ease-out, ease-out); }
+  .ds-toc a:hover, .ds-toc a:focus-visible { opacity: 1; }
+  .ds-toc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg-2, #555); padding: 0 8px 6px; }
+  .ds-toc a { border: 0; color: var(--fg-2, #555); padding: 3px 8px; border-radius: 6px; }
+  .ds-toc a:hover { background: rgba(16, 19, 26, 0.05); color: var(--fg-1, #111); }
+  .ds-toc a.toc-h2 { font-weight: 700; margin-top: 6px; }
+  .ds-toc a.toc-h3 { padding-left: 18px; }
+  .ds-toc a.current { opacity: 1; color: var(--cobalt-press, #111); background: var(--cobalt-tint, #eee); font-weight: 700; }
+  .ds-readme { max-width: 760px; font-size: 16px; line-height: 1.65; color: var(--fg-1, #111); }
+  .ds-readme > :first-child { margin-top: 0; }
+  .ds-readme h2 { font-size: 28px; margin: 56px 0 12px; padding-top: 24px; border-top: 1px solid var(--border-subtle, #ddd); scroll-margin-top: 80px; }
+  .ds-readme h3 { font-size: 18px; margin: 32px 0 8px; scroll-margin-top: 80px; }
+  .ds-readme p { margin: 0 0 14px; max-width: 68ch; }
+  .ds-readme strong { font-weight: 700; color: var(--fg-1, #111); }
+  .ds-readme em { font-style: italic; }
+  .ds-readme ul, .ds-readme ol { margin: 0 0 16px; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .ds-readme li::marker { color: var(--fg-3, #777); }
+  .ds-readme a { border-bottom: 1px solid currentColor; }
+  /* Inline code: file names and tokens read as chips, not body text */
+  .ds-readme code { font-family: var(--font-mono, monospace); font-size: 0.84em; padding: 1px 6px; border-radius: 6px;
+    background: var(--bg-subtle, #f4f4f4); box-shadow: var(--shadow-inset, inset 0 0 0 1px #ddd); white-space: nowrap; }
+  /* Hard rules: coral underline, distinct from slate links */
+  .ds-readme u { text-decoration: underline; text-decoration-color: var(--coral, #c66); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+  /* The one point per section that matters most: the brand's highlighter */
+  .ds-readme mark { background: linear-gradient(180deg, transparent 12%, var(--highlight, #ffde4a) 12% 90%, transparent 90%); color: var(--ink, #111); padding: 0 0.15em; font-weight: 700; }
+  .ds-readme blockquote { margin: 0 0 16px; padding: 16px 20px; background: var(--bg-sunken, #f3f3f3); border-radius: var(--radius-lg, 12px); }
+  .ds-readme blockquote p { margin: 0 0 8px; } .ds-readme blockquote p:last-child { margin: 0; }
+  .ds-readme > blockquote:first-child { background: none; padding: 0; font-size: 28px; font-weight: 900; font-style: italic; line-height: 1.2; }
+  .ds-readme table { width: 100%; border-collapse: collapse; margin: 4px 0 20px; font-size: 14px; line-height: 1.5; }
+  .ds-readme th { text-align: left; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--fg-2, #555); padding: 8px 12px; border-bottom: 2px solid var(--border-default, #ccc); }
+  .ds-readme td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle, #ddd); vertical-align: top; }
+  .ds-readme td code { white-space: normal; }
+  .ds-readme img { height: 40px; display: block; padding: 8px; border-radius: 8px; background: var(--paper-pure, #fff); box-shadow: var(--shadow-inset, inset 0 0 0 1px #ddd); }
+  /* Assets meant for dark grounds are shown on ink */
+  .ds-readme img[src*="inverse"], .ds-readme img[src*="on-dark"] { background: var(--ink, #111); box-shadow: none; }
+  /* Keep content clear of the fixed list where there is room for it; hide it where there is not */
+  @media (min-width: 1100px) { main, .ds-bar { padding-right: 236px; } }
+  @media (max-width: 1099px) { .ds-toc { display: none; } }
+  .ds-note { padding: 16px; border-radius: var(--radius-md, 8px); background: var(--bg-sunken, #f3f3f3); }
+  @media (max-width: 640px) { main, .ds-bar { padding-left: 16px; padding-right: 16px; } .ds-row-label { width: 120px; } }
+</style>
+</head>
+<body>
+<header class="ds-bar">
+  <a id="ds-name" class="ds-home" href="./" data-page="overview">Design System</a>
+  <nav aria-label="Pages">
+    <a href="./?page=components" data-page="components">Components</a>
+    <a href="./?page=screens" data-page="screens">UI kits &amp; mockups</a>
+  </nav>
+</header>
+<nav id="ds-toc" class="ds-toc" aria-label="On this page"><span class="ds-toc-label">On this page</span></nav>
+<main>
+  <div class="ds-view" data-view="overview">
+    <section id="overview"><div id="ds-cover"></div><article id="ds-readme" class="ds-readme"></article></section>
+    <section id="colors"><h2>Colors</h2><div id="ds-colors" class="ds-grid"></div></section>
+    <section id="type"><h2>Type</h2><div id="ds-type"></div></section>
+    <section id="scales"><h2>Spacing, Radii &amp; Shadows</h2><div id="ds-scales"></div></section>
+  </div>
+  <div class="ds-view" data-view="components" hidden>
+    <section id="components"><h2>Components</h2><div id="ds-components" style="display: flex; flex-direction: column; gap: 32px;"></div></section>
+  </div>
+  <div class="ds-view" data-view="screens" hidden>
+    <section id="ui-kits"><h2>UI Kits</h2><div id="ds-kits" class="ds-grid"></div></section>
+    <section id="mockups"><h2>Mockups</h2><div id="ds-mockups" style="display: flex; flex-direction: column; gap: 12px;"></div></section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const c of children) node.append(c);
+  return node;
+}
+const getJSON = (url) => fetch(url, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
+
+function resolve(byName, raw) {
+  let value = raw && typeof raw === 'object' ? Object.values(raw)[0] : raw;
+  for (let i = 0; i < 5 && /^\{.+\}$/.test(value); i++) value = byName[value.slice(1, -1)] ?? value;
+  return value;
+}
+
+function renderTokens(tokens) {
+  if (tokens.name) { $('ds-name').textContent = tokens.name; document.title = `${tokens.name} — Design System`; }
+  const colors = tokens.color?.tokens ?? [];
+  const byName = Object.fromEntries(colors.map((t) => [t.name, typeof t.value === 'object' ? Object.values(t.value)[0] : t.value]));
+  for (const t of colors) {
+    const value = resolve(byName, t.value);
+    const raw = typeof t.value === 'object' ? Object.values(t.value)[0] : t.value;
+    $('ds-colors').append(el('div', { className: 'ds-swatch' },
+      el('div', { className: 'ds-swatch-chip', style: `background: ${value}` }),
+      el('div', { className: 'ds-meta' }, el('strong', { textContent: t.name }), el('code', { textContent: raw === value ? value : `${raw} → ${value}` }),
+        el('span', { className: 'ds-usage', textContent: t.usage ?? '' }))));
+  }
+  const families = tokens.type?.families ?? {};
+  for (const group of tokens.type?.groups ?? []) {
+    $('ds-type').append(el('h3', { textContent: group.name, style: 'margin: 24px 0 4px;' }));
+    for (const s of group.styles ?? []) {
+      const sample = el('div', { textContent: s.sample ?? 'The quick brown fox' });
+      Object.assign(sample.style, { fontFamily: families[s.family ?? group.family] ?? '', fontSize: s.fontSize, lineHeight: s.lineHeight,
+        fontWeight: s.fontWeight, letterSpacing: s.letterSpacing ?? '', fontStyle: s.fontStyle ?? '', minWidth: 0 });
+      $('ds-type').append(el('div', { className: 'ds-row' },
+        el('div', { className: 'ds-row-label' }, el('strong', { textContent: s.name }),
+          el('code', { textContent: `${s.fontSize} / ${s.lineHeight} / ${s.fontWeight}` }), el('span', { className: 'ds-usage', textContent: s.usage ?? '' })),
+        sample));
+    }
+  }
+  const scales = [['spacing', (v) => `width: ${v}; height: 16px; background: var(--cobalt, #333); border-radius: 2px;`],
+    ['radius', (v) => `width: 64px; height: 64px; border-radius: ${v}; background: var(--bg-sunken, #eee); box-shadow: var(--shadow-inset, inset 0 0 0 1px #ccc);`],
+    ['shadow', (v) => `width: 120px; height: 64px; border-radius: 10px; background: var(--bg-raised, #fff); box-shadow: ${v};`]];
+  for (const [family, style] of scales) {
+    const list = tokens[family]?.tokens ?? [];
+    if (!list.length) continue;
+    $('ds-scales').append(el('h3', { textContent: family[0].toUpperCase() + family.slice(1), style: 'margin: 24px 0 4px;' }));
+    for (const t of list) {
+      $('ds-scales').append(el('div', { className: 'ds-row' },
+        el('div', { className: 'ds-row-label' }, el('strong', { textContent: t.name }), el('code', { textContent: String(t.value) }),
+          el('span', { className: 'ds-usage', textContent: t.usage ?? '' })),
+        el('div', { style: style(t.value) })));
+    }
+  }
+}
+
+function frame(path, height, title) {
+  return el('iframe', { className: 'ds-frame', src: path, title, loading: 'lazy', style: `height: ${height}px` });
+}
+
+function renderManifest(m) {
+  const cover = m.components.find((c) => c.name === 'Cover');
+  if (cover) {
+    // The cover is drawn at a fixed 960px; scale it to the column instead of clipping it
+    const coverWidth = 960, f = frame(cover.path, cover.height, 'Cover');
+    Object.assign(f.style, { width: coverWidth + 'px', transformOrigin: '0 0' });
+    const box = el('div', { className: 'ds-card' }, f);
+    $('ds-cover').append(box);
+    const fit = () => { const s = Math.min(1, box.clientWidth / coverWidth); f.style.transform = `scale(${s})`; box.style.height = cover.height * s + 'px'; };
+    new ResizeObserver(fit).observe(box);
+  }
+  const groups = {};
+  for (const c of m.components) if (c !== cover) (groups[c.group || 'Other'] ??= []).push(c);
+  for (const [group, items] of Object.entries(groups)) {
+    const grid = el('div', { style: 'display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 16px;' });
+    for (const c of items) {
+      grid.append(el('article', { className: 'ds-card' },
+        el('div', { className: 'ds-card-head' }, el('strong', { textContent: c.name }), el('span', { className: 'small', textContent: c.subtitle }),
+          el('a', { href: c.path.replace('preview.html', 'README.md'), textContent: 'Guidelines' })),
+        frame(c.path, c.height, c.name)));
+    }
+    $('ds-components').append(el('div', { style: 'display: flex; flex-direction: column; gap: 12px;' }, el('h3', { textContent: group, style: 'margin: 0;' }), grid));
+  }
+  for (const k of m.uiKits) {
+    $('ds-kits').append(el('a', { className: 'file-row', href: k.path, style: 'border: 0; color: inherit;' },
+      el('div', { className: 'file-meta' }, el('span', { className: 'file-name', textContent: k.name }), el('span', { className: 'file-sub', textContent: k.subtitle }))));
+  }
+  if (!m.mockups.length) $('ds-mockups').append(el('p', { className: 'ds-note', textContent: 'No mockups yet. They appear here when a folder is added under mockups/.' }));
+  for (const mk of m.mockups) {
+    const pages = el('div', { style: 'display: flex; flex-wrap: wrap; gap: 4px 12px;' });
+    for (const p of mk.pages) pages.append(el('a', { href: mk.path + p, textContent: p.replace('.html', ''), style: 'font-size: 13px;' }));
+    const when = new Date(mk.modified * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    $('ds-mockups').append(el('div', { className: 'file-row', style: 'align-items: flex-start;' },
+      el('span', { className: 'chip chip-cobalt', textContent: mk.id, style: 'font-family: var(--font-mono, monospace);' }),
+      el('div', { className: 'file-meta', style: 'gap: 6px;' }, el('a', { href: mk.path, className: 'file-name', textContent: mk.title, style: 'border: 0;' }), pages),
+      el('span', { className: 'micro', textContent: when })));
+  }
+}
+
+// One file, three pages: ?page=components, ?page=screens, else the overview
+const pages = ['overview', 'components', 'screens'];
+const page = pages.includes(new URLSearchParams(location.search).get('page')) ? new URLSearchParams(location.search).get('page') : 'overview';
+const view = document.querySelector(`[data-view="${page}"]`);
+document.querySelectorAll('[data-view]').forEach((v) => { v.hidden = v !== view; });
+document.querySelectorAll('[data-page]').forEach((a) => { if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); });
+
+const loads = [
+  getJSON('tokens.json').then(renderTokens).catch(() => $('ds-colors').append(el('p', { className: 'ds-note', textContent: 'tokens.json not found.' }))),
+  fetch('README.md', { cache: 'no-store' }).then((r) => r.ok ? r.text() : Promise.reject())
+    .then((md) => { if (window.marked) $('ds-readme').innerHTML = marked.parse(md); else $('ds-readme').append(el('pre', { textContent: md })); })
+    .catch(() => {}),
+  getJSON('manifest.json').then(renderManifest).catch(() => {
+    for (const id of ['ds-components', 'ds-kits', 'ds-mockups']) {
+      $(id).append(el('p', { className: 'ds-note', innerHTML: 'Start the server with <code>python3 design/serve.py --open</code> to list components, UI kits and mockups.' }));
+    }
+  }),
+];
+
+// "On this page": the current page's own headings, the one you're reading marked and kept in view
+function buildToc() {
+  const toc = $('ds-toc');
+  const targets = [...view.querySelectorAll('h2, h3')];
+  if (targets.length < 2) { toc.hidden = true; return; }
+  targets.forEach((h, i) => {
+    h.id ||= 'h-' + h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + i;
+    h.style.scrollMarginTop = '80px';
+    toc.append(el('a', { href: '#' + h.id, className: 'toc-' + h.tagName.toLowerCase(), textContent: h.textContent }));
+  });
+  const links = Object.fromEntries([...toc.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+  let current = null, ticking = false;
+  function update() {
+    ticking = false;
+    let id = targets[0].id;
+    for (const t of targets) if (t.getBoundingClientRect().top <= 96) id = t.id;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = targets[targets.length - 1].id;
+    if (id === current) return;
+    links[current]?.classList.remove('current');
+    current = id;
+    links[id].classList.add('current');
+    toc.scrollTo({ top: links[id].offsetTop - toc.clientHeight / 2 + links[id].offsetHeight / 2, behavior: 'smooth' });
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+Promise.allSettled(loads).then(() => {
+  buildToc();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+</script>
+</body>
+</html>

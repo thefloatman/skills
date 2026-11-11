@@ -55,7 +55,7 @@ Workflow folders live at the root; code lives only under `codebase/`.
      for components without one. An existing root `AGENTS.md` that only describes one component
      moves to that component.
    - Root `AGENTS.md` from `templates/AGENTS.md`, placeholders filled (`{{project}}`,
-     `{{components}}`, `{{stories}}`; `{{design_system}}` is `none yet` until design-init runs).
+     `{{components}}`, `{{stories}}`).
      Root `AGENTS.md` exists: add the missing sections only, then show the diff.
    - `.gitignore`: append `.logs/` if missing.
    - `.pre-commit-config.yaml`: only if missing, from `templates/pre-commit-config.yaml`.

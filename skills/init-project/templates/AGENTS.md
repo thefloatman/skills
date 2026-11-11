@@ -85,8 +85,8 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 
 ## Design
 - `design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.
-- Design system: {{design_system}}
+- Design system: `design/` (local). View: `python3 design/serve.py --open` (design-system page and mockup list).
+  Mockups: `design/mockups/<ticket-id>-<slug>/`. Never upload designs to Claude.
 - Set up `design/` with `/floatman:design-init`. UI tickets get their screens designed with
   `floatman:design-ticket` before planning; the approved design is linked as `**Design:**` in
   the ticket's `product.md`.
-- Sync `design/components` with the Claude design system through `/design-sync`.

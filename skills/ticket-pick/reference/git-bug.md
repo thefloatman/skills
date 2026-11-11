@@ -7,14 +7,18 @@
 | Action | New CLI | Old CLI |
 |---|---|---|
 | List open, oldest first, JSON | `GB bug status:open --by creation -f json` | `GB ls status:open sort:creation-asc` |
+| New ticket (file: title, blank line, body) | `GB bug new -F <file> --non-interactive` | `GB add -F <file>` |
 | Show ticket | `GB bug show <id>` | `GB show <id>` |
 | One field | `GB bug show <id> --field labels` | `GB show <id> --field labels` |
 | Comments | `GB bug comment <id>` | in `GB show <id>` |
+| Edit title | `GB bug title edit <id> -t "..." --non-interactive` | `GB title edit <id> -t "..."` |
+| Edit body (`#0` comment ID from show) | `GB bug comment edit <comment-id> -F <file> --non-interactive` | `GB comment edit <comment-id> -F <file>` |
 | Add comment | `GB bug comment new <id> -m "..." --non-interactive` | `GB comment add <id> -m "..."` |
 | Add label | `GB bug label new <id> in-progress` | `GB label add <id> in-progress` |
 | Remove label | `GB bug label rm <id> in-progress` | `GB label rm <id> in-progress` |
 | Close | `GB bug status close <id>` | `GB status close <id>` |
 | Push | `GB push <remote>` | `GB push <remote>` |
+| Push, SSH auth fails | `git push <remote> 'refs/bugs/*:refs/bugs/*' 'refs/identities/*:refs/identities/*'` | same |
 
 JSON list: each item has `human_id`, `title`, `status`, `labels`, `create_time.timestamp`.
 

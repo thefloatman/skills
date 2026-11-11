@@ -43,5 +43,7 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
    `GB bug comment new <id> -m "Landed on main in <hash>" --non-interactive`, `GB bug status close <id>`.
    Switch identity back.
 10. Remote exists (`git remote`): ask, then `git push <remote> main` and `GB push <remote>`.
+    `GB push` fails on SSH auth (its own SSH client can't use the key agent): push the same refs
+    with git, never forced: `git push <remote> 'refs/bugs/*:refs/bugs/*' 'refs/identities/*:refs/identities/*'`.
 
 End with: commit hash on main, number of branch commits squashed, ticket status, what was pushed.

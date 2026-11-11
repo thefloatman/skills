@@ -1,0 +1,29 @@
+---
+name: flow
+description: One entry point from idea to shipped ticket - turn "I want to fix X" into a git-bug ticket, or recommend one when there is no idea, then run the ticket loop on it. Use for /floatman:flow [idea | ticket-id | filter].
+argument-hint: "[idea | ticket-id | filter]"
+disable-model-invocation: true
+---
+
+# Flow
+
+Request (optional): `$ARGUMENTS`
+
+Routes the request to the floatman ticket skills, then runs the loop. Each skill's own rules apply.
+
+## Steps
+
+1. Same check as ticket-loop step 1: a ticket branch whose ticket has `in-progress`, or uncommitted
+   changes: ask whether to resume that ticket (go to step 3 with its ID) or stop. Never start a second ticket.
+2. Choose the ticket from `$ARGUMENTS`:
+   - A ticket ID (`GB bug show <id>` finds it): use it.
+   - Empty, a request for advice ("I don't know, recommend me", "what next?") or a filter
+     ("any backend ticket"): `ticket-recommend`, with the filter if there is one.
+   - Work to do ("I want to fix X", "add Y"): `ticket-creation` with it as the idea.
+     It created several tickets: ask which one to start, default the one the others depend on.
+     It updated or merged into a ticket: use that ticket's ID.
+   - Unclear whether it is an idea or a filter: ask with AskUserQuestion, "Create a ticket" or
+     "Recommend from existing".
+   No ticket chosen or created (user stopped): stop.
+3. Run the loop: read [../ticket-loop/SKILL.md](../ticket-loop/SKILL.md) and follow it from step 3
+   with the chosen ID (ticket-loop cannot be invoked as a skill).
