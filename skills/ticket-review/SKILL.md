@@ -19,8 +19,8 @@ Feedback is saved as a ticket comment. Code is not changed.
 2. Scope: only code. `<code>` is the code folder the repo's `AGENTS.md` names (e.g. `codebase/`);
    none named: the whole repo. Docs, specs, DRs and design files are not reviewed here: ticket-plan had them approved.
    `git show HEAD --stat -- <code>` is empty: say "No code changes in this commit; nothing to review",
-   skip steps 3-6 and ask the verdict with AskUserQuestion ("Approve", "Request changes");
-   Request changes goes to step 8.
+   skip steps 3-7 and ask the verdict with AskUserQuestion ("Approve", "Request changes");
+   Request changes goes to step 9.
 3. Agent review of the last commit, code only (`git show HEAD -- <code>`). Do not change code.
    - `ponytail:ponytail-review` is in your available skills: invoke it on that diff.
    - Otherwise: invoke the `code-review` skill on it, without `--fix` or `--comment`.
@@ -33,16 +33,18 @@ Feedback is saved as a ticket comment. Code is not changed.
    `git show HEAD --format= -- <code> | PLANNOTATOR_PORT=<port> plannotator review --patch-file -`.
 5. Findings exist: post them into the open session.
    `curl -s -w '%{http_code}' --retry 10 --retry-connrefused --retry-delay 1 http://localhost:<port>/api/external-annotations -H 'Content-Type: application/json' -d @<scratchpad>/review-annotations.json`
-   - `201`: tell the user in one line "N agent findings are in Plannotator; delete the ones you
-     disagree with."
+   - `201`: the Inbox message (step 6) says "N agent findings are in Plannotator; delete the ones
+     you disagree with."
    - Anything else: print the findings in chat, one line each (`path:line severity: problem`), and go on.
-6. Wait for the background review to finish and read its output. Closed without feedback (output
+6. Send `http://localhost:<port>/` to the Plannotator Inbox, as
+   [doc-review](../doc-review/SKILL.md) step 3 does: what to review (ticket, commit), and the findings line.
+7. Wait for the background review to finish and read its output. Closed without feedback (output
    "Review session closed without feedback." or empty): stop. Closing is not approval.
-7. Decide:
+8. Decide:
    - Approved, no annotations or requested changes: verdict `approved`.
    - Rejected, or any annotation or requested change: verdict `changes requested`.
    - Unclear: ask with AskUserQuestion, options "Approve" and "Request changes".
-8. `changes requested`: as Claude, **comment** the feedback on the ticket (write it to a scratchpad
+9. `changes requested`: as Claude, **comment** the feedback on the ticket (write it to a scratchpad
    file first, quoted as the user gave it). Then go to ticket-plan with that feedback.
    Do not fix the code directly.
 

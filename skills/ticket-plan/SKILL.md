@@ -33,7 +33,8 @@ Optional: review feedback or a reason the last plan failed.
    - Risks
    - Out of scope
    - If this is a revision: "Feedback addressed", one line per earlier comment or annotation.
-5. Call `ExitPlanMode`. Plannotator opens it for the user.
+5. Call `ExitPlanMode`. Plannotator answers with the review's URL: send it to the Plannotator Inbox,
+   as [doc-review](../doc-review/SKILL.md) step 3 does, on the ticket's thread.
 6. Feedback comes back (plan denied): revise to address every annotation, then call `ExitPlanMode` again.
    Never resubmit an unchanged plan.
 7. Approved: stop. Write no code in this skill.
