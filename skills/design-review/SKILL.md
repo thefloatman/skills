@@ -1,34 +1,34 @@
 ---
 name: design-review
-description: Review UI mockups visually - serve the repo's design/ folder on a local web server, open the mockup pages in the browser, and collect the user's verdict. Use for /floatman:design-review [ticket-id | mockup folder], or from design-ticket after mockups are written. Do not use for code review, and never use Plannotator for it.
-argument-hint: "[ticket-id | mockup folder]"
+description: Review a ticket's OpenPencil design in Plannotator - export the page's frames to PNG, put them on one review page, and collect the user's verdict and annotations. Use for /floatman:design-review [ticket-id | page name], or from design-ticket after the page is designed. Do not use for code review.
+argument-hint: "[ticket-id | page name]"
 ---
 
 # Design review
 
 Target (optional, else the ticket ID from the branch name): `$ARGUMENTS`
 
-**Input:** mockups under `design/mockups/<id>-<slug>/` (static HTML linking `design/tokens.css`).
-**Leaves:** a verdict - `approved` or `changes requested` with the user's feedback - and the server stopped.
-Nothing is uploaded; the server listens on 127.0.0.1 only.
+**Input:** a page `Ticket / TICKET<NNN> <id> <slug>` in `design/<name>.op`, OpenPencil running (`op status`).
+**Leaves:** a verdict - `approved` or `changes requested` with the user's feedback. Nothing is uploaded:
+the PNGs stay in the scratchpad and Plannotator runs on 127.0.0.1.
 
 ## Steps
 
-1. **Find the mockups.** A path: use it. A ticket ID (given or from the branch): `design/mockups/<id>-*/`.
-   None found: say so and stop. Show the page list (`index.html` first).
-2. **Serve.** Pick a free port between 20000 and 40000. Start, in the background
-   (`run_in_background: true`, `timeout: 7200000`):
-   `python3 design/serve.py --port <port>` (or, without `design/serve.py`,
-   `python3 -m http.server <port> --bind 127.0.0.1 -d design`).
-   Serve `design/`, not the mockup folder: pages link `../../tokens.css` and the fonts.
-   Wait until `http://127.0.0.1:<port>/` answers. Its start page (`design/index.html`) has three pages: the brand overview, `?page=components`, and `?page=screens` (UI kits and every mockup).
-3. **Open.** `open http://127.0.0.1:<port>/mockups/<folder>/` (macOS; `xdg-open` on Linux). Tell the
-   user the URL in one line, and that the page reloads the files live.
-4. **Verdict.** AskUserQuestion: "Approve", "Request changes", "Stop review".
-   - Request changes: get the feedback (the "Other" text or a follow-up question), quoted as given.
-     Called alone: apply it to the same files, tell the user to reload, and ask again.
+1. **Find the page.** A page name: use it. A ticket ID (given or from the branch): the page whose name
+   contains it. None found, or `op status` fails: say so and stop.
+2. **Export.** Make the page active, then
+   `op export-frames --output-dir <scratchpad>/design-review/TICKET<NNN>/ --format png`.
+   Remove PNGs from an earlier round first, so the review shows only the current frames.
+   Files are named `<NN>-<frame name>.png`: rename each to `<NN>-<kebab-case>.png` (no spaces) so
+   Markdown image links work. Put the active page back afterwards.
+3. **Review page.** Write `<scratchpad>/design-review/TICKET<NNN>/review.md`:
+   - `# TICKET<NNN> design: <title>`, then two or three lines of design notes.
+   - Per frame, in canvas order: `## <frame name>`, then `![<frame name>](<file>.png)`.
+4. **Review.** Run `floatman:doc-review` on `review.md`. Called from ticket-plan with new or changed
+   specs: pass them in the same review, design page last.
+5. **Verdict.**
+   - `changes requested`: called alone, edit the page per the feedback and go to step 2.
      Called from design-ticket: return the feedback to it.
-   - Never treat silence or a closed browser tab as approval.
-5. **Stop the server** (TaskStop on its task) after "Approve" or "Stop review", also after an error.
+   - Never treat a closed review as approval.
 
-End with: verdict, URL reviewed, feedback list (if any).
+End with: verdict, page reviewed, frame count, feedback list (if any).

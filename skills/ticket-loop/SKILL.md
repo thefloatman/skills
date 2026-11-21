@@ -23,7 +23,7 @@ push without the user's explicit yes.
    - Otherwise (empty, or free text such as "any backend ticket"): `ticket-recommend` with
      `$ARGUMENTS` as the filter. No ticket chosen: stop.
 3. `ticket-pick` with the chosen ID.
-4. `ticket-plan`. Wait for approval.
+4. `ticket-plan`: specs, DRs and design approved in Plannotator first, then the plan. Wait for approval.
 5. `ticket-implement`. Plan turns out wrong: back to step 4 with the reason.
 6. `ticket-review` (agent review in Plannotator, then your verdict). `changes requested`: back to step 4 with the feedback.
 7. `ticket-ship`. User picks "Stop": end the loop here with a summary.

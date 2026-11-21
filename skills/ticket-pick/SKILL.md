@@ -28,5 +28,5 @@ Ticket operations (**bold** names), platform choice and adapters: [reference/tic
    Branch already exists: ask whether to reuse it. Else `git switch -c <branch>`.
 7. As Claude: **start** the ticket.
 
-End with: ticket ID + title, labels, branch, a 3-5 line summary of the ticket and its acceptance criteria
+End with: number, ticket ID + title, labels, branch, a 3-5 line summary of the ticket and its acceptance criteria
 (or "no acceptance criteria stated").

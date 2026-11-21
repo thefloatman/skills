@@ -19,7 +19,8 @@ description: Ticket workflow step 3 - implement the approved ticket plan and run
    and go back to ticket-plan with that reason. Do not improvise around it.
 5. Repo has a `.logs/` session-log convention: add the ticket ID and a one-line summary.
 6. Commit on the ticket branch, so ticket-review sees only this round's changes. Never on `main`.
-   - Stage only the files this round changed (never `git add -A` or `git add .`).
+   - Stage only the files this round changed, plus the docs and design ticket-plan approved
+     (never `git add -A` or `git add .`).
    - Message in a scratchpad file: title `<id>: <what this round did>`, max 50 chars, and a short
      body. These commits are squashed by ticket-ship, so keep them brief.
    - Trailers: `python3 <skill base directory>/../commit/scripts/trailers.py`. Pass its printed

@@ -21,6 +21,7 @@ Operations and concepts: [tickets.md](tickets.md). `Ticket platform: git-bug` (o
 | **show** | `GB bug show <id>` | `GB show <id>` |
 | One field | `GB bug show <id> --field labels` | `GB show <id> --field labels` |
 | **comments** | `GB bug comment <id>` | in `GB show <id>` |
+| **next-number** | `GB bug -f json` (all statuses), max of `TICKET(\d+)` at the start of `title`, plus 1 | same, `GB ls` |
 | **create** (file: title, blank line, body) | `GB bug new -F <file> --non-interactive`, then **label-add** | `GB add -F <file>` |
 | **edit** title | `GB bug title edit <id> -t "..." --non-interactive` | `GB title edit <id> -t "..."` |
 | **edit** body (`#0` comment ID from show) | `GB bug comment edit <comment-id> -F <file> --non-interactive` | `GB comment edit <comment-id> -F <file>` |

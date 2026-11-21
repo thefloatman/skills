@@ -1,6 +1,6 @@
 ---
 name: design-ticket
-description: Design the screens of a ticket as static HTML mockups in the repo's design/ folder, on its local design system, then link the approved mockups in the ticket's product spec. Use for /floatman:design-ticket [ticket-id], or from ticket-plan when a ticket has the design label and no linked design. Do not use for tickets without UI changes.
+description: Design the screens of a ticket in the repo's OpenPencil file (design/<name>.op), on its tokens and components, have them approved in Plannotator, then link the page in the ticket's product spec. Use for /floatman:design-ticket [ticket-id], or from ticket-plan when a ticket has the design label and no linked design. Do not use for tickets without UI changes.
 argument-hint: "[ticket-id]"
 ---
 
@@ -11,40 +11,34 @@ Ticket ID (optional, else from the branch name): `$ARGUMENTS`
 Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
 
 **Input:** a ticket with the `design` label or a UI change, and its spec folder
-`docs/specs/<id>-<slug>/`.
-**Leaves:** approved mockups in `design/mockups/<id>-<slug>/`, linked as `**Design:**` in `product.md`
-and on the ticket. No product code changes.
+`docs/specs/TICKET<NNN>-<id>-<slug>/`.
+**Leaves:** an approved page `Ticket / TICKET<NNN> <id> <slug>` in `design/<name>.op`, linked as
+`**Design:**` in `product.md` and on the ticket. No product code changes.
 
-**Local only.** Designs live as files in the repo. Never use the Artifact tool, Claude Design, or
-`/design-sync`, and never upload a design anywhere.
+**Local only.** Designs live in the repo's `.op` file. Never use the Artifact tool, Claude Design, or
+`/design-sync`, and never upload a design anywhere. Plannotator runs on 127.0.0.1, so its review stays local.
 
 ## Steps
 
 1. **Read.** The ticket and its comments, `product.md` (user flows, requirements), `design/README.md`
-   (brand guide), `design/tokens.css`, `design/components/bundle.css`, the previews of the components
-   you will use (`design/components/<Name>/preview.html`) and the surface's `design/ui_kits/<surface>/`.
+   (brand guide, `.op` pages and rules), `design/tokens.json`. Load the `openpencil-skill:openpencil-design` skill.
    - No `product.md`: ask the user for the screens and flows, or stop.
-   - No `design/tokens.css`: tell the user to run `/floatman:design-init` and stop.
-2. **Design.** Write static HTML under `design/mockups/<id>-<slug>/`:
-   - `index.html`: title, two or three lines of design notes, a link to each page.
-   - Every page starts with back links: `Design system` (`../../?page=screens`, the design-system page that lists the mockups) and,
-     on screen pages, `All screens` (`index.html`).
-   - One `<flow>.html` per screen or flow the spec names, all its states on the page (loading, empty,
-     error), web and mobile side by side where both apply (mobile in a 390×844 frame).
-   - Link `../../tokens.css` and `../../components/bundle.css`; use the component classes, not
-     look-alikes. Icons: Lucide `0.469.0` from unpkg, as the UI kits do. Mockup-only styles go in
-     `mockup.css` in the same folder.
-   - Follow the brand guide: voice, casing, colors, what the product is NOT. Real `<button>`, `<label>`,
-     `aria-label` on icon-only buttons; text contrast 4.5:1.
-3. **Review.** Run `floatman:design-review` on `design/mockups/<id>-<slug>/`: it serves the mockups
-   locally, opens them in the browser and asks for a verdict. `changes requested`: apply the feedback
-   to the same files and run it again. Only `approved` goes on to step 4.
+   - No `design/*.op`: tell the user to run `/floatman:design-init` and stop.
+   - `op status` fails: tell the user to start OpenPencil (`op start --file design/<name>.op`) and stop.
+2. **Design.** Read the design with `op read_nodes` and `op get_screenshot`, never by reading the
+   `.op` file. On page `Ticket / TICKET<NNN> <id> <slug>` (create it if missing):
+   - One top-level frame per screen or state the spec names (loading, empty, error), named
+     `<flow> / <state>`. Web and mobile where both apply (mobile 390×844).
+   - Copies of the `Components` page components and the file's token variables, not look-alikes or raw hex.
+   - Follow the brand guide: voice, casing, colors, what the product is NOT. Text contrast 4.5:1.
+3. **Review.** Run `floatman:design-review` on the page. `changes requested`: edit the page per the
+   feedback and run it again. Only `approved` goes on to step 4.
 4. **Link** after approval:
-   - Add `**Design:** design/mockups/<id>-<slug>/` under `**Related:**` in `product.md`.
-   - As Claude: **comment** "Design: design/mockups/<id>-<slug>/" on the ticket.
-   - A new reusable component: `design/components/<Name>/README.md` and `preview.html`, its CSS
-     moved from `mockup.css` into `design/components/bundle.css`.
+   - Add `**Design:** design/<name>.op, page \`Ticket / TICKET<NNN> <id> <slug>\`` under `**Related:**` in `product.md`.
+   - As Claude: **comment** "Design: design/<name>.op, page Ticket / TICKET<NNN> <id> <slug>" on the ticket.
+   - A new reusable component: add it to the `Components` page and say so in `design/README.md`.
+   - Clear the `Scratch` page. Save the file.
    - Stage only the files this skill created or edited. Called from ticket-plan or ticket-implement:
      return to it. Otherwise ask the user to run `/floatman:commit`.
 
-End with: mockup folder, page list, review outcome, files edited, components added.
+End with: page name, frame list, review outcome, files edited, components added.

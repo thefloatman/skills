@@ -17,7 +17,7 @@ Feedback is saved as a ticket comment. Code is not changed.
 1. Uncommitted changes (`git status --porcelain` not empty): stop, ticket-implement must commit first.
    No commits on the branch (`git rev-list --count main..HEAD` is 0): stop and say so.
 2. Scope: only code. `<code>` is the code folder the repo's `AGENTS.md` names (e.g. `codebase/`);
-   none named: the whole repo. Docs, specs, DRs, design files and mockups are not reviewed here.
+   none named: the whole repo. Docs, specs, DRs and design files are not reviewed here: ticket-plan had them approved.
    `git show HEAD --stat -- <code>` is empty: say "No code changes in this commit; nothing to review",
    skip steps 3-6 and ask the verdict with AskUserQuestion ("Approve", "Request changes");
    Request changes goes to step 8.

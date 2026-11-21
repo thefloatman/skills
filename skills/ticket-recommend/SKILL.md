@@ -22,7 +22,7 @@ Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../tic
    1. Not waiting on another open ticket (body/comments name an open ticket ID, or say "depends on"/"after").
    2. Unblocks others (other tickets depend on it; ADR, spec or interface tickets before their implementation).
    3. `type:bug` before other types.
-   4. Same `story:` as the last shipped ticket (newest `Ticket: <id>` in `git log main`), so an epic gets finished.
+   4. Same `story:` as the last shipped ticket (newest `Ticket: TICKET<NNN> (<id>)` or `Ticket: <id>` in `git log main`), so an epic gets finished.
    5. Oldest first.
 4. Ask with AskUserQuestion: the top 3 as options, label `<id> <short title>`, description = one-line
    reason from the ranking. The user can type another ID through "Other".

@@ -20,15 +20,17 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 
 - All tasks live on the ticket platform above. The floatman ticket skills read the
   `Ticket platform:` line to pick their adapter.
-- Reference the ticket ID in the commit body.
+- Every ticket has a running number, like DRs: title `TICKET<NNN> - <component>: <title>`. One
+  counter for the project; next number is the highest `TICKET<NNN>` in any title plus 1, never reused.
+- Reference the ticket in the commit body: `Ticket: TICKET<NNN> (<ticket-id>)`.
 - Every ticket has exactly one `type:` label (`type:feature`, `type:bug`, ...), plus component
   labels ({{components}}, `design`, `adr`).
 - Every open ticket has exactly one `story:` (a label, or the parent epic on Jira) that groups it by epic: {{stories}}.
   New story: add it here first.
 
 ## Branch Naming
-- Format: `<type>/<ticket-id>-<short-slug>`, lowercase except the ticket ID (kept as the
-  platform writes it), slug is 2–4 kebab-case words.
+- Format: `<type>/TICKET<NNN>-<ticket-id>-<short-slug>`, lowercase except `TICKET<NNN>` and the
+  ticket ID (kept as the platform writes it), slug is 2–4 kebab-case words.
 - `<type>` is the ticket's `type:` label:
 
   | type | use for |
@@ -75,9 +77,9 @@ Workflow folders stay at the root; code goes only under `codebase/`.
   new one and mark the old one `Superseded by <KIND><NNN>`.
 
 ### Specs (`docs/specs/`)
-- One folder per ticket: `docs/specs/<ticket-id>-<short-slug>/`, where `<ticket-id>`
+- One folder per ticket: `docs/specs/TICKET<NNN>-<ticket-id>-<short-slug>/`, where `<ticket-id>`
   is the ticket ID as the platform writes it and the slug matches the branch slug
-  (e.g. `64bcf26-list-jobs/` on git-bug, `PROJ-42-list-jobs/` on Jira).
+  (e.g. `TICKET007-64bcf26-list-jobs/` on git-bug, `TICKET007-PROJ-42-list-jobs/` on Jira).
 - Each folder holds `product.md` (what and why) and/or `tech.md` (how).
 - Start from `docs/specs/TEMPLATE-product.md` and `docs/specs/TEMPLATE-tech.md`.
 - Link the spec folder in the ticket. Major technology choices go in a DR; the tech
@@ -85,8 +87,10 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 
 ## Design
 - `design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.
-- Design system: `design/` (local). View: `python3 design/serve.py --open` (design-system page and mockup list).
-  Mockups: `design/mockups/<ticket-id>-<slug>/`. Never upload designs to Claude.
-- Set up `design/` with `/floatman:design-init`. UI tickets get their screens designed with
-  `floatman:design-ticket` before planning; the approved design is linked as `**Design:**` in
-  the ticket's `product.md`.
+- Design source of truth: `design/<name>.op` (OpenPencil) plus `design/tokens.json`. Never upload designs to Claude.
+- Drive OpenPencil with the `op` CLI (the app must be running). Read the design with `op read_nodes` and
+  `op get_screenshot`, never by reading the `.op` file.
+- Set up `design/` with `/floatman:design-init`. UI tickets get their screens designed on a
+  `Ticket / TICKET<NNN> <ticket-id> <slug>` page with `floatman:design-ticket` before planning, reviewed in
+  Plannotator; the approved page is linked as `**Design:**` in the ticket's `product.md`.
+  Clear the `Scratch` page before committing.

@@ -55,7 +55,8 @@ own domain (`README.md`, open tickets); none fits: use the e-commerce example gi
    each with its own story and criteria, and link them with `Depends on <id>` where order matters.
 7. **Labels.** Propose exactly one `type:` label, exactly one `story:` label and the component labels,
    from the repo's lists only. A new story needs a line in `AGENTS.md` first: ask the user.
-8. **Preview.** Title max 70 chars, with a component prefix like the existing tickets (e.g. `CLI: ...`).
+8. **Preview.** Title `TICKET<NNN> - <component>: ...` (component prefix like the existing tickets,
+   e.g. `CLI: ...`), max 70 chars after the number. Preview shows `TICKET<NNN>` as a placeholder.
    - New: title, body and labels for every ticket.
    - Update: old and new title and body side by side, labels to add.
    - Merge: the new ticket, plus "close `<old>` with comment `Merged into <new>`", plus the open
@@ -63,7 +64,8 @@ own domain (`README.md`, open tickets); none fits: use the e-commerce example gi
      decides whether to edit them).
    Ask with AskUserQuestion: "Apply", "Edit", "Stop". Edit: change what the user says, preview again.
 9. **Write** as Claude, per the adapter. Bodies go to scratchpad files.
-   - New: **create** with title, body, labels and story.
+   - New: **next-number**, then **create** with the numbered title, body, labels and story.
+     Several tickets: take a fresh **next-number** before each create, so numbers stay consecutive.
      Sub-tickets: create the ones others depend on first, so `Depends on <id>` has real IDs.
    - Update: **edit** the title (if changed) and body, **label-add** the missing labels, then
      **comment** "Updated by ticket-creation: <what changed>".

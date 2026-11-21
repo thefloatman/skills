@@ -9,23 +9,31 @@ Ticket operations: [../ticket-pick/reference/tickets.md](../ticket-pick/referenc
 
 **Input:** on a ticket branch with an `in-progress` ticket (ID is in the branch name).
 Optional: review feedback or a reason the last plan failed.
-**Leaves:** an approved plan in the conversation. No code changes.
+**Leaves:** approved docs (specs, DRs, design) and an approved plan in the conversation. No code changes.
 
 ## Steps
 
 1. Get the ticket ID from the branch. Re-read the ticket and its comments if not in context.
-   Ticket has the `design` label and its `product.md` has no `**Design:**` link: run `floatman:design-ticket` first.
-2. Call `EnterPlanMode`. Explore read-only. Do not edit any file except the plan file.
-3. Write the plan with these sections:
+2. **Docs first.** Decide which docs the ticket needs, from the repo's `AGENTS.md` (spec folder,
+   DR kinds and templates). Typical: `product.md` for new behavior or UI, `tech.md` for a non-trivial
+   "how", a DR for a major tech, product, design, data or security choice.
+   - Ticket has the `design` label or changes UI, and `product.md` has no `**Design:**` link: run
+     `floatman:design-ticket` first.
+   - Write or update the docs, then run `floatman:doc-review` on all new or changed docs in one
+     review. Loop until `approved`. Never ask doc approval with AskUserQuestion.
+   - No doc needed: say so in one line and go on.
+   - Revision round: re-review only the docs that change.
+3. Call `EnterPlanMode`. Explore read-only. Do not edit any file except the plan file.
+4. Write the plan with these sections:
    - Goal (ticket ID + title)
    - Acceptance criteria. Missing or unclear: ask the user with AskUserQuestion. Never guess scope.
    - Files to change
-   - Approach
+   - Approach (link the approved docs from step 2)
    - Tests
    - Risks
    - Out of scope
    - If this is a revision: "Feedback addressed", one line per earlier comment or annotation.
-4. Call `ExitPlanMode`. Plannotator opens it for the user.
-5. Feedback comes back (plan denied): revise to address every annotation, then call `ExitPlanMode` again.
+5. Call `ExitPlanMode`. Plannotator opens it for the user.
+6. Feedback comes back (plan denied): revise to address every annotation, then call `ExitPlanMode` again.
    Never resubmit an unchanged plan.
-6. Approved: stop. Write no code in this skill.
+7. Approved: stop. Write no code in this skill.

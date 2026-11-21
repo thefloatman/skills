@@ -1,0 +1,35 @@
+---
+name: doc-review
+description: Have the user review docs in Plannotator - specs, decision records, design review pages - and get an approved or changes-requested verdict with their annotations. Use for /floatman:doc-review [files...], or from ticket-plan and design-review. Do not use for code (ticket-review) or for the implementation plan (ExitPlanMode).
+argument-hint: "[files...]"
+---
+
+# Doc review
+
+Files (optional, else the docs this conversation wrote or changed): `$ARGUMENTS`
+
+**Input:** one or more `.md` or `.html` files, e.g. `product.md`, `tech.md`, a DR, a design review page.
+**Leaves:** a verdict - `approved` or `changes requested` with the user's feedback - and the files
+revised until approved. Never ask doc approval with AskUserQuestion: the review is the approval.
+
+## Steps
+
+1. **Files.** None given and none written in this conversation: ask which files, or stop.
+   Order them as the user should read them: product spec, tech spec, DRs, design page.
+2. **Open** all files as one review with one decision:
+   - The `plannotator` tool is available: call it with `action: "annotate"`, `target: [<files>]`,
+     `gate: true`. It returns at once with a session id (`pn-...`). End your turn and wait:
+     the decision arrives as a message naming that id.
+   - Otherwise run in the background (`run_in_background: true`, `timeout: 7200000`):
+     `plannotator annotate <file1> <file2> ... --gate --json --title "<TICKET<NNN>> docs"`.
+     Wait for it to finish, then read the JSON record (`approved`, `feedback`, `annotations`).
+3. **Decide:**
+   - Approved with no notes: verdict `approved`.
+   - Approved with notes: apply the notes, verdict `approved`. Notes that change scope: open the
+     review again.
+   - Annotations or feedback without approval: verdict `changes requested`. Revise the files to
+     address every annotation, then go to step 2. Never reopen unchanged files.
+   - Closed without a decision or empty output: stop and say so. Closing is not approval.
+4. Called from another skill: return the verdict to it.
+
+End with: verdict, files reviewed, rounds, and the feedback list (quoted as given).

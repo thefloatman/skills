@@ -23,7 +23,7 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
 1. Tree not clean (`git status --porcelain`): stop and show it. Never stash or discard.
 2. Show `git log --oneline main..<branch>`, `git diff --stat main...<branch>` and the proposed
    commit message (title max 50 chars, body says what and why across all branch commits,
-   references the ticket ID).
+   ends with `Ticket: TICKET<NNN> (<id>)`).
 3. Ask with AskUserQuestion: "Squash to main", "Edit message", "Stop".
    - Edit message: ask what to change, show it again, ask again.
    - Stop (pause the ticket): leave everything as is.

@@ -37,6 +37,7 @@ Tool names below are the connector's at the time of writing. A name is missing: 
 | **list-closed** | Same, JQL `project = <KEY> AND statusCategory = Done ORDER BY updated DESC`, at most 100. |
 | **show** | `getJiraIssue` with the key. |
 | **comments** | `getJiraIssue`; comments are in `fields.comment`. |
+| **next-number** | `searchJiraIssuesUsingJql`, JQL `project = <KEY> AND summary ~ "TICKET*" ORDER BY created DESC`, field `summary`; max of `TICKET(\d+)` at the start of `summary` over all pages, plus 1. |
 | **create** | `createJiraIssue`: `projectKey`, `issueTypeName`, `summary` (title), `description` (Markdown body), and in additional fields `labels` (the `type:` label, components) and `parent` (the story's epic key). Refused: create without them, then **label-add** and `editJiraIssue` with `parent`. |
 | **edit** | `editJiraIssue`, fields `summary` and/or `description`. |
 | **comment** | `addCommentToJiraIssue`, Markdown body. |

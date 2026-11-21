@@ -15,6 +15,7 @@ Skills speak in these terms. The adapter maps each one to the platform.
 | Concept | Meaning |
 |---|---|
 | ID | The platform's ticket ID, used as-is in branch names, spec folders and commit bodies. |
+| Number | `TICKET<NNN>`: a running number per project, zero-padded to 3 digits, like DR numbers. It starts every title: `TICKET<NNN> - <component>: <title>`. Assigned once at **create**, never reused. Goes before the ID in branch names, spec folders and design pages. |
 | `type:` | Exactly one per ticket: `feature`, `bug`, `refactor`, `test`, `docs`, `chore`. Picks the branch prefix. |
 | `story:` | Exactly one per open ticket: the epic it belongs to. Listed in `AGENTS.md`. |
 | components | Labels from `AGENTS.md`, plus `design` and `adr`. |
@@ -30,7 +31,8 @@ Skills speak in these terms. The adapter maps each one to the platform.
 | **list-closed** | - | Closed tickets, newest first: ID, title, labels, last comment if cheap. |
 | **show** | ID | Title, body, labels, status, `story:`. Not found: say so. |
 | **comments** | ID | All comments, oldest first. |
-| **create** | title, body file, labels, `story:` | New ticket ID. |
+| **next-number** | - | Highest `TICKET(\d{3,})` at the start of any title, open or closed, plus 1 (`TICKET001` when none). Run right before **create**, not at preview. |
+| **create** | title (with its number), body file, labels, `story:` | New ticket ID. |
 | **edit** | ID, new title and/or body file | Ticket updated. |
 | **comment** | ID, text or file | Comment added. |
 | **label-add** / **label-rm** | ID, labels | Labels changed. |
@@ -42,6 +44,12 @@ Every write (create, edit, comment, label-add, label-rm, start, close) runs **as
 adapter says, and the user's own identity is restored afterwards, even after an error.
 
 ## Branch name
-Repo `AGENTS.md` / `CLAUDE.md` rule wins (e.g. `<type>/<id>-<slug>` from the `type:` label).
-No repo rule: `ticket/<id>-<slug>`. Slug: 2-4 lowercase kebab-case words from the title.
+Repo `AGENTS.md` / `CLAUDE.md` rule wins (e.g. `<type>/TICKET<NNN>-<id>-<slug>` from the `type:` label).
+No repo rule: `ticket/TICKET<NNN>-<id>-<slug>`. Slug: 2-4 lowercase kebab-case words from the title.
 The ID keeps the platform's case (Jira `PROJ-123`), so the platform can link the branch.
+The number comes from the ticket's title. A title without one (older tickets): leave it out of
+the name and say so.
+Reading a branch: the ID is the part after `TICKET<NNN>-` (or the first part, for old branches).
+
+## Commit body
+`Ticket: TICKET<NNN> (<id>)`. Older commits say `Ticket: <id>`; readers accept both.

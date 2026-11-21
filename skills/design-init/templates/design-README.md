@@ -2,7 +2,7 @@
 
 > *"{{tagline}}"*
 
-Design system: local, in `design/`. View with `python3 design/serve.py --open`.
+Design system: local, in `design/`. Source of truth: `design/<name>.op` (OpenPencil) plus `design/tokens.json`. Open with `op start --file design/<name>.op`.
 
 {{one_liner}}
 
@@ -48,4 +48,4 @@ Spacing scale and layout grid.
 
 ### Components
 
-Reusable components live in `components/<Name>/`; full screens in `ui_kits/`.
+Reusable components live on the `Components` page of the `.op` file; ticket designs on `Ticket / TICKET<NNN> <id> <slug>` pages. Clear `Scratch` before committing.
