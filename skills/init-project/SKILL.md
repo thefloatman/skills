@@ -71,7 +71,7 @@ Workflow folders live at the root; code lives only under `codebase/`.
 8. **UI project:** invoke `floatman:design-init`.
 9. **End.**
    - Stage only the files this skill created, moved or edited (never `git add -A` or `git add .`).
-   - Ask the user to run `/floatman:commit`.
+   - Run `floatman:commit` (it asks yes or no).
    - git-bug: ticket data is pushed separately: `scripts/gb push <remote>`.
 
 End with: mode (new/existing), components, moved paths, files created, ticket platform and its

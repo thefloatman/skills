@@ -46,11 +46,11 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 - No ticket (tiny change only): `<type>/<short-slug>`.
 
 ## Workflow
-- Tickets go pick → plan → implement → review → ship: `/floatman:ticket-loop`.
+- Tickets go pick → research → plan → implement → review → ship: `/floatman:ticket-loop`.
 
 ## Commits by Claude
 - Claude commits only through `/floatman:commit` (adds AI audit trailers).
-- That skill is user-invoked: Claude stages files, then asks the user to run it.
+- Claude stages files, then runs it; it asks the user yes or no before committing.
 - Never plain `git commit`, never `--no-verify`.
 
 ## Session Logs

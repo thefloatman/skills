@@ -39,6 +39,6 @@ Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../tic
    - A new reusable component: add it to the `Components` page and say so in `design/README.md`.
    - Clear the `Scratch` page. Save the file.
    - Stage only the files this skill created or edited. Called from ticket-plan or ticket-implement:
-     return to it. Otherwise ask the user to run `/floatman:commit`.
+     return to it. Otherwise run `floatman:commit` (it asks yes or no).
 
 End with: page name, frame list, review outcome, files edited, components added.

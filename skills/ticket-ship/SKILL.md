@@ -1,6 +1,6 @@
 ---
 name: ticket-ship
-description: Ticket workflow step 5 - squash an approved ticket branch into one commit on the branch, fast-forward main to it, close the ticket and push, each only after the user says yes. Use for /floatman:ticket-ship or after ticket-review approves. Do not use for a normal "commit this" request outside the ticket workflow - use /floatman:commit for that.
+description: Ticket workflow step 6 - squash an approved ticket branch into one commit on the branch, fast-forward main to it, close the ticket and push, each only after the user says yes. Use for /floatman:ticket-ship or after ticket-review approves. Do not use for a normal "commit this" request outside the ticket workflow - use /floatman:commit for that.
 ---
 
 # Ticket ship
@@ -15,7 +15,7 @@ ticket data synced. On "Stop" - branch and its commits untouched, ticket still `
 Rule: one commit on `main` per ticket. Never create merge commits.
 
 Never commit the squash, merge to `main`, close or push without the user's explicit yes. Never run
-the squash `git commit` yourself: it goes through `/floatman:commit`, which only the user can start.
+the squash `git commit` yourself: it goes through `floatman:commit`.
 Never commit on `main`: `main` only fast-forwards to the squashed branch.
 
 ## Steps
@@ -24,7 +24,8 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
 2. Show `git log --oneline main..<branch>`, `git diff --stat main...<branch>` and the proposed
    commit message (title max 50 chars, body says what and why across all branch commits,
    ends with `Ticket: TICKET<NNN> (<id>)`).
-3. Ask with AskUserQuestion: "Squash to main", "Edit message", "Stop".
+3. Ask "Squash to main", "Edit message", "Stop": in the Plannotator Inbox as a `:::question` when
+   the `plannotator_inbox` tool is available (end your turn and wait), else with AskUserQuestion.
    - Edit message: ask what to change, show it again, ask again.
    - Stop (pause the ticket): leave everything as is.
 4. Squash on the branch:
@@ -34,8 +35,8 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
    3. `git reset --soft main`. This folds the branch commits into staged changes; the old commits
       stay reachable in `git reflog`.
    Any step refuses: stop, show the error, ask the user. Do not stash, hard-reset or force on your own.
-5. Ask the user to run `/floatman:commit` on the branch with the message, and wait until
-   `git log -1` shows the commit and `git rev-list --count main..<branch>` is 1.
+5. Run `floatman:commit` on the branch with the approved message; the "Squash to main" answer is
+   its yes. Check that `git rev-list --count main..<branch>` is 1.
 6. Merge: `git switch main && git merge --ff-only <branch>`. Refused: stop, show the error, ask the user.
 7. Run the repo's tests for the changed components on `main`. Fail: stop and show the output.
 8. Delete the ticket branch with `git branch -d <branch>` (never `-D`). Refused: leave it and say so.

@@ -1,7 +1,6 @@
 ---
 name: commit
-description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session. Use for /floatman:commit.
-disable-model-invocation: true
+description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session, after the user answers yes (in the Plannotator Inbox when available). Use for /floatman:commit, or when another floatman skill or the user asks to commit staged work.
 ---
 
 # Commit
@@ -22,13 +21,23 @@ trailers from real session data. Never type trailer values yourself.
    python3 <skill base directory>/scripts/trailers.py
    ```
    It prints one `--trailer '...'` arg per line. Report any `warning:` lines to the user.
-4. Commit, passing the printed args unchanged:
+4. Ask yes or no before committing: show the message, the `git diff --staged --stat` and any
+   `warning:` lines. Called from a skill that already got the user's yes for this exact message
+   and staged files: skip this step.
+   - The `plannotator_inbox` tool is available: `send_message` on this work's thread (else a new
+     `Commit` thread) with a `:::question` block, choices `Yes` and `No`, no `Recommended:` line.
+     End your turn; the answer comes back as a message.
+   - Otherwise: AskUserQuestion, options "Yes" and "No".
+   - `No` with a note: change what the note says and ask again. `No` without one: stop, leave the
+     changes staged.
+5. `Yes`: run the trailer script again (the tools used changed while asking), then commit,
+   passing its printed args unchanged:
    ```bash
    git commit -F <msgfile> --trailer '...' --trailer '...'
    ```
    Let pre-commit hooks run. Never use `--no-verify`. If a hook fails, fix the cause,
    re-stage, and commit again (new commit, not `--amend`).
-5. Run `git log -1 --format=%B` and end your reply with that exact output in this fence:
+6. Run `git log -1 --format=%B` and end your reply with that exact output in this fence:
 
    ````
    ```git-commit-block

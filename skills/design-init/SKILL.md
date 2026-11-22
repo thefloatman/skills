@@ -33,6 +33,6 @@ installed (`op` CLI).
    - `op save_document filePath=design/<name>.op`.
    Local only: never create the design system in Claude or upload it (no Artifact tool, no `/design-sync`).
 4. **End.** Stage only the files this skill created or edited. Called from init-project: return to
-   it. Otherwise ask the user to run `/floatman:commit`.
+   it. Otherwise run `floatman:commit` (it asks yes or no).
 
 End with: files created, and the open command `op start --file design/<name>.op`.

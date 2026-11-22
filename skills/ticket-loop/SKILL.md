@@ -1,6 +1,6 @@
 ---
 name: ticket-loop
-description: Run the whole ticket workflow - pick, plan, implement, review, ship - one ticket at a time, then offer the next. Use for /floatman:ticket-loop [ticket-id | filter].
+description: Run the whole ticket workflow - pick, research, plan, implement, review, ship - one ticket at a time, then offer the next. Use for /floatman:ticket-loop [ticket-id | filter].
 argument-hint: "[ticket-id | filter]"
 disable-model-invocation: true
 ---
@@ -17,16 +17,19 @@ push without the user's explicit yes.
 
 1. One ticket at a time. If the current branch is a ticket branch whose ticket has `in-progress`,
    or the tree has uncommitted changes: ask whether to resume that ticket (jump to the matching step)
-   or stop. Never start a second ticket.
+   or stop. Never start a second ticket. Resuming before implement without the research file: run
+   step 4 first.
 2. Choose the ticket.
    - `$ARGUMENTS` is a ticket ID: use it.
    - Otherwise (empty, or free text such as "any backend ticket"): `ticket-recommend` with
      `$ARGUMENTS` as the filter. No ticket chosen: stop.
 3. `ticket-pick` with the chosen ID.
-4. `ticket-plan`: specs, DRs and design approved in Plannotator first, then the plan. Wait for approval.
-5. `ticket-implement`. Plan turns out wrong: back to step 4 with the reason.
-6. `ticket-review` (agent review in Plannotator, then your verdict). `changes requested`: back to step 4 with the feedback.
-7. `ticket-ship`. User picks "Stop": end the loop here with a summary.
-8. Summary in two lines: ticket ID + title, commit hash on main. Ask with AskUserQuestion whether to pick up
+4. `ticket-research`: read-only subagents research the ticket; summary in the scratchpad.
+5. `ticket-plan`: specs, DRs and design approved in Plannotator first, then the plan. Wait for approval.
+6. `ticket-implement`. Plan turns out wrong: back to step 5 with the reason.
+7. `ticket-review` (reviewer subagents, fixes until clean, then your verdict in Plannotator).
+   `changes requested`: back to step 5 with the feedback.
+8. `ticket-ship`. User picks "Stop": end the loop here with a summary.
+9. Summary in two lines: ticket ID + title, commit hash on main. Ask with AskUserQuestion whether to pick up
    the next ticket. If the conversation is long, suggest `/clear` first, then `/floatman:ticket-loop`.
    Yes without `/clear`: go to step 2 with no ticket ID.

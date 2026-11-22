@@ -1,6 +1,6 @@
 ---
 name: ticket-plan
-description: Ticket workflow step 2 - write an implementation plan for the current ticket and get it approved in Plannotator via ExitPlanMode. Use for /floatman:ticket-plan, after ticket-pick, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
+description: Ticket workflow step 3 - write an implementation plan for the current ticket and get it approved in Plannotator via ExitPlanMode. Use for /floatman:ticket-plan, after ticket-research, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
 ---
 
 # Ticket plan
@@ -14,6 +14,8 @@ Optional: review feedback or a reason the last plan failed.
 ## Steps
 
 1. Get the ticket ID from the branch. Re-read the ticket and its comments if not in context.
+   Read `<scratchpad>/research/TICKET<NNN>.md`; missing (new session or skipped): run
+   `floatman:ticket-research` first.
 2. **Docs first.** Decide which docs the ticket needs, from the repo's `AGENTS.md` (spec folder,
    DR kinds and templates). Typical: `product.md` for new behavior or UI, `tech.md` for a non-trivial
    "how", a DR for a major tech, product, design, data or security choice.
@@ -23,12 +25,13 @@ Optional: review feedback or a reason the last plan failed.
      review. Loop until `approved`. Never ask doc approval with AskUserQuestion.
    - No doc needed: say so in one line and go on.
    - Revision round: re-review only the docs that change.
-3. Call `EnterPlanMode`. Explore read-only. Do not edit any file except the plan file.
+3. Call `EnterPlanMode`. Start from the research file; explore read-only only its gaps and open
+   questions. Do not edit any file except the plan file.
 4. Write the plan with these sections:
    - Goal (ticket ID + title)
    - Acceptance criteria. Missing or unclear: ask the user with AskUserQuestion. Never guess scope.
    - Files to change
-   - Approach (link the approved docs from step 2)
+   - Approach (link the approved docs from step 2 and the research file)
    - Tests
    - Risks
    - Out of scope
