@@ -17,7 +17,8 @@ commit to `main`, close or push without the user's explicit yes.
 ## Steps
 
 1. One ticket at a time. If the current branch is a ticket branch whose ticket has `in-progress`,
-   or the tree has uncommitted changes: ask whether to resume that ticket (jump to the matching step)
+   or the tree has uncommitted changes: ask, per [ask.md](../commit/reference/ask.md), whether to
+   resume that ticket (jump to the matching step)
    or stop. Never start a second ticket. Stop: tell the user what is open (branch, ticket,
    uncommitted files) and the next steps: finish or commit that work (or ask Claude to resume),
    then run `/floatman:ticket-loop` again. Resuming before implement without the research file: run
@@ -34,8 +35,7 @@ commit to `main`, close or push without the user's explicit yes.
    `changes requested`: back to step 5 with the feedback.
 8. `ticket-ship`. User picks "Stop": end the loop here with a summary.
 9. Summary in two lines: ticket ID + title, commit hash on main. Then ask whether to start the next
-   ticket, in the Plannotator Inbox as a `:::question` when the `plannotator_inbox` tool is available
-   (end your turn and wait), else with AskUserQuestion. Choices: "Clear and continue", "Continue here",
+   ticket, per [ask.md](../commit/reference/ask.md). Choices: "Clear and continue", "Continue here",
    "Stop". Recommended: "Clear and continue" - each ticket should start with fresh context.
    - "Clear and continue": tell the user to run `/clear`, then `/floatman:ticket-loop`, and end the
      loop. Do not start the next ticket in this conversation.

@@ -62,7 +62,7 @@ own domain (`README.md`, open tickets); none fits: use the e-commerce example gi
    - Merge: the new ticket, plus "close `<old>` with comment `Merged into <new>`", plus the open
      tickets whose body or comments name `<old>` (they will point at a closed ticket; the user
      decides whether to edit them).
-   Ask with AskUserQuestion: "Apply", "Edit", "Stop". Edit: change what the user says, preview again.
+   Ask "Apply", "Edit", "Stop", per [ask.md](../commit/reference/ask.md). Edit: change what the user says, preview again.
    Stop: write nothing. Tell the user the draft lives only in this conversation; to file it later,
    ask Claude to apply it here, or run `/floatman:ticket-creation <idea>` again.
 9. **Write** as Claude, per the adapter. Bodies go to scratchpad files.

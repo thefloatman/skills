@@ -28,7 +28,7 @@ Workflow folders live at the root; code lives only under `codebase/`.
 
 ## Steps
 
-1. **Preflight.**
+1. **Preflight.** Yes/no questions in this skill follow [ask.md](../commit/reference/ask.md).
    - Not a git repo: ask yes or no to run `git init`. No: stop. Tell the user to run `git init`
      (or open the repo's root folder), then `/floatman:init-project` again.
    - Tree not clean (`git status --porcelain`): stop and show it. Never stash or discard.
@@ -49,7 +49,7 @@ Workflow folders live at the root; code lives only under `codebase/`.
    - Does the project have a UI? Yes: step 8 runs design-init.
 4. **Existing repo: move code into `codebase/`.** Follow [reference/migrate.md](reference/migrate.md).
    - Show the move list (`git mv <dir> codebase/<dir>`) and every path reference to fix, as `file:line old -> new`.
-   - Ask with AskUserQuestion: "Apply", "Stop". Stop: leave the branch as is and end. Tell the
+   - Ask "Apply", "Stop", per [ask.md](../commit/reference/ask.md). Stop: leave the branch as is and end. Tell the
      user nothing was moved and the next steps: run `/floatman:init-project` again to retry, or
      drop the branch with `git switch main && git branch -d chore/init-project`.
    - Apply: `git mv` per component, then the path edits. Never copy and delete.

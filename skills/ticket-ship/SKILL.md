@@ -24,8 +24,7 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
 2. Show `git log --oneline main..<branch>`, `git diff --stat main...<branch>` and the proposed
    commit message (title max 50 chars, body says what and why across all branch commits,
    ends with `Ticket: TICKET<NNN> (<id>)`).
-3. Ask "Squash to main", "Edit message", "Stop": in the Plannotator Inbox as a `:::question` when
-   the `plannotator_inbox` tool is available (end your turn and wait), else with AskUserQuestion.
+3. Ask "Squash to main", "Edit message", "Stop", per [ask.md](../commit/reference/ask.md).
    - Edit message: ask what to change, show it again, ask again.
    - Stop (pause the ticket): leave everything as is. Tell the user: branch `<branch>` and its
      commits are untouched, the ticket is still `in-progress`. Next steps: to ship later, run

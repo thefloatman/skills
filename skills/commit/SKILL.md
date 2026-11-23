@@ -21,17 +21,12 @@ trailers from real session data. Never type trailer values yourself.
    python3 <skill base directory>/scripts/trailers.py
    ```
    It prints one `--trailer '...'` arg per line. Report any `warning:` lines to the user.
-4. Ask yes or no before committing: show the message, the `git diff --staged --stat` and any
-   `warning:` lines. Called from a skill that already got the user's yes for this exact message
-   and staged files: skip this step.
-   - The `plannotator_inbox` tool is available: `send_message` on this work's thread (else a new
-     `Commit` thread) with a `:::question` block, choices `Yes` and `No`, no `Recommended:` line.
-     End your turn; the answer comes back as a message.
-   - Otherwise: AskUserQuestion, options "Yes" and "No".
-   - `No` with a note: change what the note says and ask again. `No` without one: stop, leave the
-     changes staged, and tell the user what is staged (`git diff --staged --stat`) and the next
-     steps: to commit later, ask Claude to commit (or run `/floatman:commit`); to change the
-     message or files first, say what to change; to leave a file out, `git restore --staged <file>`.
+4. Ask yes or no before committing, per [reference/ask.md](reference/ask.md): show the message,
+   the `git diff --staged --stat` and any `warning:` lines; choices `Yes` and `No`. Called from a
+   skill that already got the user's yes for this exact message and staged files: skip this step.
+   - `No`: the changes stay staged. Next steps: to commit later, ask Claude to commit (or run
+     `/floatman:commit`); to change the message or files, say what to change; to leave a file
+     out, `git restore --staged <file>`.
 5. `Yes`: run the trailer script again (the tools used changed while asking), then commit,
    passing its printed args unchanged:
    ```bash

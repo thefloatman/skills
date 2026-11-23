@@ -15,7 +15,7 @@ Routes the request to the floatman ticket skills, then runs the loop. Each skill
 
 1. Same check as ticket-loop step 1: a ticket branch whose ticket has `in-progress`, or uncommitted
    changes: ask whether to resume that ticket (go to step 3 with its ID) or stop. Never start a second ticket.
-   Stop: tell the user the next steps as ticket-loop step 1 does.
+   Ask per [ask.md](../commit/reference/ask.md). Stop: tell the user the next steps as ticket-loop step 1 does.
 2. Choose the ticket from `$ARGUMENTS`:
    - A ticket ID (**show** finds it, see [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md)): use it.
    - Empty, a request for advice ("I don't know, recommend me", "what next?") or a filter
