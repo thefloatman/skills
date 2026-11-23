@@ -16,11 +16,15 @@ the PNGs stay in the scratchpad and Plannotator runs on 127.0.0.1.
 
 1. **Find the page.** A page name: use it. A ticket ID (given or from the branch): the page whose name
    contains it. None found, or `op status` fails: say so and stop.
-2. **Export.** Make the page active, then
-   `op export-frames --output-dir <scratchpad>/design-review/TICKET<NNN>/ --format png`.
-   Remove PNGs from an earlier round first, so the review shows only the current frames.
-   Files are named `<NN>-<frame name>.png`: rename each to `<NN>-<kebab-case>.png` (no spaces) so
-   Markdown image links work. Put the active page back afterwards.
+2. **Export.** Run each command as its own Bash call, exactly in this shape, so the command
+   safety check can verify it (no `rm` globs, `mv` loops, `$(...)`, `cd … &&` or `;` chains):
+   1. `python3 <skill-dir>/scripts/frames.py clear <dir>`: removes PNGs from an earlier round,
+      so the review shows only the current frames.
+   2. `op export-frames --page <page-id> --output-dir <dir> --format png` (`<page-id>` from `op page list`).
+   3. `python3 <skill-dir>/scripts/frames.py rename <dir>`: `<NN>-<frame name>.png` becomes
+      `<NN>-<kebab-case>.png` (no spaces), so Markdown image links work.
+
+   `<dir>` is `<scratchpad>/design-review/TICKET<NNN>`.
 3. **Review page.** Write `<scratchpad>/design-review/TICKET<NNN>/review.md`:
    - `# TICKET<NNN> design: <title>`, then two or three lines of design notes.
    - Per frame, in canvas order: `## <frame name>`, then `![<frame name>](<file>.png)`.
