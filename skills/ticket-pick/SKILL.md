@@ -18,14 +18,18 @@ Ticket operations (**bold** names), platform choice and adapters: [reference/tic
 1. Read the repo's `AGENTS.md` / `CLAUDE.md`. Its rules override this skill. Find the ticket
    platform and run its adapter's setup.
 2. Choose the ticket:
-   - ID given: use it. Not found: stop. Closed, `in-progress` or `blocked`: ask the user first.
+   - ID given: use it. Not found: stop. Closed, `in-progress` or `blocked`: ask the user yes or no
+     to pick it anyway. No: stop, nothing changed. Tell the user its status and the next steps:
+     pick another with `/floatman:ticket-pick <id>`, or get one with `/floatman:ticket-recommend`.
    - No ID: **list-open**. Take the oldest without `in-progress` or `blocked`.
      None left: tell the user and stop.
 3. Read it in full: **show** and **comments**. Read every doc or file it links.
 4. Tree must be clean (`git status --porcelain` empty). Not clean: stop and show it. Never stash or discard.
 5. Update main: `git switch main && git pull --ff-only` (skip the pull if no remote). Pull fails: stop.
 6. Branch name per the reference. Needs a `type:` label and there is none: ask the user.
-   Branch already exists: ask whether to reuse it. Else `git switch -c <branch>`.
+   Branch already exists: ask yes or no to reuse it. No: stop, the ticket is not started. Tell the
+   user the next steps: rename the old branch (`git branch -m <branch> <branch>-old`), then run
+   `/floatman:ticket-pick <id>` again. Else `git switch -c <branch>`.
 7. As Claude: **start** the ticket.
 
 End with: number, ticket ID + title, labels, branch, a 3-5 line summary of the ticket and its acceptance criteria

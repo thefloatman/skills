@@ -27,7 +27,9 @@ description: Ticket workflow step 4 - implement the approved ticket plan and run
    - Message in a scratchpad file: title `<id>: <what this round did>`, max 50 chars, and a short
      body. These commits are squashed by ticket-ship, so keep them brief.
    - Run `floatman:commit` with that message: it adds the trailers and asks the user yes or no.
-     Never ask the user to type `/floatman:commit`. `No`: stop, changes stay staged.
+     Never ask the user to type `/floatman:commit`. `No`: stop, changes stay staged. Tell the user
+     the next steps: say what to change (Claude fixes it and asks again), or run
+     `/floatman:ticket-loop` later, which finds the ticket and resumes here.
 7. Do not push or touch the ticket.
 
 End with: commit hash, files changed, commands run with pass/fail, each acceptance criterion with evidence

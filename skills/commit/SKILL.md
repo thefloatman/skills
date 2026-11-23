@@ -29,7 +29,9 @@ trailers from real session data. Never type trailer values yourself.
      End your turn; the answer comes back as a message.
    - Otherwise: AskUserQuestion, options "Yes" and "No".
    - `No` with a note: change what the note says and ask again. `No` without one: stop, leave the
-     changes staged.
+     changes staged, and tell the user what is staged (`git diff --staged --stat`) and the next
+     steps: to commit later, ask Claude to commit (or run `/floatman:commit`); to change the
+     message or files first, say what to change; to leave a file out, `git restore --staged <file>`.
 5. `Yes`: run the trailer script again (the tools used changed while asking), then commit,
    passing its printed args unchanged:
    ```bash

@@ -18,7 +18,9 @@ commit to `main`, close or push without the user's explicit yes.
 
 1. One ticket at a time. If the current branch is a ticket branch whose ticket has `in-progress`,
    or the tree has uncommitted changes: ask whether to resume that ticket (jump to the matching step)
-   or stop. Never start a second ticket. Resuming before implement without the research file: run
+   or stop. Never start a second ticket. Stop: tell the user what is open (branch, ticket,
+   uncommitted files) and the next steps: finish or commit that work (or ask Claude to resume),
+   then run `/floatman:ticket-loop` again. Resuming before implement without the research file: run
    step 4 first.
 2. Choose the ticket.
    - `$ARGUMENTS` is a ticket ID: use it.
@@ -38,4 +40,4 @@ commit to `main`, close or push without the user's explicit yes.
    - "Clear and continue": tell the user to run `/clear`, then `/floatman:ticket-loop`, and end the
      loop. Do not start the next ticket in this conversation.
    - "Continue here": go to step 2 with no ticket ID.
-   - "Stop": end the loop.
+   - "Stop": end the loop. Tell the user: when ready, run `/clear`, then `/floatman:ticket-loop`.

@@ -27,7 +27,10 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
 3. Ask "Squash to main", "Edit message", "Stop": in the Plannotator Inbox as a `:::question` when
    the `plannotator_inbox` tool is available (end your turn and wait), else with AskUserQuestion.
    - Edit message: ask what to change, show it again, ask again.
-   - Stop (pause the ticket): leave everything as is.
+   - Stop (pause the ticket): leave everything as is. Tell the user: branch `<branch>` and its
+     commits are untouched, the ticket is still `in-progress`. Next steps: to ship later, run
+     `/floatman:ticket-ship` on that branch (or `/floatman:ticket-loop`, which resumes it); to
+     change the code first, run `/floatman:ticket-plan` with what should change.
 4. Squash on the branch:
    1. `git switch main && git pull --ff-only` (skip the pull if no remote).
    2. `git switch <branch> && git rebase main`.
@@ -41,6 +44,13 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
 7. Run the repo's tests for the changed components on `main`. Fail: stop and show the output.
 8. Delete the ticket branch with `git branch -d <branch>` (never `-D`). Refused: leave it and say so.
 9. As Claude: **close** the ticket with the comment "Landed on main in <hash>".
-10. Remote exists (`git remote`): ask, then `git push <remote> main` and **sync** `<remote>`.
+10. Remote exists (`git remote`): show `git log --oneline <remote>/main..main` and ask "Yes" or
+    "No" to push, the same way as step 3.
+    - Yes: `git push <remote> main`, then **sync** `<remote>`. Push refused: stop, show the error,
+      never force.
+    - No: push nothing. Tell the user `main` is N commits ahead of `<remote>/main` and the ticket
+      data is not synced. Next steps: run `git push <remote> main`, then the platform's **sync**
+      command from the reference (git-bug: `GB push <remote>`, e.g. `scripts/gb push <remote>`),
+      or ask Claude to push.
 
 End with: commit hash on main, number of branch commits squashed, ticket status, what was pushed.

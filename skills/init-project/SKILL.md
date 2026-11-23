@@ -29,9 +29,11 @@ Workflow folders live at the root; code lives only under `codebase/`.
 ## Steps
 
 1. **Preflight.**
-   - Not a git repo: ask whether to run `git init`.
+   - Not a git repo: ask yes or no to run `git init`. No: stop. Tell the user to run `git init`
+     (or open the repo's root folder), then `/floatman:init-project` again.
    - Tree not clean (`git status --porcelain`): stop and show it. Never stash or discard.
-   - Not on `main`: ask whether to start from the current branch.
+   - Not on `main`: ask yes or no to start from the current branch. No: stop. Tell the user to
+     run `git switch main`, then `/floatman:init-project` again.
    - `git switch -c chore/init-project`. Never commit on `main`.
 2. **Detect mode.**
    - Existing: a root folder holds a build manifest (`pyproject.toml`, `package.json`, `go.mod`,
@@ -47,7 +49,9 @@ Workflow folders live at the root; code lives only under `codebase/`.
    - Does the project have a UI? Yes: step 8 runs design-init.
 4. **Existing repo: move code into `codebase/`.** Follow [reference/migrate.md](reference/migrate.md).
    - Show the move list (`git mv <dir> codebase/<dir>`) and every path reference to fix, as `file:line old -> new`.
-   - Ask with AskUserQuestion: "Apply", "Stop". Stop: leave the branch as is and end.
+   - Ask with AskUserQuestion: "Apply", "Stop". Stop: leave the branch as is and end. Tell the
+     user nothing was moved and the next steps: run `/floatman:init-project` again to retry, or
+     drop the branch with `git switch main && git branch -d chore/init-project`.
    - Apply: `git mv` per component, then the path edits. Never copy and delete.
    - Run each component's tests from its new path. Fail: stop and show the output.
 5. **Scaffold.** Never overwrite an existing file. Copy from `templates/`:
@@ -68,6 +72,7 @@ Workflow folders live at the root; code lives only under `codebase/`.
    An existing `AGENTS.md` with a `Ticket platform:` line keeps it; a different choice: show both, ask.
 7. **First decision record.** Ask whether to add `docs/DR/<YYYYMMDD>-ADR001-codebase-layout.md`
    from the DR template: why workflow folders sit at the root and code under `codebase/`.
+   No: skip it. Tell the user they can add it later by copying `docs/DR/TEMPLATE.md`.
 8. **UI project:** invoke `floatman:design-init`.
 9. **End.**
    - Stage only the files this skill created, moved or edited (never `git add -A` or `git add .`).
