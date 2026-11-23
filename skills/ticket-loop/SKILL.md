@@ -10,8 +10,9 @@ disable-model-invocation: true
 Ticket ID (optional): `$ARGUMENTS`
 
 Runs the floatman ticket skills in order. Each step's own rules apply, including:
-ticket-implement commits each round on the ticket branch; never commit to `main`, close or
-push without the user's explicit yes.
+ticket-implement commits each round on the ticket branch. Every commit goes through
+`floatman:commit`, run by you: it asks the user yes or no; never ask the user to type it. Never
+commit to `main`, close or push without the user's explicit yes.
 
 ## Steps
 

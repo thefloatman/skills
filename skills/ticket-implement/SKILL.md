@@ -26,9 +26,8 @@ description: Ticket workflow step 4 - implement the approved ticket plan and run
      (never `git add -A` or `git add .`).
    - Message in a scratchpad file: title `<id>: <what this round did>`, max 50 chars, and a short
      body. These commits are squashed by ticket-ship, so keep them brief.
-   - Trailers: `python3 <skill base directory>/../commit/scripts/trailers.py`. Pass its printed
-     `--trailer` args unchanged: `git commit -F <msgfile> --trailer '...'`. Report `warning:` lines.
-   - Let hooks run. Never `--no-verify` or `--amend`. Hook fails: fix the cause, re-stage, commit again.
+   - Run `floatman:commit` with that message: it adds the trailers and asks the user yes or no.
+     Never ask the user to type `/floatman:commit`. `No`: stop, changes stay staged.
 7. Do not push or touch the ticket.
 
 End with: commit hash, files changed, commands run with pass/fail, each acceptance criterion with evidence
