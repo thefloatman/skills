@@ -30,7 +30,8 @@ never committed: no file in the repo or on the ticket changes.
    dumps. Say "nothing found" rather than guess.
 3. **Merge** into `<scratchpad>/research/TICKET<NNN>.md`, sections: Ticket, Relevant code, Reuse,
    Docs & related tickets, External, Open questions, Risks. Drop duplicates. Mark a claim you did not
-   check `(unverified)`.
+   check `(unverified)`. Then run `floatman:doc-visuals` on the file: it adds an "as is" Mermaid map
+   of the code path the ticket touches under Relevant code.
 4. Called again with a question (revision round): research only that question, one subagent, and
    append a dated section to the same file.
 

@@ -18,9 +18,28 @@ What will be built, in a few sentences.
 Components touched (cli, backend, frontend) and how they change. Major technology choices
 go in a DR; link it here.
 
+<!-- Diagram rules: /floatman:doc-visuals. Real names as labels; mark changed nodes :::changed. -->
+```mermaid
+flowchart LR
+  A[<component>] --> B[<component>]:::changed
+  B --> C[<component>]
+  classDef changed stroke-width:3px
+```
+*<Components touched and how they connect.>*
+
+```mermaid
+sequenceDiagram
+  participant A as <component>
+  participant B as <component>
+  A->>B: <request>
+  B-->>A: <response>
+```
+*<The request or data flow across components.>*
+
 ## Data & API Changes
 
-Schemas, endpoints, file formats, config.
+Schemas, endpoints, file formats, config. Schema change: add an `erDiagram`; state machine:
+a `stateDiagram-v2`.
 
 ## Error Handling
 

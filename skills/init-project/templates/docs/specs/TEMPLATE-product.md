@@ -5,6 +5,7 @@
 **Date:** <Month D, YYYY>
 **Authors:** <names>
 **Related:** <tech spec, DRs, other ticket IDs>
+**Design:** <design/<name>.op, page `Ticket / TICKET<NNN> <id> <slug>`; UI tickets only>
 
 ---
 
@@ -24,6 +25,14 @@ Who uses this and what they want to achieve.
 ## User Flows
 
 Step-by-step flows the user goes through.
+
+<!-- Diagram rules: /floatman:doc-visuals. Screens and states as nodes, user actions as edges. -->
+```mermaid
+flowchart LR
+  A[<screen>] -->|<user action>| B[<screen or state>]
+  B -->|<user action>| C[<result>]
+```
+*<What the flow shows and what to notice.>*
 
 ## Requirements
 

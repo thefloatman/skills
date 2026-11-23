@@ -12,7 +12,8 @@ description: Ticket workflow step 4 - implement the approved ticket plan and run
 
 1. No approved plan in context: stop and run ticket-plan.
 2. Implement exactly the approved plan. Follow the repo's `AGENTS.md` / `CLAUDE.md` style rules.
-   Add or update the tests the plan names. Single writer: you edit the code yourself; never
+   Add or update the tests the plan names. The code changes what a doc's diagram shows: run
+   `floatman:doc-visuals` on that doc. Single writer: you edit the code yourself; never
    delegate edits to a subagent.
 3. **Gates.** Run the repo's format, lint/type check and test commands for the changed components
    (see `AGENTS.md`, `Makefile`, `package.json`). Fix failures and run them again. All green before

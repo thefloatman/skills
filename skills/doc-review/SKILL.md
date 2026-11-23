@@ -16,6 +16,8 @@ revised until approved. Never ask doc approval with AskUserQuestion: the review 
 
 1. **Files.** None given and none written in this conversation: ask which files, or stop.
    Order them as the user should read them: product spec, tech spec, DRs, design page.
+   A spec or DR with no ```` ```mermaid ```` block and no line saying why none fits: run
+   `floatman:doc-visuals` on it first.
 2. **Open** all files as one review with one decision:
    - The `plannotator` tool is available: call it with `action: "annotate"`, `target: [<files>]`,
      `gate: true`. It returns at once with a session id (`pn-...`). Send the link (step 3), then
@@ -29,7 +31,8 @@ revised until approved. Never ask doc approval with AskUserQuestion: the review 
    `Plannotator session ready: <url>` line the CLI prints. With the `plannotator_inbox` tool,
    `send_message`: what to review, the files in reading order, and the URL. One thread per
    ticket: on later rounds `reply_to` that thread. No Inbox tool, or the Inbox is off: give the
-   URL in the chat instead.
+   URL in the chat instead. Browser pane tools (`mcp__Claude_Browser__preview_start`) available:
+   also open the URL there with `preview_start` `{url}`, so the review shows beside the chat.
 4. **Decide:**
    - Approved with no notes: verdict `approved`.
    - Approved with notes: apply the notes, verdict `approved`. Notes that change scope: open the

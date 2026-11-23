@@ -21,8 +21,8 @@ Optional: review feedback or a reason the last plan failed.
    "how", a DR for a major tech, product, design, data or security choice.
    - Ticket has the `design` label or changes UI, and `product.md` has no `**Design:**` link: run
      `floatman:design-ticket` first.
-   - Write or update the docs, then run `floatman:doc-review` on all new or changed docs in one
-     review. Loop until `approved`. Never ask doc approval with AskUserQuestion.
+   - Write or update the docs, run `floatman:doc-visuals` on them, then run `floatman:doc-review`
+     on all new or changed docs in one review. Loop until `approved`. Never ask doc approval with AskUserQuestion.
    - No doc needed: say so in one line and go on.
    - Revision round: re-review only the docs that change.
 3. Call `EnterPlanMode`. Start from the research file; explore read-only only its gaps and open
@@ -31,7 +31,10 @@ Optional: review feedback or a reason the last plan failed.
    - Goal (ticket ID + title)
    - Acceptance criteria. Missing or unclear: ask the user with AskUserQuestion. Never guess scope.
    - Files to change
-   - Approach (link the approved docs from step 2 and the research file)
+   - Approach. Open it with a "to be" Mermaid diagram of the change, drawn per
+     `floatman:doc-visuals`: the files and components it touches and the flow between them. UI
+     ticket: link the design page. Then link the approved docs from step 2 and the research file.
+     Revision round: update the diagram when the approach changes.
    - Tests
    - Risks
    - Out of scope

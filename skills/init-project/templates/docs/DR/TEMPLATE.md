@@ -15,7 +15,16 @@
 
 The problem and the current constraints.
 
+<!-- Diagram rules: /floatman:doc-visuals. Current structure here, chosen structure in Outcome. -->
+```mermaid
+flowchart LR
+  A[<current part>] --> B[<current part>]
+```
+*<The current structure and where it hurts.>*
+
 ## Options
+
+<!-- Options differ in shape: one small diagram per option. -->
 
 ### Option A: <name>
 - Pros:
@@ -28,6 +37,12 @@ The problem and the current constraints.
 ## Outcome
 
 The chosen option and why.
+
+```mermaid
+flowchart LR
+  A[<new part>] --> B[<new part>]
+```
+*<The chosen structure.>*
 
 ## Consequences
 

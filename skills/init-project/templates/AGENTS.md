@@ -59,6 +59,10 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 
 ## Documentation
 
+Docs are for learning the project without the code. Specs, DRs and plans carry at least one
+Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams with
+`/floatman:doc-visuals`.
+
 ### Decision Records (`docs/DR/`)
 - One file per decision, one page, readable in under 10 minutes.
 - File name: `YYYYMMDD-<KIND><NNN>-<short-slug>.md`. `<NNN>` counts up per kind.
@@ -74,7 +78,8 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 - Start from `docs/DR/TEMPLATE.md`: metadata, Context, Options (pros/cons), Outcome,
   Consequences.
 - Link related DRs and tickets in `Related:`. Never rewrite an accepted DR: write a
-  new one and mark the old one `Superseded by <KIND><NNN>`.
+  new one and mark the old one `Superseded by <KIND><NNN>`. Adding a diagram of what the DR
+  already says is not a rewrite.
 
 ### Specs (`docs/specs/`)
 - One folder per ticket: `docs/specs/TICKET<NNN>-<ticket-id>-<short-slug>/`, where `<ticket-id>`
