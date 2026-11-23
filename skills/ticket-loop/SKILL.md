@@ -30,6 +30,11 @@ push without the user's explicit yes.
 7. `ticket-review` (reviewer subagents, fixes until clean, then your verdict in Plannotator).
    `changes requested`: back to step 5 with the feedback.
 8. `ticket-ship`. User picks "Stop": end the loop here with a summary.
-9. Summary in two lines: ticket ID + title, commit hash on main. Ask with AskUserQuestion whether to pick up
-   the next ticket. If the conversation is long, suggest `/clear` first, then `/floatman:ticket-loop`.
-   Yes without `/clear`: go to step 2 with no ticket ID.
+9. Summary in two lines: ticket ID + title, commit hash on main. Then ask whether to start the next
+   ticket, in the Plannotator Inbox as a `:::question` when the `plannotator_inbox` tool is available
+   (end your turn and wait), else with AskUserQuestion. Choices: "Clear and continue", "Continue here",
+   "Stop". Recommended: "Clear and continue" - each ticket should start with fresh context.
+   - "Clear and continue": tell the user to run `/clear`, then `/floatman:ticket-loop`, and end the
+     loop. Do not start the next ticket in this conversation.
+   - "Continue here": go to step 2 with no ticket ID.
+   - "Stop": end the loop.
