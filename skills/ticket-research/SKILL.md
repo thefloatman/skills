@@ -18,12 +18,13 @@ never committed: no file in the repo or on the ticket changes.
    get its text, not the ID.
 2. **Research.** Spawn the subagents in ONE message (Agent tool), so they run in parallel. Type
    `Explore` if listed, else `general-purpose` told never to edit, write or run anything that changes
-   state. Each gets the ticket text and one focus:
-   - **Code:** files, functions and patterns the ticket touches; what to reuse; callers and tests
-     the change must reach.
-   - **Context:** related specs and DRs under `docs/`, `AGENTS.md` rules that apply, related tickets
-     (**list-open**, **list-closed**), `git log` on the touched paths.
-   - **External**, only when the ticket names a library, API or service: its current docs
+   state. Each gets the ticket text, one focus and the model named for it (Agent tool `model`), so
+   reading runs on a cheaper model and you keep the judgment:
+   - **Code** (`sonnet`): files, functions and patterns the ticket touches; what to reuse; callers
+     and tests the change must reach.
+   - **Context** (`haiku`): related specs and DRs under `docs/`, `AGENTS.md` rules that apply,
+     related tickets (**list-open**, **list-closed**), `git log` on the touched paths.
+   - **External** (`haiku`), only when the ticket names a library, API or service: its current docs
      (context7, else the web).
 
    Ask each for a summary only: at most 40 lines, every claim with `file:line` or a URL, no file
@@ -32,7 +33,7 @@ never committed: no file in the repo or on the ticket changes.
    Docs & related tickets, External, Open questions, Risks. Drop duplicates. Mark a claim you did not
    check `(unverified)`. Then run `floatman:doc-visuals` on the file: it adds an "as is" Mermaid map
    of the code path the ticket touches under Relevant code.
-4. Called again with a question (revision round): research only that question, one subagent, and
+4. Called again with a question (revision round): research only that question, one subagent (`sonnet`), and
    append a dated section to the same file.
 
 End with: the file path, a 5-line summary, and the open questions.

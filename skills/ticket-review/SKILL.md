@@ -25,8 +25,9 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    verdict with AskUserQuestion ("Approve", "Request changes"); Request changes goes to step 10.
 3. **Agent review.** Write `git diff BASE..HEAD -- <code>` to `<scratchpad>/review/round.diff`. Spawn
    one reviewer subagent per criterion in ONE message (Agent tool), so they run in parallel: a
-   read-only reviewer type if listed, else `general-purpose` told never to edit. Give each the inputs
-   from [criteria.md](reference/criteria.md). Collect the JSON findings.
+   read-only reviewer type if listed, else `general-purpose` told never to edit, on the model its
+   criterion names (Agent tool `model`). Give each the inputs from [criteria.md](reference/criteria.md).
+   Collect the JSON findings.
 4. **Filter vs. intent.** For each finding, open the code and keep it only if it is real and in scope
    of the ticket and the approved plan. Dismissed findings keep a one-line reason. A kept finding that
    needs a plan change: stop and go to ticket-plan with it.

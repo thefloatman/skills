@@ -17,6 +17,11 @@ Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../tic
 
 1. Find the platform in `AGENTS.md`, run its adapter's setup. **list-open**, without `in-progress`
    or `blocked`. Apply the filter. None left: say so and stop.
+   10 or more candidates: hand steps 2-3 to one read-only subagent (Agent tool, `model: "haiku"`,
+   type `Explore` if listed, else `general-purpose` told never to edit or change state). Give it the
+   candidate IDs, the adapter's **show** and **comments** commands and the ranking below. It returns
+   only JSON, at most 3 items, best first: `[{"id": "...", "title": "...", "reason": "..."}]`.
+   Then go to step 4. Fewer than 10: do steps 2-3 yourself.
 2. Read the candidates' bodies and comments (**show**, **comments**) for dependencies.
 3. Rank them:
    1. Not waiting on another open ticket (body/comments name an open ticket ID, or say "depends on"/"after").

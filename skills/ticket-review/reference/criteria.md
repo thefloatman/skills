@@ -25,9 +25,13 @@ A JSON array, nothing else. `[]` when there is nothing to report.
 
 ## Criteria
 
-| Criterion | Ask the reviewer to check |
-|---|---|
-| `correctness` | Logic, edge cases (empty, null, limits, errors), callers the change breaks, each acceptance criterion actually met by the code. |
-| `security` | Input validation at trust boundaries, injection, secrets in code or logs, auth checks, data that could be lost or exposed. |
-| `scope` | The change matches the approved plan: nothing extra, nothing missing, no new abstraction, option or dependency the plan did not name. When `ponytail:ponytail-review` is in your available skills, give the reviewer its rules. |
-| `tests` | Each acceptance criterion has a test that would fail without the change; tests check behavior, not mocks; no test was weakened or deleted to pass. |
+| Criterion | Model | Ask the reviewer to check |
+|---|---|---|
+| `correctness` | `sonnet` | Logic, edge cases (empty, null, limits, errors), callers the change breaks, each acceptance criterion actually met by the code. |
+| `security` | `sonnet` | Input validation at trust boundaries, injection, secrets in code or logs, auth checks, data that could be lost or exposed. |
+| `scope` | `sonnet` | The change matches the approved plan: nothing extra, nothing missing, no new abstraction, option or dependency the plan did not name. When `ponytail:ponytail-review` is in your available skills, give the reviewer its rules. |
+| `tests` | `sonnet` | Each acceptance criterion has a test that would fail without the change; tests check behavior, not mocks; no test was weakened or deleted to pass. |
+
+Step 4 (filter vs. intent) on the main model rereads every finding, so a cheaper reviewer only
+costs a dismissed false positive. Try `haiku` for `scope` and `tests` only if that filter rarely
+rejects their findings.
