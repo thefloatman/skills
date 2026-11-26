@@ -11,6 +11,10 @@ Request (optional): `$ARGUMENTS`
 
 Routes the request to the floatman ticket skills, then runs the loop. Each skill's own rules apply.
 
+Every question, stop and summary goes to the user per [ask.md](../commit/reference/ask.md)
+(Plannotator Inbox first), on the thread `Flow: <short request>`. Write that name to the marker
+file ask.md names before the first message, so terminal prompts reach the thread too.
+
 ## Steps
 
 1. Same check as ticket-loop step 1: a ticket branch whose ticket has `in-progress`, or uncommitted
@@ -21,10 +25,11 @@ Routes the request to the floatman ticket skills, then runs the loop. Each skill
    - Empty, a request for advice ("I don't know, recommend me", "what next?") or a filter
      ("any backend ticket"): `ticket-recommend`, with the filter if there is one.
    - Work to do ("I want to fix X", "add Y"): `ticket-creation` with it as the idea.
-     It created several tickets: ask which one to start, default the one the others depend on.
+     It created several tickets: ask which one to start, per ask.md; `Recommended:` the one the
+     others depend on.
      It updated or merged into a ticket: use that ticket's ID.
-   - Unclear whether it is an idea or a filter: ask with AskUserQuestion, "Create a ticket" or
+   - Unclear whether it is an idea or a filter: ask per ask.md, "Create a ticket" or
      "Recommend from existing".
-   No ticket chosen or created (user stopped): stop.
+   No ticket chosen or created (user stopped): report the stop per ask.md, delete the marker, stop.
 3. Run the loop: read [../ticket-loop/SKILL.md](../ticket-loop/SKILL.md) and follow it from step 3
    with the chosen ID (ticket-loop cannot be invoked as a skill).

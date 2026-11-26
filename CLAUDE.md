@@ -11,11 +11,12 @@ no build step: the Markdown is the product.
 
 ## Checks
 
-The only code is two Python scripts, and each one carries its own asserts:
+The only code is three Python scripts, and each one carries its own asserts:
 
 ```bash
 python3 skills/commit/scripts/trailers.py --self-test   # prints "self-test ok"; warning: lines are expected
 python3 skills/design-review/scripts/frames.py          # pass = usage line (exit 1); fail = AssertionError
+python3 hooks/terminal_notice.py --self-test            # prints "self-test ok"
 ```
 
 Run them after you change a script. After you change skills, use `grep` to check that each relative
@@ -35,14 +36,18 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
   - `ticket-pick/reference/tickets.md` defines the ticket operations, written in **bold** in the
     skills (**show**, **list-open**, **comment**). It also defines the platform adapters
     `git-bug.md` and `jira.md`. Skills stay platform-neutral.
-  - `commit/reference/ask.md` sets how every skill asks the user yes or no. The question goes to
-    the Plannotator Inbox when it is available, otherwise to AskUserQuestion. It also says what to
-    tell the user on No.
+  - `commit/reference/ask.md` sets how every skill asks the user (yes or no, a pick, an open
+    answer) and reports a stop. Both go to the Plannotator Inbox when it is available, otherwise to
+    AskUserQuestion and the chat. It also says what to tell the user on No, and how terminal-only
+    steps (`/clear`, permission prompts) are announced as Inbox action items.
   - `ticket-review/reference/criteria.md` lists the reviewer criteria, the model for each and the
     JSON output format.
 - **Design skills:** `design-init` creates `design/` (tokens and an OpenPencil `.op` file).
   `design-ticket` designs a ticket's page. `design-review` exports the frames and sends them to
   `doc-review`.
+- **Plugin hook:** `hooks/hooks.json` runs `hooks/terminal_notice.py` on permission prompts. It
+  posts an Inbox action item only while flow or ticket-loop has written its thread name to
+  `<git-dir>/floatman-inbox-thread`.
 - **`init-project`** prepares a *target* repo from `templates/`: `AGENTS.md`, `docs/`, the ticket
   platform and `codebase/<component>/`. The other skills read those rules from the target repo's
   `AGENTS.md`.

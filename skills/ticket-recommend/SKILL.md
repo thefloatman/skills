@@ -29,7 +29,8 @@ Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../tic
    3. `type:bug` before other types.
    4. Same `story:` as the last shipped ticket (newest `Ticket: TICKET<NNN> (<id>)` or `Ticket: <id>` in `git log main`), so an epic gets finished.
    5. Oldest first.
-4. Ask with AskUserQuestion: the top 3 as options, label `<id> <short title>`, description = one-line
-   reason from the ranking. The user can type another ID through "Other".
+4. Ask per [ask.md](../commit/reference/ask.md): the top 3 as choices, label `<id> <short title>`,
+   then the one-line reason from the ranking; `Recommended:` the first. The user can type another
+   ID through "Other".
 
 End with: chosen ticket ID + title. Called on its own (not from ticket-loop): next step `/floatman:ticket-loop <id>`.

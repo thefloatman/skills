@@ -22,7 +22,7 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    none named: the whole repo. Docs, specs, DRs and design files are not reviewed here: ticket-plan had them approved.
    `BASE` = `git rev-parse HEAD~1` (the commit before this round). `git diff BASE..HEAD --stat -- <code>`
    is empty: say "No code changes in this round; nothing to review", skip steps 3-8 and ask the
-   verdict with AskUserQuestion ("Approve", "Request changes"); Request changes goes to step 10.
+   verdict per [ask.md](../commit/reference/ask.md) ("Approve", "Request changes"); Request changes goes to step 10.
 3. **Agent review.** Write `git diff BASE..HEAD -- <code>` to `<scratchpad>/review/round.diff`. Spawn
    one reviewer subagent per criterion in ONE message (Agent tool), so they run in parallel: a
    read-only reviewer type if listed, else `general-purpose` told never to edit, on the model its
@@ -50,7 +50,7 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    Decide:
    - Approved, no annotations or requested changes: verdict `approved`.
    - Rejected, or any annotation or requested change: verdict `changes requested`.
-   - Unclear: ask with AskUserQuestion, options "Approve" and "Request changes".
+   - Unclear: ask per [ask.md](../commit/reference/ask.md), choices "Approve" and "Request changes".
 10. `changes requested`: as Claude, **comment** the feedback on the ticket (write it to a scratchpad
     file first, quoted as the user gave it). Then go to ticket-plan with that feedback.
     Do not fix the user's feedback directly.

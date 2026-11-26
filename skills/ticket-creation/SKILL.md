@@ -15,8 +15,10 @@ Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../tic
 closed. Each ticket has a `type:` label, a `story:` label and component labels. No code or file changes.
 
 Act as an Agile coach. One stage at a time: ask, wait for the answer, then go on. Never ask all
-questions at once. Every question comes with one concrete example. Take examples from the repo's
-own domain (`README.md`, open tickets); none fits: use the e-commerce example given in the stage.
+questions at once. Each stage is one question per [ask.md](../commit/reference/ask.md) (an open
+answer in the Inbox is a `:::question-text`). Every question comes with one concrete example.
+Take examples from the repo's own domain (`README.md`, open tickets); none fits: use the
+e-commerce example given in the stage.
 
 ## Steps
 
@@ -33,7 +35,7 @@ own domain (`README.md`, open tickets); none fits: use the e-commerce example gi
    read the likely ones in full (**show**, **comments**).
    - No match: say "No similar ticket found" in one line and go on.
    - Match: show up to 3 (ID, title, status, labels, one line on what overlaps and what differs).
-     Ask with AskUserQuestion:
+     Ask per [ask.md](../commit/reference/ask.md):
      - **Update `<id>`**: the next steps fill the gaps in that ticket's story, criteria and notes.
      - **Merge `<id>` into new**: the new ticket takes the old one's story, criteria, notes and
        labels, plus the new content. The old one is closed.

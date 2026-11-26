@@ -29,7 +29,8 @@ Optional: review feedback or a reason the last plan failed.
    questions. Do not edit any file except the plan file.
 4. Write the plan with these sections:
    - Goal (ticket ID + title)
-   - Acceptance criteria. Missing or unclear: ask the user with AskUserQuestion. Never guess scope.
+   - Acceptance criteria. Missing or unclear: ask the user per [ask.md](../commit/reference/ask.md).
+     Never guess scope.
    - Files to change
    - Approach. Open it with a "to be" Mermaid diagram of the change, drawn per
      `floatman:doc-visuals`: the files and components it touches and the flow between them. UI

@@ -14,6 +14,12 @@ ticket-implement commits each round on the ticket branch. Every commit goes thro
 `floatman:commit`, run by you: it asks the user yes or no; never ask the user to type it. Never
 commit to `main`, close or push without the user's explicit yes.
 
+Every question, stop and summary in this loop goes to the user per
+[ask.md](../commit/reference/ask.md) (Plannotator Inbox first), on the loop's thread. Started
+directly (not from flow): open the thread `Loop: <ticket ID or filter>` and write the marker file
+ask.md names before step 1. Any stop in steps 1-9, including a stop inside a step skill: send the
+stop report per ask.md, then delete the marker.
+
 ## Steps
 
 1. One ticket at a time. If the current branch is a ticket branch whose ticket has `in-progress`,
@@ -37,7 +43,8 @@ commit to `main`, close or push without the user's explicit yes.
 9. Summary in two lines: ticket ID + title, commit hash on main. Then ask whether to start the next
    ticket, per [ask.md](../commit/reference/ask.md). Choices: "Clear and continue", "Continue here",
    "Stop". Recommended: "Clear and continue" - each ticket should start with fresh context.
-   - "Clear and continue": tell the user to run `/clear`, then `/floatman:ticket-loop`, and end the
-     loop. Do not start the next ticket in this conversation.
+   - "Clear and continue": send an `:::action` block per ask.md: run `/clear`, then
+     `/floatman:ticket-loop`, in the terminal. End the loop. Do not start the next ticket in this
+     conversation.
    - "Continue here": go to step 2 with no ticket ID.
    - "Stop": end the loop. Tell the user: when ready, run `/clear`, then `/floatman:ticket-loop`.

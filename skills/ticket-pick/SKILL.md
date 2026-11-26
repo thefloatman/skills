@@ -26,7 +26,8 @@ Ticket operations (**bold** names), platform choice and adapters: [reference/tic
 3. Read it in full: **show** and **comments**. Read every doc or file it links.
 4. Tree must be clean (`git status --porcelain` empty). Not clean: stop and show it. Never stash or discard.
 5. Update main: `git switch main && git pull --ff-only` (skip the pull if no remote). Pull fails: stop.
-6. Branch name per the reference. Needs a `type:` label and there is none: ask the user.
+6. Branch name per the reference. Needs a `type:` label and there is none: ask the user, per
+   [ask.md](../commit/reference/ask.md).
    Branch already exists: ask yes or no to reuse it, per [ask.md](../commit/reference/ask.md). No: stop, the ticket is not started. Tell the
    user the next steps: rename the old branch (`git branch -m <branch> <branch>-old`), then run
    `/floatman:ticket-pick <id>` again. Else `git switch -c <branch>`.
