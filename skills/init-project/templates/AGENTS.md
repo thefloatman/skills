@@ -57,6 +57,16 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 - Each Claude session writes `.logs/<date>-<session-id>.md`: tickets touched,
   tools invoked, summary. `.logs/` is gitignored.
 
+## AI Session Logs
+- `/floatman:commit` stores the session transcript of each commit as a git note on
+  `refs/notes/ai-logs`: user and assistant messages, tool calls, tool results cut to 300 chars.
+- No thinking, no PII: secrets, home and repo paths, user name, email, host and IPs are scrubbed.
+- Normal clones and fetches skip notes, so they add nothing to the checkout.
+- Read: `git notes --ref=ai-logs show <sha>`.
+- Once per clone: `git fetch origin refs/notes/ai-logs:refs/notes/ai-logs` and
+  `git config notes.rewriteRef refs/notes/ai-logs`.
+- `/floatman:ticket-ship` carries the notes of squashed commits and pushes `refs/notes/ai-logs`.
+
 ## Documentation
 
 Docs are for learning the project without the code. Specs, DRs and plans carry at least one

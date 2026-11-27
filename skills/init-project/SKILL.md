@@ -47,6 +47,9 @@ Workflow folders live at the root; code lives only under `codebase/`.
    - Ticket platform: `git-bug` (default) or `jira`. An existing `Ticket platform:` line in
      `AGENTS.md` is the default.
    - Does the project have a UI? Yes: step 8 runs design-init.
+   - Store AI session transcripts as git notes (trimmed, no PII; the `## AI Session Logs`
+     section of the template)? Yes: keep that section in step 5 and run
+     `git config notes.rewriteRef refs/notes/ai-logs`. No: leave the section out.
 4. **Existing repo: move code into `codebase/`.** Follow [reference/migrate.md](reference/migrate.md).
    - Show the move list (`git mv <dir> codebase/<dir>`) and every path reference to fix, as `file:line old -> new`.
    - Ask "Apply", "Stop", per [ask.md](../commit/reference/ask.md). Stop: leave the branch as is and end. Tell the

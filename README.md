@@ -18,7 +18,7 @@ Skills are invoked as `/floatman:<name>`.
 |---|---|
 | Reviews and approvals | [Plannotator](https://github.com/backnotprop/plannotator) |
 | Tickets | [git-bug](https://github.com/git-bug/git-bug), or Jira through the claude.ai Atlassian connector |
-| Commit trailers, design export | `python3` |
+| Commit trailers, AI session log notes, design export | `python3` |
 | Diagram render check | `npx` (runs `@mermaid-js/mermaid-cli`) and Chrome |
 | Design skills (optional) | OpenPencil and its `op` CLI |
 
@@ -42,6 +42,8 @@ _`flow` turns an idea into a ticket, or recommends one, then runs the loop. Revi
   branch and fast-forwards `main`.
 - Commit, push, close and ship each wait for your explicit yes, asked in the Plannotator Inbox
   when it is running.
+- Opt-in (`## AI Session Logs` in the repo's `AGENTS.md`): each commit's session transcript is
+  stored, trimmed and scrubbed of PII, as a git note on `refs/notes/ai-logs`.
 - Research and review run in read-only subagents on cheaper models (Sonnet, Haiku). The main
   model plans, writes all code and decides which review findings are real.
 

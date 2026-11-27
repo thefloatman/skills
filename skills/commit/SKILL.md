@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session, after the user answers yes (in the Plannotator Inbox when available). Use for /floatman:commit, or when another floatman skill or the user asks to commit staged work.
+description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session, plus a scrubbed transcript git note when the repo opts in, after the user answers yes (in the Plannotator Inbox when available). Use for /floatman:commit, or when another floatman skill or the user asks to commit staged work.
 ---
 
 # Commit
@@ -34,7 +34,14 @@ trailers from real session data. Never type trailer values yourself.
    ```
    Let pre-commit hooks run. Never use `--no-verify`. If a hook fails, fix the cause,
    re-stage, and commit again (new commit, not `--amend`).
-6. Run `git log -1 --format=%B` and end your reply with that exact output in this fence:
+6. The repo's root `AGENTS.md` has an `## AI Session Logs` section: store the session transcript
+   as a git note on the new commit:
+   ```bash
+   python3 <skill base directory>/scripts/ai_log_note.py HEAD
+   ```
+   It trims and scrubs the transcript (no PII, no absolute paths) and never fails the commit.
+   Report any `warning:` lines to the user.
+7. Run `git log -1 --format=%B` and end your reply with that exact output in this fence:
 
    ````
    ```git-commit-block

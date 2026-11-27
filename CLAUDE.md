@@ -11,10 +11,11 @@ no build step: the Markdown is the product.
 
 ## Checks
 
-The only code is three Python scripts, and each one carries its own asserts:
+The only code is four Python scripts, and each one carries its own asserts:
 
 ```bash
 python3 skills/commit/scripts/trailers.py --self-test   # prints "self-test ok"; warning: lines are expected
+python3 skills/commit/scripts/ai_log_note.py --self-test # prints "self-test ok"
 python3 skills/design-review/scripts/frames.py          # pass = usage line (exit 1); fail = AssertionError
 python3 hooks/terminal_notice.py --self-test            # prints "self-test ok"
 ```

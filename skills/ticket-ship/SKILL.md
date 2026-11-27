@@ -34,21 +34,27 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
    1. `git switch main && git pull --ff-only` (skip the pull if no remote).
    2. `git switch <branch> && git rebase main`.
       Conflicts: stop, show `git diff --name-only --diff-filter=U`, ask the user.
-   3. `git reset --soft main`. This folds the branch commits into staged changes; the old commits
+   3. AI Session Logs (a `## AI Session Logs` section in root `AGENTS.md`): save
+      `git rev-list main..<branch>` as the squashed commits, for step 5.
+   4. `git reset --soft main`. This folds the branch commits into staged changes; the old commits
       stay reachable in `git reflog`.
    Any step refuses: stop, show the error, ask the user. Do not stash, hard-reset or force on your own.
 5. Run `floatman:commit` on the branch with the approved message; the "Squash to main" answer is
    its yes. Check that `git rev-list --count main..<branch>` is 1.
+   AI Session Logs: add the squashed commits' notes to the new commit's note
+   (the script sits in the commit skill):
+   `python3 <skill base directory>/../commit/scripts/ai_log_note.py HEAD --carry <squashed commits>`.
 6. Merge: `git switch main && git merge --ff-only <branch>`. Refused: stop, show the error, ask the user.
 7. Run the repo's tests for the changed components on `main`. Fail: stop and show the output.
 8. Delete the ticket branch with `git branch -d <branch>` (never `-D`). Refused: leave it and say so.
 9. As Claude: **close** the ticket with the comment "Landed on main in <hash>".
 10. Remote exists (`git remote`): show `git log --oneline <remote>/main..main` and ask "Yes" or
     "No" to push, the same way as step 3.
-    - Yes: `git push <remote> main`, then **sync** `<remote>`. Push refused: stop, show the error,
+    - Yes: `git push <remote> main`, then **sync** `<remote>`. AI Session Logs: also
+      `git push <remote> refs/notes/ai-logs`. Push refused: stop, show the error,
       never force.
     - No: push nothing. Tell the user `main` is N commits ahead of `<remote>/main` and the ticket
-      data is not synced. Next steps: run `git push <remote> main`, then the platform's **sync**
+      data is not synced. Next steps: run `git push <remote> main` (and `refs/notes/ai-logs`), then the platform's **sync**
       command from the reference (git-bug: `GB push <remote>`, e.g. `scripts/gb push <remote>`),
       or ask Claude to push.
 
