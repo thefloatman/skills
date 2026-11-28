@@ -1,13 +1,18 @@
 # Review criteria
 
-One read-only reviewer subagent per criterion. Each gets the same inputs and returns only JSON.
+Two read-only reviewer subagents, each covering two criteria. Each gets the same inputs and returns only JSON.
+Fewer reviewers cost fewer tokens: every subagent starts by loading the whole session context again, and it reloads that context on every turn.
 
 ## Inputs (every reviewer)
 
-- The diff file path (`<scratchpad>/review/round.diff` or the fix diff).
-- The ticket's acceptance criteria and the approved plan's Goal, Approach and Out of scope.
+- The diff: inline in the prompt when it is under ~1500 lines, else the diff file path
+  (`<scratchpad>/review/round.diff` or the fix diff).
+- The ticket's acceptance criteria and the approved plan's Goal, Approach and Out of scope only.
+  Never the full plan.
 - The repo root, to read the code around the diff. Read-only: never edit, write, commit or run
   anything that changes state.
+- "Read only the files and lines the diff touches, plus their direct callers and tests.
+  Budget: at most 8 tool calls."
 
 ## Output (every reviewer)
 
@@ -18,6 +23,7 @@ A JSON array, nothing else. `[]` when there is nothing to report.
   "problem": "Off-by-one: last item skipped", "fix": "Use <= in the loop bound"}]
 ```
 
+- `criterion`: the criterion this finding belongs to, from the table below.
 - `filePath`: repo-relative, as in the diff. `line`: new-file line, or `null` for a whole file.
 - `severity`: `high` (wrong result, data loss, security hole), `medium` (likely bug, missing test),
   `low` (cleanup).
@@ -25,13 +31,14 @@ A JSON array, nothing else. `[]` when there is nothing to report.
 
 ## Criteria
 
-| Criterion | Model | Ask the reviewer to check |
-|---|---|---|
-| `correctness` | `sonnet` | Logic, edge cases (empty, null, limits, errors), callers the change breaks, each acceptance criterion actually met by the code. |
-| `security` | `sonnet` | Input validation at trust boundaries, injection, secrets in code or logs, auth checks, data that could be lost or exposed. |
-| `scope` | `sonnet` | The change matches the approved plan: nothing extra, nothing missing, no new abstraction, option or dependency the plan did not name. When `ponytail:ponytail-review` is in your available skills, give the reviewer its rules. |
-| `tests` | `sonnet` | Each acceptance criterion has a test that would fail without the change; tests check behavior, not mocks; no test was weakened or deleted to pass. |
+| Reviewer | Criterion | Model | Ask the reviewer to check |
+|---|---|---|---|
+| A | `correctness` | `sonnet` | Logic, edge cases (empty, null, limits, errors), callers the change breaks, each acceptance criterion actually met by the code. |
+| A | `security` | `sonnet` | Input validation at trust boundaries, injection, secrets in code or logs, auth checks, data that could be lost or exposed. |
+| B | `scope` | `haiku` | The change matches the approved plan: nothing extra, nothing missing, no new abstraction, option or dependency the plan did not name. When `ponytail:ponytail-review` is in your available skills, give the reviewer its rules. |
+| B | `tests` | `haiku` | Each acceptance criterion has a test that would fail without the change; tests check behavior, not mocks; no test was weakened or deleted to pass. |
 
-Step 4 (filter vs. intent) on the main model rereads every finding, so a cheaper reviewer only
-costs a dismissed false positive. Try `haiku` for `scope` and `tests` only if that filter rarely
-rejects their findings.
+Step 4 (filter vs. intent) runs on the main model and rereads every finding. Reviewer B runs on
+`haiku` because a miss or false positive there costs little: step 4 dismisses false positives.
+Move B back to `sonnet` if step 4 often dismisses B's findings, or the human review keeps finding
+scope or test gaps B missed.

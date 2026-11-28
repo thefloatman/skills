@@ -57,7 +57,7 @@ flowchart LR
   rCtx(["ticket-research: Context, External<br/><i>Haiku subagents</i>"]) --> plan
   plan["ticket-plan<br/><b>main model</b>"] --> impl["ticket-implement<br/><b>main model</b>, only writer"]
   impl --> checks{{"format, lint, tests<br/><i>repo scripts</i>"}}
-  checks --> rev(["ticket-review: 4 reviewers<br/>correctness, security, scope, tests<br/><i>Sonnet subagents</i>"])
+  checks --> rev(["ticket-review: 2 reviewers<br/>correctness+security (Sonnet), scope+tests (Haiku)<br/><i>subagents</i>"])
   rev --> fix["filter + fix findings<br/><b>main model</b>"]
   fix -. "until clean, max 3 rounds" .-> checks
   fix --> human{{"you, in Plannotator"}}

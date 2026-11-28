@@ -41,7 +41,7 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
     answer) and reports a stop. Both go to the Plannotator Inbox when it is available, otherwise to
     AskUserQuestion and the chat. It also says what to tell the user on No, and how terminal-only
     steps (`/clear`, permission prompts) are announced as Inbox action items.
-  - `ticket-review/reference/criteria.md` lists the reviewer criteria, the model for each and the
+  - `ticket-review/reference/criteria.md` lists the reviewer criteria, which of the two reviewers covers each, its model and the
     JSON output format.
 - **Design skills:** `design-init` creates `design/` (tokens and an OpenPencil `.op` file).
   `design-ticket` designs a ticket's page. `design-review` exports the frames and sends them to
@@ -61,7 +61,7 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
 - Commit, push, ship and similar actions need the user's explicit yes, asked per `ask.md`.
 - Intermediate files (research, diffs, review pages) go in the scratchpad and are never committed.
 - Model choice: read-only subagents name a model on each spawn (Agent tool `model`). Research
-  subagents use sonnet or haiku, and reviewers use sonnet. The main model plans, writes all code,
+  subagents use sonnet or haiku. Reviewers: correctness+security on sonnet, scope+tests on haiku. The main model plans, writes all code,
   filters findings and talks to the user. `ticket-implement` is single-writer: it never delegates
   edits.
 - Write skill text the way the existing skills read: short imperative steps, one rule per line,

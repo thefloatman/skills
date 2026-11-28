@@ -1,6 +1,6 @@
 ---
 name: ticket-review
-description: Ticket workflow step 5 - review the latest ticket round with read-only reviewer subagents (one per criterion), fix the real findings until clean, then have the user review the round in Plannotator and decide whether to ship or go back to planning. Use for /floatman:ticket-review or after ticket-implement. Do not use for general code review or for diffs outside a ticket branch.
+description: Ticket workflow step 5 - review the latest ticket round with two read-only reviewer subagents, fix the real findings until clean, then have the user review the round in Plannotator and decide whether to ship or go back to planning. Use for /floatman:ticket-review or after ticket-implement. Do not use for general code review or for diffs outside a ticket branch.
 ---
 
 # Ticket review
@@ -24,17 +24,20 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    is empty: say "No code changes in this round; nothing to review", skip steps 3-8 and ask the
    verdict per [ask.md](../commit/reference/ask.md) ("Approve", "Request changes"); Request changes goes to step 10.
 3. **Agent review.** Write `git diff BASE..HEAD -- <code>` to `<scratchpad>/review/round.diff`. Spawn
-   one reviewer subagent per criterion in ONE message (Agent tool), so they run in parallel: a
-   read-only reviewer type if listed, else `general-purpose` told never to edit, on the model its
-   criterion names (Agent tool `model`). Give each the inputs from [criteria.md](reference/criteria.md).
-   Collect the JSON findings.
+   the two reviewers (A and B) from [criteria.md](reference/criteria.md) in ONE message (Agent tool),
+   so they run in parallel. Agent type: `floatman:ticket-reviewer` if listed. Its short tool list
+   keeps MCP tool schemas out of its context. Not listed: `general-purpose`, told never to edit.
+   Use the model the criteria name (Agent tool `model`). Give each reviewer its two criteria and the
+   inputs from criteria.md. Collect the JSON findings.
 4. **Filter vs. intent.** For each finding, open the code and keep it only if it is real and in scope
    of the ticket and the approved plan. Dismissed findings keep a one-line reason. A kept finding that
    needs a plan change: stop and go to ticket-plan with it.
 5. **Fix** the kept findings yourself (single writer). Run the gates (ticket-implement step 3), then
    commit as ticket-implement step 6 does, title `<id>: review fixes`. Re-review only the fix
-   (`git diff <HEAD before the fix>..HEAD -- <code>`) with the same criteria, from step 3. Repeat until
-   no finding is kept, at most 3 rounds; still findings after 3: they go to the user unfixed.
+   (`git diff <HEAD before the fix>..HEAD -- <code>`) against the four criteria. Do this yourself, without
+   subagents: fix diffs are small, and you already hold the findings. Spawn the reviewers again (step 3)
+   only when the fix diff is over ~200 lines. Repeat until no finding is kept, at most 3 rounds. Findings
+   still kept after 3 rounds go to the user unfixed.
 6. **Human review.** Open Plannotator in the background on the whole round. Do not use the
    `plannotator-review` skill: it blocks, so nothing can be posted while it waits. Pick a free port
    between 20000 and 40000, then run with `run_in_background: true` and `timeout: 7200000`:
