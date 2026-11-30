@@ -34,6 +34,8 @@ SECRETS = [
     re.compile(r"github_pat_\w{20,}"),
 ]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# Any home folder, also one cut short ("/Users/jd..."), when it is not the current home.
+HOME_PATH = re.compile(r"/(?:Users|home)/[\w.-]+")
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 
 
@@ -53,13 +55,36 @@ def local_context() -> dict:
         if line.startswith("worktree ")
     ]
     host = socket.gethostname()
+    account = claude_account()
+    emails = [git("config", "user.email"), git("config", "--global", "user.email"),
+              account.get("emailAddress", "")]
+    names = [getpass.getuser(), git("config", "user.name"), git("config", "--global", "user.name"),
+             account.get("displayName", ""), account.get("fullName", "")]
     return {
         "roots": roots,
         "home": str(Path.home()),
-        "names": [getpass.getuser(), git("config", "user.name")],
-        "emails": [git("config", "user.email")],
+        "names": [*names, *email_names(emails)],
+        "emails": emails,
         "hosts": [host, host.removesuffix(".local")],
     }
+
+
+def claude_account() -> dict:
+    """Claude Code login (email, names): often not the git identity."""
+    try:
+        data = json.loads((Path.home() / ".claude.json").read_text(encoding="utf-8"))
+        return {k: v for k, v in (data.get("oauthAccount") or {}).items() if isinstance(v, str)}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def email_names(emails: list[str]) -> list[str]:
+    """Local part of each email and its first word: "jane.doe+x@a.b" gives jane.doe+x, jane."""
+    out = []
+    for email in filter(None, emails):
+        local = email.split("@")[0]
+        out += [local, re.split(r"[.+_-]", local)[0]]
+    return out
 
 
 def scrub(text: str, ctx: dict) -> str:
@@ -70,6 +95,7 @@ def scrub(text: str, ctx: dict) -> str:
     home = ctx["home"]
     text = re.sub(re.escape(home.replace("/", "-")) + r"[\w.-]*", "<project>", text)
     text = text.replace(home, "~")
+    text = HOME_PATH.sub("~", text)
     for email in filter(None, ctx["emails"]):
         text = re.sub(re.escape(email), "<user>", text, flags=re.I)
     for host in sorted(filter(None, ctx["hosts"]), key=len, reverse=True):
@@ -90,7 +116,7 @@ def scrub_value(value, ctx: dict):
     return value
 
 
-def trim_block(block):
+def trim_block(block, ctx: dict):
     if not isinstance(block, dict):
         return block
     kind = block.get("type")
@@ -98,7 +124,8 @@ def trim_block(block):
         return None
     if kind == "tool_result":
         raw = block.get("content")
-        s = raw if isinstance(raw, str) else json.dumps(raw)
+        # scrub before cutting: a cut can split a path or email so the scrub no longer sees it
+        s = scrub(raw if isinstance(raw, str) else json.dumps(raw), ctx)
         return {"type": "tool_result", "id": block.get("tool_use_id"), "len": len(s),
                 "head": s[:HEAD_CHARS]}
     if kind == "tool_use":
@@ -106,7 +133,7 @@ def trim_block(block):
     return block
 
 
-def trim(lines, session: str) -> list[dict]:
+def trim(lines, session: str, ctx: dict) -> list[dict]:
     out = []
     for line in lines:
         try:
@@ -117,15 +144,16 @@ def trim(lines, session: str) -> list[dict]:
             continue
         content = (rec.get("message") or {}).get("content")
         if isinstance(content, list):
-            content = [b for b in map(trim_block, content) if b is not None]
+            content = [b for b in (trim_block(x, ctx) for x in content) if b is not None]
         out.append({"s": session, "t": rec["type"], "ts": rec.get("timestamp"), "c": content})
     return out
 
 
 def build_note(lines, session: str, ctx: dict) -> str | None:
     """Return the note text, or None if identifying values survived the scrub."""
-    text = "".join(json.dumps(scrub_value(r, ctx)) + "\n" for r in trim(lines, session))
-    leaks = [ctx["home"], *ctx["emails"], *(n for n in ctx["names"][:1] if n and len(n) >= 3)]
+    text = "".join(json.dumps(scrub_value(r, ctx)) + "\n" for r in trim(lines, session, ctx))
+    leaks = [ctx["home"], *ctx["emails"], *(n for n in ctx["names"][:1] if n and len(n) >= 3),
+             *(n for n in email_names(ctx["emails"]) if len(n) >= 3)]
     if any(v and v.lower() in text.lower() for v in leaks):
         return None
     return text
@@ -218,6 +246,20 @@ def self_test() -> None:
         "not json",
     ]
     recs = [json.loads(x) for x in build_note(lines, "S1", ctx).splitlines()]
+    # the cut must not split the home path: scrubbed first, so no "/home/jd" survives
+    cut = [json.dumps({"type": "user", "message": {"content": [
+        {"type": "tool_result", "tool_use_id": "u2", "content": "x" * 290 + " /home/jdoe/.ssh"}]}})]
+    head = json.loads(build_note(cut, "S1", ctx))["c"][0]["head"]
+    assert "/home/jd" not in head and head.endswith(" ~/.ssh"), head
+
+    # a home folder cut short, or someone else's, becomes ~
+    assert scrub("see /home/jd… and /Users/bob/x", ctx) == "see ~… and ~/x"
+
+    # email local part and its first word count as the user's name
+    ectx = {**ctx, "emails": ["jdoe.lists@mail.example"], "names": ["", ""]}
+    ectx["names"] += email_names(ectx["emails"])
+    assert scrub("grep -E 'jdoe|JDOE.LISTS|@mail'", ectx) == "grep -E '<user>|<user>|@mail'"
+
     assert [r["t"] for r in recs] == ["user", "assistant", "user"], recs
     assert recs[0] == {"s": "S1", "t": "user", "ts": "t1", "c": "hi from a.py"}, recs[0]
     assert [b["type"] for b in recs[1]["c"]] == ["text", "tool_use"], recs[1]
