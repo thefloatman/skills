@@ -30,7 +30,8 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
   `ticket-research`, `ticket-plan`, `ticket-implement`, `ticket-review`, `ticket-ship`. Every step
   states its **Input** and **Leaves** contract, and the next step relies on it. When you change one
   step's output, check the steps that consume it.
-- **Users invoke three skills directly:** `flow`, `ticket-loop` and `init-project` have
+- **Users invoke four skills directly:** `flow`, `ticket-loop`, `init-project` and
+  `refresh-project` have
   `disable-model-invocation: true`. Claude cannot invoke them, so `flow` reads
   `ticket-loop/SKILL.md` and follows it instead of calling it.
 - **Shared references** that many skills link to:
@@ -54,6 +55,8 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
   root, `floatman/` or `.floatman/`); `AGENTS.md` records it as `Floatman folder:`, and skills
   resolve `docs/`, `design/` and `.logs/` under it (`ticket-pick/reference/tickets.md`, Floatman
   folder). The other skills read those rules from the target repo's `AGENTS.md`.
+  `refresh-project` checks that setup against init-project's steps and templates, asks the user to
+  confirm it and applies only the fixes they pick. When you change init-project, update its checks.
 
 ## Rules the skills follow (keep them when editing)
 
