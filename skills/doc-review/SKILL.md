@@ -1,6 +1,6 @@
 ---
 name: doc-review
-description: Have the user review docs in Plannotator - specs, decision records, design review pages - and get an approved or changes-requested verdict with their annotations. Use for /floatman:doc-review [files...], or from ticket-plan and design-review. Do not use for code (ticket-review) or for the implementation plan (ExitPlanMode).
+description: Have the user review docs in Plannotator, or in the chat without it - specs, decision records, ticket plans, design review pages - and get an approved or changes-requested verdict with their annotations. Use for /floatman:doc-review [files...], or from ticket-plan and design-review. Do not use for code (ticket-review).
 argument-hint: "[files...]"
 ---
 
@@ -8,9 +8,10 @@ argument-hint: "[files...]"
 
 Files (optional, else the docs this conversation wrote or changed): `$ARGUMENTS`
 
-**Input:** one or more `.md` or `.html` files, e.g. `product.md`, `tech.md`, a DR, a design review page.
+**Input:** one or more `.md` or `.html` files, e.g. `product.md`, `tech.md`, a DR, a ticket plan, a design review page.
+Harness capabilities (**bold**): [harness.md](../commit/reference/harness.md).
 **Leaves:** a verdict - `approved` or `changes requested` with the user's feedback - and the files
-revised until approved. Never ask doc approval with AskUserQuestion: the review is the approval.
+revised until approved. With Plannotator, the review is the approval: never ask it again.
 
 ## Steps
 
@@ -19,10 +20,13 @@ revised until approved. Never ask doc approval with AskUserQuestion: the review 
    A spec or DR with no ```` ```mermaid ```` block and no line saying why none fits: run
    `floatman:doc-visuals` on it first.
 2. **Open** all files as one review with one decision:
+   - No `plannotator` tool and no `plannotator` CLI (`command -v plannotator`): list the files in
+     reading order (a plan: its text in the chat), then ask per [ask.md](../commit/reference/ask.md):
+     `Approved` / `Changes requested`, the feedback as an open answer. Go to step 4.
    - The `plannotator` tool is available: call it with `action: "annotate"`, `target: [<files>]`,
      `gate: true`. It returns at once with a session id (`pn-...`). Send the link (step 3), then
      end your turn and wait: the decision arrives as a message naming that id.
-   - Otherwise run in the background (`run_in_background: true`, `timeout: 7200000`):
+   - Otherwise run with **run-long**:
      `plannotator annotate <file1> <file2> ... --gate --json --title "<TICKET<NNN>> docs"`.
      Send the link (step 3), then wait for it to finish and read the JSON record (`approved`,
      `feedback`, `annotations`).
@@ -31,8 +35,7 @@ revised until approved. Never ask doc approval with AskUserQuestion: the review 
    `Plannotator session ready: <url>` line the CLI prints. With the `plannotator_inbox` tool,
    `send_message`: what to review, the files in reading order, and the URL. One thread per
    ticket: on later rounds `reply_to` that thread. No Inbox tool, or the Inbox is off: give the
-   URL in the chat instead. Browser pane tools (`mcp__Claude_Browser__preview_start`) available:
-   also open the URL there with `preview_start` `{url}`, so the review shows beside the chat.
+   URL in the chat instead. Also **open-browser** on the URL, so the review shows beside the chat.
 4. **Decide:**
    - Approved with no notes: verdict `approved`.
    - Approved with notes: apply the notes, verdict `approved`. Notes that change scope: open the

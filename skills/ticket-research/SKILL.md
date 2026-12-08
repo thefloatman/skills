@@ -6,6 +6,7 @@ description: Ticket workflow step 2 - research the current ticket with read-only
 # Ticket research
 
 Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
+Harness capabilities and `<scratchpad>`: [harness.md](../commit/reference/harness.md).
 
 **Input:** on a ticket branch with an `in-progress` ticket (ID is in the branch name).
 Optional: a question ticket-plan sends back.
@@ -16,10 +17,8 @@ never committed: no file in the repo or on the ticket changes.
 
 1. Get the ticket ID from the branch. **show** and **comments** the ticket yourself: the subagents
    get its text, not the ID.
-2. **Research.** Spawn the subagents in ONE message (Agent tool), so they run in parallel. Type
-   `Explore` if listed, else `general-purpose` told never to edit, write or run anything that changes
-   state. Each gets the ticket text, one focus and the model named for it (Agent tool `model`), so
-   reading runs on a cheaper model and you keep the judgment:
+2. **Research** with **delegate-read**, one focus each. Each gets the ticket text, its focus and the
+   model named for it, so reading runs on a cheaper model and you keep the judgment:
    - **Code** (`sonnet`): files, functions and patterns the ticket touches; what to reuse; callers
      and tests the change must reach.
    - **Context** (`haiku`): related specs and DRs under `docs/` (in the floatman folder:
@@ -34,7 +33,7 @@ never committed: no file in the repo or on the ticket changes.
    Docs & related tickets, External, Open questions, Risks. Drop duplicates. Mark a claim you did not
    check `(unverified)`. Then run `floatman:doc-visuals` on the file: it adds an "as is" Mermaid map
    of the code path the ticket touches under Relevant code.
-4. Called again with a question (revision round): research only that question, one subagent (`sonnet`), and
+4. Called again with a question (revision round): research only that question, one **delegate-read** (`sonnet`), and
    append a dated section to the same file.
 
 End with: the file path, a 5-line summary, and the open questions.

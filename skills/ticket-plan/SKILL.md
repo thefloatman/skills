@@ -1,15 +1,17 @@
 ---
 name: ticket-plan
-description: Ticket workflow step 3 - write an implementation plan for the current ticket and get it approved in Plannotator via ExitPlanMode. Use for /floatman:ticket-plan, after ticket-research, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
+description: Ticket workflow step 3 - write an implementation plan for the current ticket and get it approved through doc-review (Plannotator when installed, else in the chat). Use for /floatman:ticket-plan, after ticket-research, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
 ---
 
 # Ticket plan
 
 Ticket operations: [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
+Harness terms (`<scratchpad>`): [harness.md](../commit/reference/harness.md).
 
 **Input:** on a ticket branch with an `in-progress` ticket (ID is in the branch name).
 Optional: review feedback or a reason the last plan failed.
-**Leaves:** approved docs (specs, DRs, design) and an approved plan in the conversation. No code changes.
+**Leaves:** approved docs (specs, DRs, design) and an approved plan in
+`<scratchpad>/plan/TICKET<NNN>.md`. No code changes.
 
 ## Steps
 
@@ -22,11 +24,11 @@ Optional: review feedback or a reason the last plan failed.
    - Ticket has the `design` label or changes UI, `product.md` has no `**Design:**` link, and the
      repo's `Design tool:` is not `none`: run `floatman:design-ticket` first.
    - Write or update the docs, run `floatman:doc-visuals` on them, then run `floatman:doc-review`
-     on all new or changed docs in one review. Loop until `approved`. Never ask doc approval with AskUserQuestion.
+     on all new or changed docs in one review. Loop until `approved`.
    - No doc needed: say so in one line and go on.
    - Revision round: re-review only the docs that change.
-3. Call `EnterPlanMode`. Start from the research file; explore read-only only its gaps and open
-   questions. Do not edit any file except the plan file.
+3. Start from the research file; explore read-only only its gaps and open questions. Until the
+   plan is approved, edit no file except the plan file `<scratchpad>/plan/TICKET<NNN>.md`.
 4. Write the plan with these sections:
    - Goal (ticket ID + title)
    - Acceptance criteria. Missing or unclear: ask the user per [ask.md](../commit/reference/ask.md).
@@ -40,8 +42,7 @@ Optional: review feedback or a reason the last plan failed.
    - Risks
    - Out of scope
    - If this is a revision: "Feedback addressed", one line per earlier comment or annotation.
-5. Call `ExitPlanMode`. Plannotator answers with the review's URL: send it to the Plannotator Inbox,
-   as [doc-review](../doc-review/SKILL.md) step 3 does, on the ticket's thread.
-6. Feedback comes back (plan denied): revise to address every annotation, then call `ExitPlanMode` again.
+5. Run `floatman:doc-review` on the plan file, on the ticket's thread.
+6. `changes requested`: revise to address every annotation, then run doc-review again.
    Never resubmit an unchanged plan.
 7. Approved: stop. Write no code in this skill.

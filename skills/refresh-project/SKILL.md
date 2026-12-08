@@ -71,7 +71,7 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    - Returns: the confirmed setup and the changes the user asked for.
 4. **Pick fixes.** List each fix: a `missing` or `drift` check, or a change from step 3, with
    exactly what it does (file created, lines added, command run, `git mv` list). Ask which to apply
-   with one `:::question-multi` (AskUserQuestion `multiSelect`). None picked, or all `ok` and
+   with one multi-choice question (`:::question-multi`). None picked, or all `ok` and
    nothing changed: say the setup is healthy, end.
 5. **Fix.** Tree not clean: stop and show it. `git switch -c chore/refresh-project` (never fix on
    `main`). Apply each picked fix the way init-project does it:

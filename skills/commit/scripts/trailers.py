@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Print git `--trailer` args with AI audit metadata read from the live Claude Code session.
+"""Print git `--trailer` args with AI audit metadata read from the live agent session.
 
+One reader per harness (READERS); the first whose detect() matches the env supplies the values.
 Every value comes from env vars or the session transcript; missing sources are omitted
-(with a warning on stderr), never guessed.
+(with a warning on stderr), never guessed. No reader matches: `AI-Harness: unknown` only.
 """
 import json
 import os
@@ -41,24 +42,50 @@ def parse_transcript(path: Path) -> tuple[str | None, list[str]]:
     return model, sorted(tools)
 
 
-def build_trailers(env: dict) -> list[tuple[str, str]]:
-    trailers: list[tuple[str, str]] = []
+def read_claude_code(env: dict) -> dict:
     session_id = env.get("CLAUDE_CODE_SESSION_ID")
     transcript = find_transcript(session_id) if session_id else None
     model, tools = parse_transcript(transcript) if transcript else (None, [])
+    return {
+        "model": model,
+        "coauthor": f"Claude ({model}) <noreply@anthropic.com>" if model else None,
+        "session_id": session_id,
+        "effort": env.get("CLAUDE_EFFORT"),
+        "tools": tools,
+        "transcript": transcript.name if transcript else None,  # file name only, no local path
+    }
 
-    if model:
-        trailers.append(("Co-authored-by", f"Claude ({model}) <noreply@anthropic.com>"))
-        trailers.append(("AI-Model", model))
-    if session_id:
-        trailers.append(("AI-Execution-ID", session_id))
-    if env.get("CLAUDE_EFFORT"):
-        trailers.append(("AI-Effort", env["CLAUDE_EFFORT"]))
-    if tools:
-        trailers.append(("AI-Tools-Invoked", ", ".join(tools)))
-    if transcript:
-        trailers.append(("AI-Tool-Logs", transcript.name))  # file name only, no local path
 
+# (name, detect(env), read(env)). Add a harness here; keep the dict keys of read_claude_code.
+READERS = [
+    ("claude-code", lambda env: "CLAUDE_CODE_SESSION_ID" in env or "CLAUDECODE" in env, read_claude_code),
+]
+
+
+def build_trailers(env: dict) -> list[tuple[str, str]]:
+    name, info = "unknown", {}
+    for reader_name, detect, read in READERS:
+        if detect(env):
+            name, info = reader_name, read(env)
+            break
+
+    trailers: list[tuple[str, str]] = []
+    if info.get("coauthor"):
+        trailers.append(("Co-authored-by", info["coauthor"]))
+    trailers.append(("AI-Harness", name))
+    if info.get("model"):
+        trailers.append(("AI-Model", info["model"]))
+    if info.get("session_id"):
+        trailers.append(("AI-Execution-ID", info["session_id"]))
+    if info.get("effort"):
+        trailers.append(("AI-Effort", info["effort"]))
+    if info.get("tools"):
+        trailers.append(("AI-Tools-Invoked", ", ".join(info["tools"])))
+    if info.get("transcript"):
+        trailers.append(("AI-Tool-Logs", info["transcript"]))
+
+    if name == "unknown":
+        print("warning: no session reader for this harness, only AI-Harness is set", file=sys.stderr)
     missing = {"AI-Model", "AI-Execution-ID", "AI-Effort", "AI-Tools-Invoked", "AI-Tool-Logs"}
     for key in sorted(missing - {k for k, _ in trailers}):
         print(f"warning: no source for {key}, omitted", file=sys.stderr)
@@ -78,7 +105,9 @@ def self_test() -> None:
         ]
         p.write_text("\n".join(json.dumps(x) for x in lines) + "\nnot json\n")
         assert parse_transcript(p) == ("claude-y", ["Bash", "Read"]), parse_transcript(p)
-    assert build_trailers({}) == []
+    assert build_trailers({}) == [("AI-Harness", "unknown")]
+    assert build_trailers({"CLAUDE_EFFORT": "high", "CLAUDECODE": "1"}) == [
+        ("AI-Harness", "claude-code"), ("AI-Effort", "high")]
     print("self-test ok")
 
 

@@ -23,7 +23,7 @@ in `AGENTS.md`, changes staged, nothing committed.
    - `design/tokens.json` from `templates/tokens.json`.
    - `design/assets/` with a `.gitkeep`.
    - Returns: files created.
-2. **Interview** with AskUserQuestion, one round, short answers. Skip it when `design/README.md`
+2. **Interview** per ask.md, one round, short answers. Skip it when `design/README.md`
    is already filled in (not the stub, not the bare template):
    - Product in one sentence, and who uses it.
    - Surfaces (web, mobile, desktop, extension, CLI).

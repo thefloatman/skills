@@ -25,8 +25,8 @@ Or inside a session: `/plugin marketplace add thefloatman/floatman-skills`, then
 npx skills@latest add thefloatman/floatman-skills -a <agent>   # omit -a to choose
 ```
 
-Update with `npx skills@latest update`. The skills are written for Claude Code first: in other
-agents, plan approval, subagents and commit trailers may not work yet.
+Update with `npx skills@latest update`. Every skill runs there too, with chat fallbacks where the
+agent lacks a tool: see [Best setup vs minimal setup](#best-setup-vs-minimal-setup).
 
 ### 2. Run `/floatman:init-project`
 
@@ -40,12 +40,36 @@ Give it an idea or a ticket ID, and it takes the work from ticket to shipped com
 
 ## Requirements
 
-| Needed for | Tool |
+floatman works with just an agent and git. Each extra tool makes a step nicer or cheaper; without
+it, the skill falls back to the chat. Where the fallbacks are defined:
+[harness.md](skills/commit/reference/harness.md) and [ask.md](skills/commit/reference/ask.md).
+
+### Best setup vs minimal setup
+
+| Step | Best: Claude Code + extras | Minimal: any agent, nothing else |
+|---|---|---|
+| Questions and approvals | Plannotator Inbox: answer later, nothing blocks | Asked in the chat; the agent waits for you |
+| Plan, spec and design review | Plannotator: annotate lines in the browser, one gate | Files listed in the chat, you reply "approved" or what to change |
+| Code review verdict | Plannotator diff review with the AI findings pre-annotated | `git diff --stat` and findings in the chat, you approve or request changes |
+| Research and AI review | Parallel read-only subagents on cheaper models (Sonnet, Haiku) | The main agent reads one focus after another: slower, more tokens on the main model |
+| Commit trailers | Model, session, effort, tools used, transcript name | `AI-Harness: unknown` only |
+| AI session log notes (opt-in) | Scrubbed transcript as a git note | Skipped, with a warning |
+| Diagram render check | `npx` + mermaid-cli + Chrome | Skipped; diagrams kept simple |
+| Tickets and design | Any option below | Markdown tickets; build in code or Markdown wireframes |
+
+The best setup needs:
+
+| Tool | For |
 |---|---|
-| Everything | Claude Code and git |
-| Reviews and approvals | [Plannotator](https://github.com/backnotprop/plannotator) |
-| Commit trailers, AI session log notes, design export | `python3` |
-| Diagram render check | `npx` (runs `@mermaid-js/mermaid-cli`) and Chrome |
+| [Claude Code](https://claude.com/claude-code) | Plugin install, subagents with model choice, session data for commit trailers |
+| [Plannotator](https://github.com/backnotprop/plannotator) | Reviews in the browser and the Inbox |
+| `python3` | Commit trailers, session log notes, design frame export |
+| `npx` and Chrome | Mermaid diagram render check |
+
+Other harnesses (Codex, OpenCode, Cursor, ...) sit in between: they get every step, with the
+fallback wherever they lack a tool. Commit trailers read Claude Code sessions only so far; adding a
+reader for another harness is one function in
+[trailers.py](skills/commit/scripts/trailers.py).
 
 ### You pick: tickets and design
 

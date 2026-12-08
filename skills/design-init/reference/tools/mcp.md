@@ -4,8 +4,8 @@ Operations and rules: [design-tools.md](../design-tools.md). `Design tool: figma
 another design tool reached through an MCP server.
 
 The tool's MCP server is the only way in: the claude.ai connector (e.g. `mcp__claude_ai_Figma__*`)
-or a server the user added. Tool names differ per server and change over time: find them in the
-harness's MCP tool list (Claude Code: ToolSearch `<tool name>`) and use the closest match for each step. Never use the tool's REST API or
+or a server the user added. Tool names differ per server and change over time: **load-mcp** `<tool name>`
+([harness.md](../../../commit/reference/harness.md)) and use the closest match for each step. Never use the tool's REST API or
 a browser instead.
 
 ## Modes

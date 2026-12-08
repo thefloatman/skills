@@ -9,7 +9,8 @@ report a stop and what to do on No.
 
 - The `plannotator_inbox` tool is available: use the Inbox. End your turn after a question; the
   answer comes back as a message.
-- Otherwise: AskUserQuestion for questions, the chat for stops.
+- Otherwise: the harness's question tool (Claude Code: AskUserQuestion) for questions; no such
+  tool: ask in the chat and end your turn. Stops go to the chat.
 
 ## Thread
 

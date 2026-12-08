@@ -6,7 +6,7 @@ Jira is reached only through the claude.ai Atlassian MCP connector (`mcp__claude
 Never use a Jira CLI, curl or the REST API directly.
 
 ## Setup (every session)
-1. The tools are deferred: load them with ToolSearch `+Atlassian jira`.
+1. **load-mcp** the Atlassian tools ([harness.md](../../commit/reference/harness.md)).
 2. Only `authenticate` is listed: the connector is not signed in. Run it, give the user the
    link it returns, and wait until they say they signed in. Then load the tools again.
    Connector failed to connect: tell the user and stop.
@@ -14,8 +14,8 @@ Never use a Jira CLI, curl or the REST API directly.
    epics. Cloud ID missing: `getAccessibleAtlassianResources`, ask which site if several, and tell
    the user to add the line.
 
-Tool names below are the connector's at the time of writing. A name is missing: ToolSearch
-`+Atlassian <verb>` and use the closest match. Every call takes `cloudId`.
+Tool names below are the connector's at the time of writing. A name is missing: look for the Atlassian tool
+closest to `<verb>` and use it. Every call takes `cloudId`.
 
 ## Concepts
 
@@ -55,7 +55,7 @@ the user's name.
 
 ## Setup (init-project)
 1. Run the session setup above.
-2. `getVisibleJiraProjects`: ask which project with AskUserQuestion (key and name).
+2. `getVisibleJiraProjects`: ask which project (key and name), per [ask.md](../../commit/reference/ask.md).
 3. Stories: for each `story:` name, ask for its epic key, or `TBD`. Never create epics on your own.
 4. Never create issues during setup.
 

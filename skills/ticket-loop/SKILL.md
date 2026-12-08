@@ -35,9 +35,9 @@ stop report per ask.md, then delete the marker.
      `$ARGUMENTS` as the filter. No ticket chosen: stop.
 3. `ticket-pick` with the chosen ID.
 4. `ticket-research`: read-only subagents research the ticket; summary in the scratchpad.
-5. `ticket-plan`: specs, DRs and design approved in Plannotator first, then the plan. Wait for approval.
+5. `ticket-plan`: specs, DRs and design approved first, then the plan (doc-review). Wait for approval.
 6. `ticket-implement`. Plan turns out wrong: back to step 5 with the reason.
-7. `ticket-review` (reviewer subagents, fixes until clean, then your verdict in Plannotator).
+7. `ticket-review` (reviewer subagents, fixes until clean, then your verdict).
    `changes requested`: back to step 5 with the feedback.
 8. `ticket-ship`. User picks "Stop": end the loop here with a summary.
 9. Summary in two lines: ticket ID + title, commit hash on main. Then ask whether to start the next

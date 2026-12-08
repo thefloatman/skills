@@ -43,7 +43,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
    - Read any existing `AGENTS.md` / `CLAUDE.md`. Their rules stay.
    - A root `docs/` or `design/` that is not floatman's (a docs site, assets): note it for step 3.
    - Returns: mode, code folders found, existing `Floatman folder:` line, clashing folders.
-3. **Ask** with AskUserQuestion:
+3. **Ask** per [ask.md](../commit/reference/ask.md):
    - Floatman folder, options in this order:
      - `Repo root`: `docs/`, `design/`, `.logs/` at the root.
      - `floatman/`: one visible folder, no clash with an existing `docs/`.

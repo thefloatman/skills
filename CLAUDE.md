@@ -43,6 +43,10 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
     answer) and reports a stop. Both go to the Plannotator Inbox when it is available, otherwise to
     AskUserQuestion and the chat. It also says what to tell the user on No, and how terminal-only
     steps (`/clear`, permission prompts) are announced as Inbox action items.
+  - `commit/reference/harness.md` names the capabilities skills use in **bold** (**delegate-read**,
+    **run-long**, **open-browser**, **load-mcp**), `<scratchpad>` and other terms, each with a
+    fallback for harnesses without that tool. Keep Claude Code tool names out of skills: put them
+    there. `commit/scripts/trailers.py` has one session reader per harness (`READERS`).
   - `ticket-review/reference/criteria.md` lists the reviewer criteria, which of the two reviewers covers each, its model and the
     JSON output format.
 - **Design skills:** `design-init/reference/design-tools.md` defines the design operations

@@ -3,9 +3,9 @@
 Operations and concepts: [tickets.md](tickets.md). `Ticket platform: trello`.
 
 Trello is reached only through a Trello MCP server the user adds; none ships with Claude Code.
-Never use the Trello REST API, curl or a browser directly. Tool names differ per server: find them
-in the harness's MCP tool list (Claude Code: ToolSearch `trello`) and use the closest match for
-each operation below.
+Never use the Trello REST API, curl or a browser directly. Tool names differ per server: **load-mcp**
+`trello` ([harness.md](../../commit/reference/harness.md)) and use the closest match for each
+operation below.
 
 ## Setup (every session)
 1. Load the Trello MCP tools. None: tell the user to add a Trello MCP server, and stop. Only

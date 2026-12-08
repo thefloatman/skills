@@ -8,7 +8,8 @@ description: Ticket workflow step 5 - review the latest ticket round with two re
 Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
 Reviewer criteria, inputs and output: [reference/criteria.md](reference/criteria.md).
 
-**Input:** ticket branch whose last commit is the latest ticket-implement round, approved plan in context.
+**Input:** ticket branch whose last commit is the latest ticket-implement round, approved plan
+`<scratchpad>/plan/TICKET<NNN>.md` (in context or on disk).
 Only this round's code is reviewed: earlier rounds were reviewed already.
 **Leaves:** a verdict - `approved` (go to ticket-ship) or `changes requested` (go to ticket-plan) -
 plus any `<id>: review fixes` commits. Feedback is saved as a ticket comment. Diffs and findings stay
@@ -23,12 +24,11 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    `BASE` = `git rev-parse HEAD~1` (the commit before this round). `git diff BASE..HEAD --stat -- <code>`
    is empty: say "No code changes in this round; nothing to review", skip steps 3-8 and ask the
    verdict per [ask.md](../commit/reference/ask.md) ("Approve", "Request changes"); Request changes goes to step 10.
-3. **Agent review.** Write `git diff BASE..HEAD -- <code>` to `<scratchpad>/review/round.diff`. Spawn
-   the two reviewers (A and B) from [criteria.md](reference/criteria.md) in ONE message (Agent tool),
-   so they run in parallel. Agent type: `floatman:ticket-reviewer` if listed. Its short tool list
-   keeps MCP tool schemas out of its context. Not listed: `general-purpose`, told never to edit.
-   Use the model the criteria name (Agent tool `model`). Give each reviewer its two criteria and the
-   inputs from criteria.md. Collect the JSON findings.
+3. **Agent review.** Write `git diff BASE..HEAD -- <code>` to `<scratchpad>/review/round.diff`. Run
+   the two reviewers (A and B) from [criteria.md](reference/criteria.md) with **delegate-read**
+   ([harness.md](../commit/reference/harness.md)), on the models the criteria name. Agent type:
+   `floatman:ticket-reviewer` if listed: its short tool list keeps MCP tool schemas out of its
+   context. Give each reviewer its two criteria and the inputs from criteria.md. Collect the JSON findings.
 4. **Filter vs. intent.** For each finding, open the code and keep it only if it is real and in scope
    of the ticket and the approved plan. Dismissed findings keep a one-line reason. A kept finding that
    needs a plan change: stop and go to ticket-plan with it.
@@ -38,9 +38,12 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    subagents: fix diffs are small, and you already hold the findings. Spawn the reviewers again (step 3)
    only when the fix diff is over ~200 lines. Repeat until no finding is kept, at most 3 rounds. Findings
    still kept after 3 rounds go to the user unfixed.
-6. **Human review.** Open Plannotator in the background on the whole round. Do not use the
+6. **Human review.** No `plannotator` CLI: show `git diff BASE..HEAD --stat -- <code>`, the round's
+   commits and the dismissed or unfixed findings, ask per [ask.md](../commit/reference/ask.md)
+   ("Approve", "Request changes" with the feedback as an open answer), and go to step 9's decision.
+   Otherwise open Plannotator on the whole round with **run-long**. Do not use the
    `plannotator-review` skill: it blocks, so nothing can be posted while it waits. Pick a free port
-   between 20000 and 40000, then run with `run_in_background: true` and `timeout: 7200000`:
+   between 20000 and 40000, then run:
    `git diff BASE..HEAD -- <code> | PLANNOTATOR_PORT=<port> plannotator review --patch-file -`.
 7. Dismissed or unfixed findings exist: write them as one annotations batch (format below) to
    `<scratchpad>/review/annotations.json`, the reason or "unfixed after 3 rounds" in `text`, and post it:

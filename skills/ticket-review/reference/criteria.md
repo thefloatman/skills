@@ -12,7 +12,8 @@ Fewer reviewers cost fewer tokens: every subagent starts by loading the whole se
 - The repo root, to read the code around the diff. Read-only: never edit, write, commit or run
   anything that changes state.
 - "Read only the files and lines the diff touches, plus their direct callers and tests.
-  Budget: at most 8 tool calls."
+  Budget: at most 8 tool calls." Shell use: `git diff`, `git log`, `git show`, `grep`, `ls` only.
+- Without subagents (harness.md, **delegate-read**) you are the reviewer: follow these same rules.
 
 ## Output (every reviewer)
 

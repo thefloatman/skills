@@ -190,6 +190,7 @@ def note_for(rev: str) -> None:
     value = git("log", "-1", "--format=%(trailers:key=AI-Tool-Logs,valueonly)", rev)
     session = next((v.strip() for v in value.splitlines() if v.strip()), "").removesuffix(".jsonl")
     if not session:
+        warn(f"no AI-Tool-Logs trailer on {rev} (harness without a transcript reader), no note")
         return
     path = find_transcript(session)
     if not path:

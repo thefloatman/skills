@@ -28,8 +28,8 @@ each needs; never mark one as recommended. The user picks.
 
 D picked: ask which tool, then the mode.
 - Tool: list OpenPencil, Figma, Penpot, each marked found or not found in this session:
-  OpenPencil `command -v op`; the others when the harness lists MCP tools under their name
-  (Claude Code: ToolSearch `<name>`).
+  OpenPencil `command -v op`; the others when **load-mcp** `<name>`
+  ([harness.md](../../commit/reference/harness.md)) finds their MCP tools.
   Not found: say what to install or connect (the driver's **ready**), and let the user pick another option.
 - Mode: `claude-designs` (Claude draws the screens, the user approves them) or `human-designs`
   (the user designs, Claude reads the design, checks it against the tokens and links it).

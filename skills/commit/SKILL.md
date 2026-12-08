@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live Claude Code session, plus a scrubbed transcript git note when the repo opts in, after the user answers yes (in the Plannotator Inbox when available). Use for /floatman:commit, or when another floatman skill or the user asks to commit staged work.
+description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live agent session (Claude Code has a reader; other harnesses get fewer trailers), plus a scrubbed transcript git note when the repo opts in, after the user answers yes (in the Plannotator Inbox when available). Use for /floatman:commit, or when another floatman skill or the user asks to commit staged work.
 ---
 
 # Commit
@@ -12,7 +12,7 @@ trailers from real session data. Never type trailer values yourself.
 
 1. Run `git status` and `git diff --staged`.
    - Nothing staged: ask the user what to stage. Never run `git add -A` or `git add .` on your own.
-2. Write the message to a file in your scratchpad directory (not the repo):
+2. Write the message to a file in `<scratchpad>` ([harness.md](reference/harness.md)), not the repo:
    - Title: imperative, max 50 characters.
    - Blank line, then a body: what changed and why, wrapped at 72 columns.
    - No trailers, no `Co-authored-by` line.

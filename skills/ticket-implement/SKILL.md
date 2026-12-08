@@ -10,7 +10,8 @@ description: Ticket workflow step 4 - implement the approved ticket plan and run
 
 ## Steps
 
-1. No approved plan in context: stop and run ticket-plan.
+1. No approved plan (in context, or `<scratchpad>/plan/TICKET<NNN>.md` that doc-review approved): stop
+   and run ticket-plan.
 2. Implement exactly the approved plan. Follow the repo's `AGENTS.md` / `CLAUDE.md` style rules.
    Add or update the tests the plan names. The code changes what a doc's diagram shows: run
    `floatman:doc-visuals` on that doc. Single writer: you edit the code yourself; never
