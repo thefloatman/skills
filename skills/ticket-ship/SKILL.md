@@ -55,7 +55,7 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
       never force.
     - No: push nothing. Tell the user `main` is N commits ahead of `<remote>/main` and the ticket
       data is not synced. Next steps: run `git push <remote> main` (and `refs/notes/ai-logs`), then the platform's **sync**
-      command from the reference (git-bug: `GB push <remote>`, e.g. `scripts/gb push <remote>`),
+      command from the reference (git-bug: `GB push <remote>`, e.g. `scripts/gb push <remote>`; Markdown, Jira, Trello: nothing),
       or ask Claude to push.
 
 End with: commit hash on main, number of branch commits squashed, ticket status, what was pushed.

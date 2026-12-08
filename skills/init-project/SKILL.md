@@ -1,6 +1,6 @@
 ---
 name: init-project
-description: Set up a repo, new or existing, for the floatman workflow - docs/DR and docs/specs templates, design/ folder and .logs/ session logs (at the root, in floatman/ or in .floatman/), AGENTS.md rules and the ticket platform (git-bug or Jira). Leaves the code layout alone. Use for /floatman:init-project [components].
+description: Set up a repo, new or existing, for the floatman workflow - docs/DR and docs/specs templates, design/ folder and .logs/ session logs (at the root, in floatman/ or in .floatman/), AGENTS.md rules the ticket platform (Markdown, git-bug, Jira or Trello) and the design tool, each picked from a menu sorted by token cost. Leaves the code layout alone. Use for /floatman:init-project [components].
 argument-hint: "[components]"
 disable-model-invocation: true
 ---
@@ -53,9 +53,12 @@ Code stays where it is. This skill never moves, creates or restructures code fol
    - Components: labels for tickets and test hooks, not folders. Default: `$ARGUMENTS`, else the
      code folders found, else `backend, cli, frontend`.
    - Initial `story:` labels (epics). Free text through "Other".
-   - Ticket platform: `git-bug` (default) or `jira`. An existing `Ticket platform:` line in
-     `AGENTS.md` is the default.
-   - Does the project have a UI? Yes: step 8 runs design-init. No: `design/` gets only its README.
+   - Ticket platform: an existing `Ticket platform:` line in `AGENTS.md`: ask `Keep <platform>` /
+     `Change` first. Otherwise, or Change: the menu in
+     [tickets.md](../ticket-pick/reference/tickets.md#menu), in its order, with its cost and needs
+     lines and, for an external tracker, its compatibility note. No default, no recommendation.
+   - Does the project have a UI? Yes: step 8 runs design-init, which asks for the design tool.
+     No: `design/` gets only its README.
    - Store AI session transcripts as git notes (trimmed, no PII; the `## AI Session Logs`
      section of the template)? Yes: keep that section in step 4 and run
      `git config notes.rewriteRef refs/notes/ai-logs`. No: leave the section out.
@@ -66,7 +69,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
      Skip it when the project has a UI (step 8 writes it).
    - `.gitignore`: append `<fm>.logs/` if missing. Sessions create the folder.
    - Root `AGENTS.md` from `templates/AGENTS.md`, placeholders filled (`{{project}}`, `{{fm}}`,
-     `{{fm_dir}}`, `{{components}}`, `{{stories}}`; `{{ticket_platform_block}}` in step 5).
+     `{{fm_dir}}`, `{{components}}`, `{{stories}}`; `{{ticket_platform_block}}` in step 5, `{{design_tool_block}}` in step 8).
      `{{fm}}` is `<fm>`; `{{fm_dir}}` is `.`, `floatman` or `.floatman`.
      Fill the component table: one row per component, its folder (`.` for root code, `TBD` when
      none yet) and test command. Root `AGENTS.md` exists: add the missing sections only, then show the diff.
@@ -74,7 +77,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
      Uncomment one test hook per component that has tests; fill in its folder and test command.
    - Returns: files created and edited.
 5. **Ticket platform.** Follow the chosen adapter's "Setup (init-project)" section
-   ([git-bug](../ticket-pick/reference/git-bug.md), [jira](../ticket-pick/reference/jira.md)).
+   (adapters listed in [tickets.md](../ticket-pick/reference/tickets.md#which-platform)).
    Then replace `{{ticket_platform_block}}` in `AGENTS.md` with the adapter's "AGENTS.md block",
    its placeholders filled. Setup skipped: fill what is known, `TBD` for the rest.
    An existing `AGENTS.md` with a `Ticket platform:` line keeps it; a different choice: show both, ask.
@@ -85,11 +88,14 @@ Code stays where it is. This skill never moves, creates or restructures code fol
 7. **First decision record.** Ask whether to add `<fm>docs/DR/<YYYYMMDD>-ADR001-floatman-layout.md`
    from the DR template: where the floatman folders live and why, and that code layout is the
    project's own choice. No: skip it. Tell the user they can add it later by copying the template.
-8. **UI project:** invoke `floatman:design-init`.
+8. **Design.** UI project: invoke `floatman:design-init`; it asks for the design tool and fills
+   `{{design_tool_block}}`. No UI: replace `{{design_tool_block}}` with `Design tool: none` and the
+   line `- No UI. Run /floatman:design-init to add a design tool.`
 9. **End.**
    - Stage only the files this skill created, moved or edited (never `git add -A` or `git add .`).
    - Run `floatman:commit` (it asks yes or no).
    - git-bug: ticket data is pushed separately: `scripts/gb push <remote>`.
 
 End with: mode (new/existing), floatman folder, components, files created, moved paths (if any),
-ticket platform and its settings (git-bug identity IDs, or Jira site and project), and anything skipped.
+ticket platform and its settings (git-bug identity IDs, Jira site and project, Trello board), design
+tool and mode, and anything skipped.

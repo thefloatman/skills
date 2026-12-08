@@ -19,8 +19,8 @@ Optional: review feedback or a reason the last plan failed.
 2. **Docs first.** Decide which docs the ticket needs, from the repo's `AGENTS.md` (spec folder,
    DR kinds and templates). Typical: `product.md` for new behavior or UI, `tech.md` for a non-trivial
    "how", a DR for a major tech, product, design, data or security choice.
-   - Ticket has the `design` label or changes UI, and `product.md` has no `**Design:**` link: run
-     `floatman:design-ticket` first.
+   - Ticket has the `design` label or changes UI, `product.md` has no `**Design:**` link, and the
+     repo's `Design tool:` is not `none`: run `floatman:design-ticket` first.
    - Write or update the docs, run `floatman:doc-visuals` on them, then run `floatman:doc-review`
      on all new or changed docs in one review. Loop until `approved`. Never ask doc approval with AskUserQuestion.
    - No doc needed: say so in one line and go on.

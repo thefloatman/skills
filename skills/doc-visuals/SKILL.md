@@ -21,13 +21,13 @@ None given and none written in this conversation: ask which files, or stop.
 fits. Nothing staged or committed.
 
 **Code-based only.** Diagrams are fenced ```` ```mermaid ```` blocks. Never export, embed or link
-images or screenshots. UI is shown by the `**Design:**` link to the OpenPencil page, never pictures.
+images or screenshots. UI is shown by the `**Design:**` link to the design, never pictures.
 
 ## Which diagram
 
 | Doc | Where | Diagram |
 |-----|-------|---------|
-| `product.md` | User Flows | `flowchart` of the user flow: screens and states as nodes, user actions as edge labels. UI ticket: `**Design:** design/<name>.op, page \`Ticket / TICKET<NNN> <id> <slug>\`` under `**Related:**` |
+| `product.md` | User Flows | `flowchart` of the user flow: screens and states as nodes, user actions as edge labels. UI ticket: the `**Design:**` link under `**Related:**`, in the form the design tool's **link** gives ([design-tools.md](../design-init/reference/design-tools.md)) |
 | `tech.md` | Design | `flowchart` of the components touched and how they connect; plus `sequenceDiagram` for a request or data flow across components |
 | `tech.md` | where it applies | `stateDiagram-v2` for a state machine (job, upload, screen states); `erDiagram` for a schema change |
 | DR | Context, Outcome | current structure in Context, chosen structure in Outcome. Options differ in shape: one small diagram per option |
@@ -54,8 +54,8 @@ images or screenshots. UI is shown by the `**Design:**` link to the OpenPencil p
    over the doc text: a drift gets one line under the diagram (`Note: the code now ...`). Never
    rewrite requirements, acceptance criteria or decisions.
 3. **Write** the diagrams from the table above into the named section, per the conventions.
-   UI doc without a `**Design:**` link: find the `Ticket / TICKET<NNN> ...` page (`op` CLI when
-   OpenPencil runs, else `git log -S "TICKET<NNN>" -- design/`) and add the link; none found: say so.
+   UI doc without a `**Design:**` link: find the ticket's design (the design tool's **link** form,
+   else `git log -S "TICKET<NNN>" -- design/`) and add the link; none found: say so.
 4. **Check** every changed doc renders. Write each to a scratchpad copy, then:
    `npx -y @mermaid-js/mermaid-cli@11.17.1 -i <scratchpad>/doc-visuals/<doc>.md -o <scratchpad>/doc-visuals/out/<doc>.md`
    Exit code 1 means a parse error: fix the diagram and run it again.

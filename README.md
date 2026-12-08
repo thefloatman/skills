@@ -3,24 +3,73 @@
 Claude Code skills for taking a ticket from idea to shipped commit: research, plan, implement,
 review and ship, with the user approving each step. It ships as a Claude Code plugin.
 
-## Install
+## Installation (30-second setup)
+
+Pick one install method per agent. Installing both gives you every skill twice.
+
+### 1. Get the skills
+
+**Claude Code** (plugin; update it from the `/plugin` menu):
 
 ```
-/plugin marketplace add thefloatman/floatman-skills
-/plugin install floatman@floatman
+claude plugin marketplace add thefloatman/floatman-skills
+claude plugin install floatman@floatman
 ```
 
-Skills are invoked as `/floatman:<name>`.
+Or inside a session: `/plugin marketplace add thefloatman/floatman-skills`, then
+`/plugin install floatman@floatman`. Skills are invoked as `/floatman:<name>`.
+
+**Any other agent** (Codex, OpenCode, Cursor, ...; copies editable files, updated by hand):
+
+```
+npx skills@latest add thefloatman/floatman-skills -a <agent>   # omit -a to choose
+```
+
+Update with `npx skills@latest update`. The skills are written for Claude Code first: in other
+agents, plan approval, subagents and commit trailers may not work yet.
+
+### 2. Run `/floatman:init-project`
+
+Once per repo. It asks where floatman keeps its docs, your components and stories, where tickets
+live (Markdown, git-bug, Jira, Trello) and, for a UI, how screens are designed (code, Markdown,
+HTML, or a design tool through MCP). Change any of it later with `/floatman:refresh-project`.
+
+### 3. Run `/floatman:flow`
+
+Give it an idea or a ticket ID, and it takes the work from ticket to shipped commit.
 
 ## Requirements
 
 | Needed for | Tool |
 |---|---|
+| Everything | Claude Code and git |
 | Reviews and approvals | [Plannotator](https://github.com/backnotprop/plannotator) |
-| Tickets | [git-bug](https://github.com/git-bug/git-bug), or Jira through the claude.ai Atlassian connector |
 | Commit trailers, AI session log notes, design export | `python3` |
 | Diagram render check | `npx` (runs `@mermaid-js/mermaid-cli`) and Chrome |
-| Design skills (optional) | OpenPencil and its `op` CLI |
+
+### You pick: tickets and design
+
+`init-project` asks where tickets live and how screens are designed. Each menu is sorted by token
+cost, cheapest first; change your pick later with `refresh-project`.
+
+| Tickets (`Ticket platform:`) | Tokens | Needs |
+|---|---|---|
+| Markdown files in the repo | Lowest | Nothing |
+| git-bug | Low | [git-bug](https://github.com/git-bug/git-bug) |
+| Jira | High | The claude.ai Atlassian connector |
+| Trello | High | A Trello MCP server |
+
+| Design (`Design tool:`) | Extra tokens per UI ticket | Needs |
+|---|---|---|
+| Build in code | About none | Nothing |
+| Markdown wireframes | Low | Nothing |
+| HTML mockups | Medium | Nothing |
+| Design tool through MCP: OpenPencil, Figma, Penpot | High | The tool and its MCP server or CLI |
+
+External trackers and design tools may not be 100% compatible with the floatman flow, especially
+with custom workflows or other MCP servers. If something does not fit, open an
+[issue](https://github.com/thefloatman/floatman-skills/issues), or write your own adapter and point
+`AGENTS.md` at it (`Ticket adapter: <path>`, `Design driver: <path>`).
 
 ## Workflow
 
@@ -103,9 +152,9 @@ _Rounded: read-only subagents on cheaper models. Square: the main model, the onl
 | `commit` | Commit staged changes with AI audit trailers |
 | `doc-review [files...]` | Review docs in Plannotator |
 | `doc-visuals [files or folders...]` | Add Mermaid diagrams to docs and check they render |
-| `design-init` | Create `design/`: brand guide, tokens, OpenPencil file |
-| `design-ticket [ticket-id]` | Design a ticket's screens in OpenPencil |
-| `design-review [ticket-id \| page name]` | Review a ticket's design in Plannotator |
+| `design-init` | Create `design/`: brand guide, tokens, and the design tool you pick |
+| `design-ticket [ticket-id]` | Design a ticket's screens with the repo's design tool |
+| `design-review [ticket-id \| page name]` | Review a ticket's design |
 
 ## License
 

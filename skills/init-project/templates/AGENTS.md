@@ -99,7 +99,7 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
 ### Specs (`{{fm}}docs/specs/`)
 - One folder per ticket: `{{fm}}docs/specs/TICKET<NNN>-<ticket-id>-<short-slug>/`, where `<ticket-id>`
   is the ticket ID as the platform writes it and the slug matches the branch slug
-  (e.g. `TICKET007-64bcf26-list-jobs/` on git-bug, `TICKET007-PROJ-42-list-jobs/` on Jira).
+  (e.g. `TICKET007-64bcf26-list-jobs/` on git-bug or Markdown, `TICKET007-PROJ-42-list-jobs/` on Jira).
 - Each folder holds `product.md` (what and why) and/or `tech.md` (how).
 - Start from `{{fm}}docs/specs/TEMPLATE-product.md` and `{{fm}}docs/specs/TEMPLATE-tech.md`.
 - Link the spec folder in the ticket. Major technology choices go in a DR; the tech
@@ -107,10 +107,10 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
 
 ## Design
 - `{{fm}}design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.
-- Design source of truth: `{{fm}}design/<name>.op` (OpenPencil) plus `{{fm}}design/tokens.json`. Never upload designs to Claude.
-- Drive OpenPencil with the `op` CLI (the app must be running). Read the design with `op read_nodes` and
-  `op get_screenshot`, never by reading the `.op` file.
-- Set up `{{fm}}design/` with `/floatman:design-init`. UI tickets get their screens designed on a
-  `Ticket / TICKET<NNN> <ticket-id> <slug>` page with `floatman:design-ticket` before planning, reviewed in
-  Plannotator; the approved page is linked as `**Design:**` in the ticket's `product.md`.
-  Clear the `Scratch` page before committing.
+- Tokens: `{{fm}}design/tokens.json`, the source every design tool uses. Never copy designs
+  outside the chosen design tool.
+- UI tickets get their screens designed with `floatman:design-ticket` before planning; the approved
+  design is linked as `**Design:**` in the ticket's `product.md`. Set up or change the design tool
+  with `/floatman:design-init`.
+
+{{design_tool_block}}

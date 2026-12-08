@@ -5,7 +5,7 @@
 **Date:** <Month D, YYYY>
 **Authors:** <names>
 **Related:** <tech spec, DRs, other ticket IDs>
-**Design:** <design/<name>.op, page `Ticket / TICKET<NNN> <id> <slug>`; UI tickets only>
+**Design:** <where the approved design lives, per the repo's design tool; UI tickets only>
 
 ---
 

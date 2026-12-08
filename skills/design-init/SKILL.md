@@ -1,16 +1,18 @@
 ---
 name: design-init
-description: Bootstrap the repo's design/ folder - brand guide, tokens.json and an OpenPencil file (design/<name>.op) with the tokens as variables - from a short interview, kept as local files. Use for /floatman:design-init, or when init-project sets up a project with a UI.
+description: Bootstrap or change the repo's design setup - brand guide, tokens.json, and the design tool the user picks from a menu sorted by token cost (build in code, Markdown wireframes, HTML mockups, or a design tool through MCP such as OpenPencil, Figma or Penpot) - from a short interview, kept as local files. Use for /floatman:design-init, or when init-project or refresh-project sets up a project with a UI.
 ---
 
 # Design init
 
 Templates: [templates/](templates/).
+Design tools, menu and drivers: [reference/design-tools.md](reference/design-tools.md).
+Questions and stops: [ask.md](../commit/reference/ask.md).
 `design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
 
-**Input:** a repo set up by init-project (root `AGENTS.md` with a Design section), OpenPencil
-installed (`op` CLI).
-**Leaves:** `design/README.md`, `design/tokens.json` and `design/<name>.op`, changes staged, nothing committed.
+**Input:** a repo set up by init-project (root `AGENTS.md` with a `## Design` section).
+**Leaves:** `design/README.md`, `design/tokens.json`, the tool's setup files, and the tool's block
+in `AGENTS.md`, changes staged, nothing committed.
 
 ## Steps
 
@@ -20,7 +22,9 @@ installed (`op` CLI).
      `design/` path from the repo root (e.g. `floatman/design`).
    - `design/tokens.json` from `templates/tokens.json`.
    - `design/assets/` with a `.gitkeep`.
-2. **Interview** with AskUserQuestion, one round, short answers:
+   - Returns: files created.
+2. **Interview** with AskUserQuestion, one round, short answers. Skip it when `design/README.md`
+   is already filled in (not the stub, not the bare template):
    - Product in one sentence, and who uses it.
    - Surfaces (web, mobile, desktop, extension, CLI).
    - Voice: three adjectives.
@@ -29,13 +33,20 @@ installed (`op` CLI).
 
    Fill the README sections and the `tokens.json` color tokens from the answers. Keep it short:
    the user refines it later. Mark unknowns `TBD`, never invent brand facts.
-3. **OpenPencil file.** `<name>` is the repo name.
-   - `op status` fails: tell the user to start OpenPencil (`op start`) and wait for it.
-   - Pages: `Tokens`, `Components`, `Scratch` (`op add_page`, `op rename_page`).
-   - Variables: one per token in `tokens.json`, aliases resolved (`op set_variables`).
-   - `op save_document filePath=design/<name>.op`.
-   Local only: never create the design system in Claude or upload it (no Artifact tool, no `/design-sync`).
-4. **End.** Stage only the files this skill created or edited. Called from init-project: return to
-   it. Otherwise run `floatman:commit` (it asks yes or no).
+3. **Design tool.** An existing `Design tool:` line: ask `Keep <tool>` / `Change`; Keep goes to
+   step 4 only if its **setup** is missing. Otherwise ask with the menu in
+   [design-tools.md](reference/design-tools.md#menu), in its order, with its cost and needs lines
+   and, for option D, its compatibility note. D: ask the tool and the mode as the menu says.
+   - Returns: tool, mode (D only).
+4. **Set up.** Read the tool's driver. Run **ready**; it fails: show what it said and ask to pick
+   another option or stop. Then **setup**.
+   - Returns: files created or changed in the tool.
+5. **AGENTS.md.** Under `## Design`, replace `{{design_tool_block}}`, or the earlier tool's block
+   (from its `Design tool:` line to the end of its bullets), with the driver's AGENTS.md block,
+   placeholders filled (`{{fm}}`, `<name>`, file URL). Show the diff. A tool change keeps the old
+   designs where they are.
+6. **End.** Stage only the files this skill created or edited. Called from init-project or
+   refresh-project: return to it. Otherwise run `floatman:commit` (it asks yes or no).
 
-End with: files created, and the open command `op start --file design/<name>.op`.
+End with: design tool and mode, files created, and how to open the designs (the driver's **ready**
+command, the folder, or the file URL).

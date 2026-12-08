@@ -2,7 +2,7 @@
 
 > *"{{tagline}}"*
 
-Design system: local, in `{{design}}/`. Source of truth: `{{design}}/<name>.op` (OpenPencil) plus `{{design}}/tokens.json`. Open with `op start --file {{design}}/<name>.op`.
+Tokens: `{{design}}/tokens.json`. Design tool and where the designs live: the `## Design` section of the root `AGENTS.md`.
 
 {{one_liner}}
 
@@ -48,4 +48,4 @@ Spacing scale and layout grid.
 
 ### Components
 
-Reusable components live on the `Components` page of the `.op` file; ticket designs on `Ticket / TICKET<NNN> <id> <slug>` pages. Clear `Scratch` before committing.
+Reusable components and ticket designs live where the design tool keeps them (`AGENTS.md`, `## Design`). List each reusable component here, one line each.

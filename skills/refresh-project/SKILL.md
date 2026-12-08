@@ -1,6 +1,6 @@
 ---
 name: refresh-project
-description: Check that a repo's floatman setup from init-project still works - floatman folder, docs/ and design/ templates, .logs/, AGENTS.md sections, components, stories, ticket platform, AI session logs, pre-commit - ask the user to confirm what only they know, then fix the parts they pick. Use for /floatman:refresh-project.
+description: Check that a repo's floatman setup from init-project still works - floatman folder, docs/ and design/ templates, .logs/, AGENTS.md sections, components, stories, ticket platform, design tool, AI session logs, pre-commit - ask the user to confirm what only they know (including the ticket platform and design tool), then fix the parts they pick. Use for /floatman:refresh-project.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
 1. **Preflight.**
    - No root `AGENTS.md`: stop. Tell the user to run `/floatman:init-project`.
    - Read `AGENTS.md`: `Floatman folder:` (`<fm>`, none: `.`), components table, stories,
-     `Ticket platform:`, `## AI Session Logs` present or not.
+     `Ticket platform:`, `Design tool:` (and `Design mode:`), `## AI Session Logs` present or not.
    - Returns: the setup as `AGENTS.md` describes it.
 2. **Check.** Run each check, mark it `ok`, `missing` or `drift` with one line of evidence
    (`file:line`, command output). Paths below are under `<fm>` unless they say root.
@@ -43,13 +43,19 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
        `AGENTS.md` exist (`scripts/gb user`); the user's identity is active
        (`scripts/gb user show --field id`).
      - Jira: the project key is visible (`getVisibleJiraProjects`); story epic keys are not `TBD`.
+     - Markdown: `docs/tickets/` exists; every ticket file has the front matter the adapter names.
+     - Trello: the board in `AGENTS.md` is visible and has the three named lists.
+     - `Ticket adapter: <path>`: the file exists.
    - **AI session logs:** section present: `git config notes.rewriteRef` is `refs/notes/ai-logs`
      and the remote's notes are fetched when it has them (`git ls-remote origin refs/notes/ai-logs`).
      Section absent while the config is set: drift.
    - **Pre-commit:** root `.pre-commit-config.yaml` exists; `pre-commit` installed and
      `.git/hooks/pre-commit` present; each component with a test command has a hook.
-   - **Design:** `design/*.op` and `design/tokens.json` exist (UI projects); `design/README.md`
-     is only the init-project stub while `.op` exists: drift.
+   - **Design:** no `Design tool:` line: drift (an older repo with `design/*.op` is `openpencil`;
+     the fix writes the line). Tool not `none`: `design/tokens.json` exists, `design/README.md` is
+     more than the init-project stub, the driver's **setup** files exist (`html`: `tokens.css`
+     and `components.html`; `openpencil`: `design/*.op`), and its **ready** passes
+     ([design-tools.md](../design-init/reference/design-tools.md)). `Design driver: <path>`: the file exists.
    - Returns: the check table.
 3. **Confirm.** Show the check table first. Then ask the user, one question per item, per
    [ask.md](../commit/reference/ask.md):
@@ -57,7 +63,10 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
      `floatman/`, `.floatman/`).
    - Components (show the table): still right? `Yes` / `Edit` (open answer).
    - Stories (show the list and the step-2 gaps): still right? `Yes` / `Edit` (open answer).
-   - UI project: `design/*.op` present or not; still right? `Yes` / `No`.
+   - Ticket platform `<platform>`: still right? `Yes` / `Change` (then the menu in
+     [tickets.md](../ticket-pick/reference/tickets.md#menu), with its costs and compatibility note).
+   - Design tool `<tool>` (and mode): still right? `Yes` / `Change` (then the menu in
+     [design-tools.md](../design-init/reference/design-tools.md#menu)). `none` means no UI.
    - AI session logs as git notes: on or off; still right? `Yes` / `No`.
    - Returns: the confirmed setup and the changes the user asked for.
 4. **Pick fixes.** List each fix: a `missing` or `drift` check, or a change from step 3, with
@@ -69,9 +78,12 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    - Missing files and sections: init-project step 4 (never overwrite; existing `AGENTS.md`: add
      the missing sections only, show the diff).
    - Template drift: replace only on a yes per file, after showing the diff.
-   - Ticket platform: the adapter's "Setup (init-project)" and its "AGENTS.md block".
+   - Ticket platform: the adapter's "Setup (init-project)" and its "AGENTS.md block". A platform
+     change never moves existing tickets: list the open ones and tell the user to carry them over
+     (or ask to re-create them with **create**, one yes for all).
    - Floatman folder change: init-project step 6 (`git mv`, then path edits; asks "Apply").
-   - UI turned on: invoke `floatman:design-init`.
+   - Design tool set, changed or UI turned on: invoke `floatman:design-init` (it asks for the tool,
+     runs its **setup** and rewrites the AGENTS.md block). UI turned off: `Design tool: none`.
    - Components, stories, AI session logs: edit `AGENTS.md` and `.pre-commit-config.yaml`; git
      notes on: `git config notes.rewriteRef refs/notes/ai-logs`.
    - Tool installs (`git-bug`, `pre-commit`) and `pre-commit install`: tell the user the command,

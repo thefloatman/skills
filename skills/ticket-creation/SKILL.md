@@ -1,6 +1,6 @@
 ---
 name: ticket-creation
-description: Create a developer-ready ticket (git-bug or Jira) through a step-by-step interview - user story, duplicate check, Given-When-Then acceptance criteria, dependencies, INVEST check - then file it with the repo's labels, or update or merge a matching ticket. Use for /floatman:ticket-creation [idea]. Do not use to pick or plan a ticket.
+description: Create a developer-ready ticket (Markdown, git-bug, Jira or Trello) through a step-by-step interview - user story, duplicate check, Given-When-Then acceptance criteria, dependencies, INVEST check - then file it with the repo's labels, or update or merge a matching ticket. Use for /floatman:ticket-creation [idea]. Do not use to pick or plan a ticket.
 argument-hint: "[feature or problem]"
 ---
 

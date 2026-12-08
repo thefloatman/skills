@@ -37,15 +37,19 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
 - **Shared references** that many skills link to:
   - `ticket-pick/reference/tickets.md` defines the ticket operations, written in **bold** in the
     skills (**show**, **list-open**, **comment**). It also defines the platform adapters
-    `git-bug.md` and `jira.md`. Skills stay platform-neutral.
+    `markdown.md`, `git-bug.md`, `jira.md` and `trello.md`, and the menu init-project asks with,
+    sorted by token cost. Skills stay platform-neutral.
   - `commit/reference/ask.md` sets how every skill asks the user (yes or no, a pick, an open
     answer) and reports a stop. Both go to the Plannotator Inbox when it is available, otherwise to
     AskUserQuestion and the chat. It also says what to tell the user on No, and how terminal-only
     steps (`/clear`, permission prompts) are announced as Inbox action items.
   - `ticket-review/reference/criteria.md` lists the reviewer criteria, which of the two reviewers covers each, its model and the
     JSON output format.
-- **Design skills:** `design-init` creates `design/` (tokens and an OpenPencil `.op` file).
-  `design-ticket` designs a ticket's page. `design-review` exports the frames and sends them to
+- **Design skills:** `design-init/reference/design-tools.md` defines the design operations
+  (**ready**, **setup**, **design**, **export**, **link**), the menu sorted by token cost, and one
+  driver per tool in `reference/tools/` (code, markdown, html, openpencil, mcp). `design-init`
+  creates `design/` and sets up the tool the user picks. `design-ticket` designs a ticket's screens.
+  `design-review` exports them and sends them to
   `doc-review`.
 - **Plugin hook:** `hooks/hooks.json` runs `hooks/terminal_notice.py` on permission prompts. It
   posts an Inbox action item only while flow or ticket-loop has written its thread name to
