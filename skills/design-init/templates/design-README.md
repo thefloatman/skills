@@ -2,7 +2,7 @@
 
 > *"{{tagline}}"*
 
-Design system: local, in `design/`. Source of truth: `design/<name>.op` (OpenPencil) plus `design/tokens.json`. Open with `op start --file design/<name>.op`.
+Design system: local, in `{{design}}/`. Source of truth: `{{design}}/<name>.op` (OpenPencil) plus `{{design}}/tokens.json`. Open with `op start --file {{design}}/<name>.op`.
 
 {{one_liner}}
 

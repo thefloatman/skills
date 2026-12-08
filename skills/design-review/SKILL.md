@@ -8,6 +8,8 @@ argument-hint: "[ticket-id | page name]"
 
 Target (optional, else the ticket ID from the branch name): `$ARGUMENTS`
 
+`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
+
 **Input:** a page `Ticket / TICKET<NNN> <id> <slug>` in `design/<name>.op`, OpenPencil running (`op status`).
 **Leaves:** a verdict - `approved` or `changes requested` with the user's feedback. Nothing is uploaded:
 the PNGs stay in the scratchpad and Plannotator runs on 127.0.0.1.

@@ -88,7 +88,7 @@ _Rounded: read-only subagents on cheaper models. Square: the main model, the onl
 
 | Skill | Use |
 |---|---|
-| `init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `codebase/`, ticket platform |
+| `init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `design/`, `.logs/` (at the root, in `floatman/` or `.floatman/`), ticket platform |
 | `flow [idea \| ticket-id \| filter]` | One entry point from idea to shipped ticket |
 | `ticket-loop [ticket-id \| filter]` | Run pick through ship for one ticket |
 | `ticket-creation [feature or problem]` | Interview, then file a developer-ready ticket |

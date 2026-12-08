@@ -18,7 +18,7 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
 
 1. Uncommitted changes (`git status --porcelain` not empty): stop, ticket-implement must commit first.
    No commits on the branch (`git rev-list --count main..HEAD` is 0): stop and say so.
-2. Scope: only code. `<code>` is the code folder the repo's `AGENTS.md` names (e.g. `codebase/`);
+2. Scope: only code. `<code>` is the code folder the repo's `AGENTS.md` names (e.g. `src/`);
    none named: the whole repo. Docs, specs, DRs and design files are not reviewed here: ticket-plan had them approved.
    `BASE` = `git rev-parse HEAD~1` (the commit before this round). `git diff BASE..HEAD --stat -- <code>`
    is empty: say "No code changes in this round; nothing to review", skip steps 3-8 and ask the

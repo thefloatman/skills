@@ -9,6 +9,7 @@ argument-hint: "[ticket-id]"
 Ticket ID (optional, else from the branch name): `$ARGUMENTS`
 
 Ticket operations (**bold** names): [../ticket-pick/reference/tickets.md](../ticket-pick/reference/tickets.md).
+`docs/` and `design/` sit under the repo's floatman folder: [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
 
 **Input:** a ticket with the `design` label or a UI change, and its spec folder
 `docs/specs/TICKET<NNN>-<id>-<slug>/`.

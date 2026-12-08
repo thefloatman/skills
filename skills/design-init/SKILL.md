@@ -6,6 +6,7 @@ description: Bootstrap the repo's design/ folder - brand guide, tokens.json and 
 # Design init
 
 Templates: [templates/](templates/).
+`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
 
 **Input:** a repo set up by init-project (root `AGENTS.md` with a Design section), OpenPencil
 installed (`op` CLI).
@@ -13,8 +14,10 @@ installed (`op` CLI).
 
 ## Steps
 
-1. **Scaffold.** Never overwrite an existing file. Create:
-   - `design/README.md` from `templates/design-README.md`.
+1. **Scaffold.** Never overwrite an existing file, except the one-line `design/README.md` stub
+   init-project leaves. Create:
+   - `design/README.md` from `templates/design-README.md`, `{{design}}` filled with the
+     `design/` path from the repo root (e.g. `floatman/design`).
    - `design/tokens.json` from `templates/tokens.json`.
    - `design/assets/` with a `.gitkeep`.
 2. **Interview** with AskUserQuestion, one round, short answers:

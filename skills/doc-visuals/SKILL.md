@@ -12,6 +12,9 @@ Docs exist so someone can learn the project without reading the code or the git 
 diagram teaches the shape faster than prose: every doc gets at least one, and the prose explains
 the diagram.
 
+`docs/` and `design/` sit under the repo's floatman folder:
+[tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
+
 **Input:** files, folders or globs (`docs/DR/*.md`, a spec folder, a plan file, a research file).
 None given and none written in this conversation: ask which files, or stop.
 **Leaves:** each doc with at least one Mermaid diagram that renders, or a one-line reason why none

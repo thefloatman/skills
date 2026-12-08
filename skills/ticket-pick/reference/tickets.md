@@ -9,6 +9,14 @@ The ticket skills name the operations below. The repo's platform adapter says ho
   Any other value: say the platform is not supported yet and stop.
 - Read the adapter before the first ticket operation in a session. Its setup steps come first.
 
+## Floatman folder
+- Repo `AGENTS.md`, section `## Repo Layout`, line `Floatman folder: <dir>`: `.` (repo root),
+  `floatman` or `.floatman`. Set by init-project.
+- No such line: `.` (repos set up before the line existed).
+- The skills write `docs/`, `design/` and `.logs/` short. Each one means `<dir>/docs/`,
+  `<dir>/design/`, `<dir>/.logs/`. `AGENTS.md` and `scripts/gb` stay at the repo root.
+- Code lives wherever the repo keeps it. No skill moves code.
+
 ## Concepts
 Skills speak in these terms. The adapter maps each one to the platform.
 

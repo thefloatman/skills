@@ -2,18 +2,23 @@
 
 ## Repo Layout
 
+Floatman folder: {{fm_dir}}
+
 ```
-AGENTS.md              this file: workflow rules
-docs/DR/               decision records
-docs/specs/            product and tech specs, one folder per ticket
-design/                brand guide, tokens, components (Claude design system source)
-scripts/               repo tooling (scripts/gb: git-bug wrapper, git-bug repos only)
-codebase/<component>/  the code; each component has its own AGENTS.md
-.logs/                 Claude session logs (gitignored)
+AGENTS.md                    this file: workflow rules
+{{fm}}docs/DR/               decision records
+{{fm}}docs/specs/            product and tech specs, one folder per ticket
+{{fm}}design/                brand guide, tokens, components
+{{fm}}.logs/                 Claude session logs (gitignored)
+scripts/                     repo tooling (scripts/gb: git-bug wrapper, git-bug repos only)
 ```
 
-Components: {{components}}. Build, lint and test commands live in `codebase/<component>/AGENTS.md`.
-Workflow folders stay at the root; code goes only under `codebase/`.
+The floatman skills read `docs/`, `design/` and `.logs/` under the floatman folder above.
+Components: {{components}}. Code layout is the project's own; note each component's folder and its
+build, lint and test commands below.
+
+| Component | Folder | Test command |
+|-----------|--------|--------------|
 
 ## Task Tracking
 {{ticket_platform_block}}
@@ -54,8 +59,8 @@ Workflow folders stay at the root; code goes only under `codebase/`.
 - Never plain `git commit`, never `--no-verify`.
 
 ## Session Logs
-- Each Claude session writes `.logs/<date>-<session-id>.md`: tickets touched,
-  tools invoked, summary. `.logs/` is gitignored.
+- Each Claude session writes `{{fm}}.logs/<date>-<session-id>.md`: tickets touched,
+  tools invoked, summary. It is gitignored.
 
 ## AI Session Logs
 - `/floatman:commit` stores the session transcript of each commit as a git note on
@@ -73,7 +78,7 @@ Docs are for learning the project without the code. Specs, DRs and plans carry a
 Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams with
 `/floatman:doc-visuals`.
 
-### Decision Records (`docs/DR/`)
+### Decision Records (`{{fm}}docs/DR/`)
 - One file per decision, one page, readable in under 10 minutes.
 - File name: `YYYYMMDD-<KIND><NNN>-<short-slug>.md`. `<NNN>` counts up per kind.
 
@@ -85,27 +90,27 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
   | `EDR` | Data: tracking schemas, pipelines, governance, privacy |
   | `SDR` | Security: auth, secrets, threat model, access control, dependency risk |
 
-- Start from `docs/DR/TEMPLATE.md`: metadata, Context, Options (pros/cons), Outcome,
+- Start from `{{fm}}docs/DR/TEMPLATE.md`: metadata, Context, Options (pros/cons), Outcome,
   Consequences.
 - Link related DRs and tickets in `Related:`. Never rewrite an accepted DR: write a
   new one and mark the old one `Superseded by <KIND><NNN>`. Adding a diagram of what the DR
   already says is not a rewrite.
 
-### Specs (`docs/specs/`)
-- One folder per ticket: `docs/specs/TICKET<NNN>-<ticket-id>-<short-slug>/`, where `<ticket-id>`
+### Specs (`{{fm}}docs/specs/`)
+- One folder per ticket: `{{fm}}docs/specs/TICKET<NNN>-<ticket-id>-<short-slug>/`, where `<ticket-id>`
   is the ticket ID as the platform writes it and the slug matches the branch slug
   (e.g. `TICKET007-64bcf26-list-jobs/` on git-bug, `TICKET007-PROJ-42-list-jobs/` on Jira).
 - Each folder holds `product.md` (what and why) and/or `tech.md` (how).
-- Start from `docs/specs/TEMPLATE-product.md` and `docs/specs/TEMPLATE-tech.md`.
+- Start from `{{fm}}docs/specs/TEMPLATE-product.md` and `{{fm}}docs/specs/TEMPLATE-tech.md`.
 - Link the spec folder in the ticket. Major technology choices go in a DR; the tech
   spec links it.
 
 ## Design
-- `design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.
-- Design source of truth: `design/<name>.op` (OpenPencil) plus `design/tokens.json`. Never upload designs to Claude.
+- `{{fm}}design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.
+- Design source of truth: `{{fm}}design/<name>.op` (OpenPencil) plus `{{fm}}design/tokens.json`. Never upload designs to Claude.
 - Drive OpenPencil with the `op` CLI (the app must be running). Read the design with `op read_nodes` and
   `op get_screenshot`, never by reading the `.op` file.
-- Set up `design/` with `/floatman:design-init`. UI tickets get their screens designed on a
+- Set up `{{fm}}design/` with `/floatman:design-init`. UI tickets get their screens designed on a
   `Ticket / TICKET<NNN> <ticket-id> <slug>` page with `floatman:design-ticket` before planning, reviewed in
   Plannotator; the approved page is linked as `**Design:**` in the ticket's `product.md`.
   Clear the `Scratch` page before committing.

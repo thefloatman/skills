@@ -20,7 +20,8 @@ description: Ticket workflow step 4 - implement the approved ticket plan and run
    step 6.
 4. The plan turns out wrong (missing file, wrong approach, scope change): stop. Say what is wrong
    and go back to ticket-plan with that reason. Do not improvise around it.
-5. Repo has a `.logs/` session-log convention: add the ticket ID and a one-line summary.
+5. Repo has a `.logs/` session-log convention (in the floatman folder,
+   [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder)): add the ticket ID and a one-line summary.
 6. Commit on the ticket branch, so ticket-review sees only this round's changes. Never on `main`.
    - Stage only the files this round changed, plus the docs and design ticket-plan approved
      (never `git add -A` or `git add .`).

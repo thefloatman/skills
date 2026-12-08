@@ -22,7 +22,8 @@ never committed: no file in the repo or on the ticket changes.
    reading runs on a cheaper model and you keep the judgment:
    - **Code** (`sonnet`): files, functions and patterns the ticket touches; what to reuse; callers
      and tests the change must reach.
-   - **Context** (`haiku`): related specs and DRs under `docs/`, `AGENTS.md` rules that apply,
+   - **Context** (`haiku`): related specs and DRs under `docs/` (in the floatman folder:
+     [tickets.md](../ticket-pick/reference/tickets.md#floatman-folder)), `AGENTS.md` rules that apply,
      related tickets (**list-open**, **list-closed**), `git log` on the touched paths.
    - **External** (`haiku`), only when the ticket names a library, API or service: its current docs
      (context7, else the web).

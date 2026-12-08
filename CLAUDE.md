@@ -49,9 +49,11 @@ link (`../ticket-pick/reference/tickets.md` and similar) still points to a file 
 - **Plugin hook:** `hooks/hooks.json` runs `hooks/terminal_notice.py` on permission prompts. It
   posts an Inbox action item only while flow or ticket-loop has written its thread name to
   `<git-dir>/floatman-inbox-thread`.
-- **`init-project`** prepares a *target* repo from `templates/`: `AGENTS.md`, `docs/`, the ticket
-  platform and `codebase/<component>/`. The other skills read those rules from the target repo's
-  `AGENTS.md`.
+- **`init-project`** prepares a *target* repo from `templates/`: `AGENTS.md`, `docs/`, `design/`,
+  `.logs/` and the ticket platform. It never moves code. The user picks the floatman folder (repo
+  root, `floatman/` or `.floatman/`); `AGENTS.md` records it as `Floatman folder:`, and skills
+  resolve `docs/`, `design/` and `.logs/` under it (`ticket-pick/reference/tickets.md`, Floatman
+  folder). The other skills read those rules from the target repo's `AGENTS.md`.
 
 ## Rules the skills follow (keep them when editing)
 
