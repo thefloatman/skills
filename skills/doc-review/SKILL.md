@@ -1,6 +1,6 @@
 ---
 name: doc-review
-description: Have the user review docs in Plannotator, or in the chat without it - specs, decision records, ticket plans, design review pages - and get an approved or changes-requested verdict with their annotations. Use for /floatman:doc-review [files...], or from ticket-plan and design-review. Do not use for code (ticket-review).
+description: Have the user review docs in Plannotator, or in the chat without it - specs, decision records, ticket plans, design review pages - and get an approved or changes-requested verdict with their annotations. Use when the user asks for floatman doc-review [files...], or from ticket-plan and design-review. Do not use for code (ticket-review).
 argument-hint: "[files...]"
 ---
 

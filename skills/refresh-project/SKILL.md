@@ -1,6 +1,6 @@
 ---
 name: refresh-project
-description: Check that a repo's floatman setup from init-project still works - floatman folder, docs/ and design/ templates, .logs/, AGENTS.md sections, components, stories, ticket platform, design tool, AI session logs, pre-commit - ask the user to confirm what only they know (including the ticket platform and design tool), then fix the parts they pick. Use for /floatman:refresh-project.
+description: Check that a repo's floatman setup from init-project still works - floatman folder, docs/ and design/ templates, .logs/, AGENTS.md sections, components, stories, ticket platform, design tool, AI session logs, pre-commit - ask the user to confirm what only they know (including the ticket platform and design tool), then fix the parts they pick. Use when the user asks for floatman refresh-project.
 disable-model-invocation: true
 ---
 

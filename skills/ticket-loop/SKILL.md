@@ -1,6 +1,6 @@
 ---
 name: ticket-loop
-description: Run the whole ticket workflow - pick, research, plan, implement, review, ship - one ticket at a time, then offer the next. Use for /floatman:ticket-loop [ticket-id | filter].
+description: Run the whole ticket workflow - pick, research, plan, implement, review, ship - one ticket at a time, then offer the next. Use when the user asks for floatman ticket-loop [ticket-id | filter].
 argument-hint: "[ticket-id | filter]"
 disable-model-invocation: true
 ---

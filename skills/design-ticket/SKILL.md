@@ -1,6 +1,6 @@
 ---
 name: design-ticket
-description: Design the screens of a ticket with the repo's design tool (code, Markdown wireframes, HTML mockups, or OpenPencil, Figma, Penpot through MCP), on its tokens and components, have them approved, then link the design in the ticket's product spec. Use for /floatman:design-ticket [ticket-id], or from ticket-plan when a ticket has the design label and no linked design. Do not use for tickets without UI changes.
+description: Design the screens of a ticket with the repo's design tool (code, Markdown wireframes, HTML mockups, or OpenPencil, Figma, Penpot through MCP), on its tokens and components, have them approved, then link the design in the ticket's product spec. Use when the user asks for floatman design-ticket [ticket-id], or from ticket-plan when a ticket has the design label and no linked design. Do not use for tickets without UI changes.
 argument-hint: "[ticket-id]"
 ---
 

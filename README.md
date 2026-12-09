@@ -1,11 +1,13 @@
-# floatman
+# Floatman Skills
 
-Claude Code skills for taking a ticket from idea to shipped commit: research, plan, implement,
-review and ship, with the user approving each step. It ships as a Claude Code plugin.
+Agent skills for taking a ticket from idea to shipped commit: research, plan, implement, review
+and ship, with you approving each step. They are plain `SKILL.md` files, so they run in any coding
+agent that reads skills: Claude Code, OpenCode, Codex, Pi, Cursor and others. Claude Code also gets
+them as a plugin.
 
 ## Installation (30-second setup)
 
-Pick one install method per agent. Installing both gives you every skill twice.
+Pick one install method per agent. Installing twice gives you every skill twice.
 
 ### 1. Get the skills
 
@@ -19,7 +21,18 @@ claude plugin install floatman@floatman
 Or inside a session: `/plugin marketplace add thefloatman/floatman-skills`, then
 `/plugin install floatman@floatman`. Skills are invoked as `/floatman:<name>`.
 
-**Any other agent** (Codex, OpenCode, Cursor, ...; copies editable files, updated by hand):
+**OpenCode** (point it at a clone; update with `git pull`). Clone the repo, then add its `skills/`
+folder to `~/.config/opencode/opencode.json`:
+
+```
+git clone https://github.com/thefloatman/floatman-skills ~/floatman-skills
+```
+
+```jsonc
+{ "skills": ["~/floatman-skills/skills"] }
+```
+
+**Any agent** (OpenCode, Codex, Pi, Cursor, ...; copies editable files, updated by hand):
 
 ```
 npx skills@latest add thefloatman/floatman-skills -a <agent>   # omit -a to choose
@@ -28,13 +41,26 @@ npx skills@latest add thefloatman/floatman-skills -a <agent>   # omit -a to choo
 Update with `npx skills@latest update`. Every skill runs there too, with chat fallbacks where the
 agent lacks a tool: see [Best setup vs minimal setup](#best-setup-vs-minimal-setup).
 
-### 2. Run `/floatman:init-project`
+### Running a skill
+
+This README writes skills as `floatman <name>`. How you start one depends on the agent:
+
+| Agent | Run `init-project` |
+|---|---|
+| Claude Code (plugin) | `/floatman:init-project` |
+| OpenCode | `@init-project`, or ask "run init-project" |
+| Any other agent | Its skill command, or ask "run the floatman init-project skill" |
+
+`flow`, `ticket-loop`, `init-project` and `refresh-project` start only when you ask for them; the
+agent runs the other skills on its own when the workflow reaches them.
+
+### 2. Run floatman `init-project`
 
 Once per repo. It asks where floatman keeps its docs, your components and stories, where tickets
 live (Markdown, git-bug, Jira, Trello) and, for a UI, how screens are designed (code, Markdown,
-HTML, or a design tool through MCP). Change any of it later with `/floatman:refresh-project`.
+HTML, or a design tool through MCP). Change any of it later with floatman `refresh-project`.
 
-### 3. Run `/floatman:flow`
+### 3. Run floatman `flow`
 
 Give it an idea or a ticket ID, and it takes the work from ticket to shipped commit.
 
@@ -51,7 +77,7 @@ it, the skill falls back to the chat. Where the fallbacks are defined:
 | Questions and approvals | Plannotator Inbox: answer later, nothing blocks | Asked in the chat; the agent waits for you |
 | Plan, spec and design review | Plannotator: annotate lines in the browser, one gate | Files listed in the chat, you reply "approved" or what to change |
 | Code review verdict | Plannotator diff review with the AI findings pre-annotated | `git diff --stat` and findings in the chat, you approve or request changes |
-| Research and AI review | Parallel read-only subagents on cheaper models (Sonnet, Haiku) | The main agent reads one focus after another: slower, more tokens on the main model |
+| Research and AI review | Parallel read-only subagents on cheaper models (Sonnet, Haiku, or your agent's matching tiers) | The main agent reads one focus after another: slower, more tokens on the main model |
 | Commit trailers | Model, session, effort, tools used, transcript name | `AI-Harness: unknown` only |
 | AI session log notes (opt-in) | Scrubbed transcript as a git note | Skipped, with a warning |
 | Diagram render check | `npx` + mermaid-cli + Chrome | Skipped; diagrams kept simple |
@@ -66,8 +92,10 @@ The best setup needs:
 | `python3` | Commit trailers, session log notes, design frame export |
 | `npx` and Chrome | Mermaid diagram render check |
 
-Other harnesses (Codex, OpenCode, Cursor, ...) sit in between: they get every step, with the
-fallback wherever they lack a tool. Commit trailers read Claude Code sessions only so far; adding a
+Other agents (OpenCode, Codex, Pi, Cursor, ...) sit in between: they get every step, with the
+fallback wherever they lack a tool. OpenCode, for example, has subagents, so research and review
+still run in parallel there; the `ticket-reviewer` agent definition is Claude Code only, and other
+agents use a general subagent told to stay read-only. Commit trailers read Claude Code sessions only so far; adding a
 reader for another harness is one function in
 [trailers.py](skills/commit/scripts/trailers.py).
 
@@ -99,7 +127,7 @@ with custom workflows or other MCP servers. If something does not fit, open an
 
 ```mermaid
 flowchart LR
-  flow["/floatman:flow"] --> create[ticket-creation]
+  flow["flow"] --> create[ticket-creation]
   flow --> rec[ticket-recommend]
   create --> loop
   rec --> loop
@@ -117,8 +145,9 @@ _`flow` turns an idea into a ticket, or recommends one, then runs the loop. Revi
   when it is running.
 - Opt-in (`## AI Session Logs` in the repo's `AGENTS.md`): each commit's session transcript is
   stored, trimmed and scrubbed of PII, as a git note on `refs/notes/ai-logs`.
-- Research and review run in read-only subagents on cheaper models (Sonnet, Haiku). The main
-  model plans, writes all code and decides which review findings are real.
+- Research and review run in read-only subagents on cheaper models (Sonnet and Haiku in Claude
+  Code; the matching tiers elsewhere). The main model plans, writes all code and decides which
+  review findings are real.
 
 ## Who does what
 
@@ -158,6 +187,8 @@ _Rounded: read-only subagents on cheaper models. Square: the main model, the onl
 | A review should be free of the author's reasoning | The task is small: a subagent's startup costs more than it saves |
 
 ## Skills
+
+Start each one the way your agent runs skills ([Running a skill](#running-a-skill)).
 
 | Skill | Use |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live agent session (Claude Code has a reader; other harnesses get fewer trailers), plus a scrubbed transcript git note when the repo opts in, after the user answers yes (in the Plannotator Inbox when available). Use for /floatman:commit, or when another floatman skill or the user asks to commit staged work.
+description: Commit staged changes with machine-parsable AI audit trailers (model, session ID, effort, tools invoked, transcript path) read from the live agent session (full set where floatman has a session reader, Claude Code so far; fewer elsewhere), plus a scrubbed transcript git note when the repo opts in, after the user answers yes (in the Plannotator Inbox when available). Use when the user asks for floatman commit, or when another floatman skill or the user asks to commit staged work.
 ---
 
 # Commit

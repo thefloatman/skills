@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Review a ticket's design with the user - export it with the repo's design tool (PNG frames from OpenPencil, Figma or Penpot, or HTML mockups as they are), put it on one review page, and collect the user's verdict and annotations. Use for /floatman:design-review [ticket-id | page name], or from design-ticket after the design is made. Do not use for code review.
+description: Review a ticket's design with the user - export it with the repo's design tool (PNG frames from OpenPencil, Figma or Penpot, or HTML mockups as they are), put it on one review page, and collect the user's verdict and annotations. Use when the user asks for floatman design-review [ticket-id | page name], or from design-ticket after the design is made. Do not use for code review.
 argument-hint: "[ticket-id | page name]"
 ---
 

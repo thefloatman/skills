@@ -1,6 +1,6 @@
 ---
 name: ticket-plan
-description: Ticket workflow step 3 - write an implementation plan for the current ticket and get it approved through doc-review (Plannotator when installed, else in the chat). Use for /floatman:ticket-plan, after ticket-research, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
+description: Ticket workflow step 3 - write an implementation plan for the current ticket and get it approved through doc-review (Plannotator when installed, else in the chat). Use when the user asks for floatman ticket-plan, after ticket-research, or when ticket-review or ticket-implement sends work back to planning. Do not use for planning that is not tied to a ticket branch.
 ---
 
 # Ticket plan

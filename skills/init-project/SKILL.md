@@ -1,6 +1,6 @@
 ---
 name: init-project
-description: Set up a repo, new or existing, for the floatman workflow - docs/DR and docs/specs templates, design/ folder and .logs/ session logs (at the root, in floatman/ or in .floatman/), AGENTS.md rules the ticket platform (Markdown, git-bug, Jira or Trello) and the design tool, each picked from a menu sorted by token cost. Leaves the code layout alone. Use for /floatman:init-project [components].
+description: Set up a repo, new or existing, for the floatman workflow - docs/DR and docs/specs templates, design/ folder and .logs/ session logs (at the root, in floatman/ or in .floatman/), AGENTS.md rules the ticket platform (Markdown, git-bug, Jira or Trello) and the design tool, each picked from a menu sorted by token cost. Leaves the code layout alone. Use when the user asks for floatman init-project [components].
 argument-hint: "[components]"
 disable-model-invocation: true
 ---

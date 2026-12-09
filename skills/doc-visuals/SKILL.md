@@ -1,6 +1,6 @@
 ---
 name: doc-visuals
-description: Add or update Mermaid diagrams in docs - specs, decision records, ticket plans, research summaries - so a reader learns the project without the code, then check every diagram renders. Use for /floatman:doc-visuals [files...], or from ticket-plan, ticket-research, ticket-implement and doc-review. Do not use for UI design (design-ticket) or images.
+description: Add or update Mermaid diagrams in docs - specs, decision records, ticket plans, research summaries - so a reader learns the project without the code, then check every diagram renders. Use when the user asks for floatman doc-visuals [files...], or from ticket-plan, ticket-research, ticket-implement and doc-review. Do not use for UI design (design-ticket) or images.
 argument-hint: "[files or folders...]"
 ---
 

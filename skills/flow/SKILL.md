@@ -1,6 +1,6 @@
 ---
 name: flow
-description: One entry point from idea to shipped ticket - turn "I want to fix X" into a ticket, or recommend one when there is no idea, then run the ticket loop on it. Use for /floatman:flow [idea | ticket-id | filter].
+description: One entry point from idea to shipped ticket - turn "I want to fix X" into a ticket, or recommend one when there is no idea, then run the ticket loop on it. Use when the user asks for floatman flow [idea | ticket-id | filter].
 argument-hint: "[idea | ticket-id | filter]"
 disable-model-invocation: true
 ---

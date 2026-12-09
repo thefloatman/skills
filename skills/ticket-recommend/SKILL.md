@@ -1,6 +1,6 @@
 ---
 name: ticket-recommend
-description: Recommend the next ticket (Markdown, git-bug, Jira or Trello) to work on - rank open tickets by dependencies, bugs first, current story, age - and let the user choose one. Use for /floatman:ticket-recommend [filter] or when ticket-loop has no ticket ID. Read-only - does not pick, label or branch.
+description: Recommend the next ticket (Markdown, git-bug, Jira or Trello) to work on - rank open tickets by dependencies, bugs first, current story, age - and let the user choose one. Use when the user asks for floatman ticket-recommend [filter], or when ticket-loop has no ticket ID. Read-only - does not pick, label or branch.
 argument-hint: "[filter]"
 ---
 

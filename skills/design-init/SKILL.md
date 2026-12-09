@@ -1,6 +1,6 @@
 ---
 name: design-init
-description: Bootstrap or change the repo's design setup - brand guide, tokens.json, and the design tool the user picks from a menu sorted by token cost (build in code, Markdown wireframes, HTML mockups, or a design tool through MCP such as OpenPencil, Figma or Penpot) - from a short interview, kept as local files. Use for /floatman:design-init, or when init-project or refresh-project sets up a project with a UI.
+description: Bootstrap or change the repo's design setup - brand guide, tokens.json, and the design tool the user picks from a menu sorted by token cost (build in code, Markdown wireframes, HTML mockups, or a design tool through MCP such as OpenPencil, Figma or Penpot) - from a short interview, kept as local files. Use when the user asks for floatman design-init, or when init-project or refresh-project sets up a project with a UI.
 ---
 
 # Design init

@@ -1,6 +1,6 @@
 ---
 name: ticket-implement
-description: Ticket workflow step 4 - implement the approved ticket plan and run the repo's checks, then commit the result on the ticket branch. Use for /floatman:ticket-implement or right after ticket-plan is approved. Do not use without an approved plan for the current ticket.
+description: Ticket workflow step 4 - implement the approved ticket plan and run the repo's checks, then commit the result on the ticket branch. Use when the user asks for floatman ticket-implement, or right after ticket-plan is approved. Do not use without an approved plan for the current ticket.
 ---
 
 # Ticket implement

@@ -1,6 +1,6 @@
 ---
 name: ticket-ship
-description: Ticket workflow step 6 - squash an approved ticket branch into one commit on the branch, fast-forward main to it, close the ticket and push, each only after the user says yes. Use for /floatman:ticket-ship or after ticket-review approves. Do not use for a normal "commit this" request outside the ticket workflow - use /floatman:commit for that.
+description: Ticket workflow step 6 - squash an approved ticket branch into one commit on the branch, fast-forward main to it, close the ticket and push, each only after the user says yes. Use when the user asks for floatman ticket-ship, or after ticket-review approves. Do not use for a normal "commit this" request outside the ticket workflow - use floatman commit for that.
 ---
 
 # Ticket ship

@@ -1,6 +1,6 @@
 ---
 name: ticket-pick
-description: Ticket workflow step 1 - pick a ticket (Markdown, git-bug, Jira or Trello), mark it in-progress and create its branch from up-to-date main. Use for /floatman:ticket-pick [ticket-id] or when ticket-loop starts a ticket. Do not use to just list or read tickets, or when a ticket is already in progress on the current branch.
+description: Ticket workflow step 1 - pick a ticket (Markdown, git-bug, Jira or Trello), mark it in-progress and create its branch from up-to-date main. Use when the user asks for floatman ticket-pick [ticket-id], or when ticket-loop starts a ticket. Do not use to just list or read tickets, or when a ticket is already in progress on the current branch.
 argument-hint: "[ticket-id]"
 ---
 

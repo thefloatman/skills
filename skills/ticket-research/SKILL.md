@@ -1,6 +1,6 @@
 ---
 name: ticket-research
-description: Ticket workflow step 2 - research the current ticket with read-only subagents (code, docs and related tickets, external docs) and save one merged summary for ticket-plan. Use for /floatman:ticket-research, after ticket-pick, or when ticket-plan finds no research for the ticket. Do not use to plan or to change code.
+description: Ticket workflow step 2 - research the current ticket with read-only subagents (code, docs and related tickets, external docs) and save one merged summary for ticket-plan. Use when the user asks for floatman ticket-research, after ticket-pick, or when ticket-plan finds no research for the ticket. Do not use to plan or to change code.
 ---
 
 # Ticket research

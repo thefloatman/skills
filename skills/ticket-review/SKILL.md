@@ -1,6 +1,6 @@
 ---
 name: ticket-review
-description: Ticket workflow step 5 - review the latest ticket round with two read-only reviewer subagents, fix the real findings until clean, then have the user review the round in Plannotator and decide whether to ship or go back to planning. Use for /floatman:ticket-review or after ticket-implement. Do not use for general code review or for diffs outside a ticket branch.
+description: Ticket workflow step 5 - review the latest ticket round with two read-only reviewer subagents, fix the real findings until clean, then have the user review the round in Plannotator and decide whether to ship or go back to planning. Use when the user asks for floatman ticket-review, or after ticket-implement. Do not use for general code review or for diffs outside a ticket branch.
 ---
 
 # Ticket review
