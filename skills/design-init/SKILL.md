@@ -1,6 +1,6 @@
 ---
 name: design-init
-description: Bootstrap or change the repo's design setup - brand guide, tokens.json, and the design tool the user picks from a menu sorted by token cost (build in code, Markdown wireframes, HTML mockups, or a design tool through MCP such as OpenPencil, Figma or Penpot) - from a short interview, kept as local files. Use when the user asks for floatman design-init, or when init-project or refresh-project sets up a project with a UI.
+description: Bootstrap or change the repo's design setup - brand guide, tokens.json, and the design tool the user picks from a menu sorted by token cost (build in code, Markdown wireframes, HTML mockups, or a design tool through MCP such as OpenPencil, Figma or Penpot) - from a short interview, kept as local files. Use when the user asks for floatman design-init, or when pm-init-project or pm-upgrade-project sets up a project with a UI.
 ---
 
 # Design init
@@ -8,16 +8,16 @@ description: Bootstrap or change the repo's design setup - brand guide, tokens.j
 Templates: [templates/](templates/).
 Design tools, menu and drivers: [reference/design-tools.md](reference/design-tools.md).
 Questions and stops: [ask.md](../commit/reference/ask.md).
-`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
+`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
 
-**Input:** a repo set up by init-project (root `AGENTS.md` with a `## Design` section).
+**Input:** a repo set up by pm-init-project (root `AGENTS.md` with a `## Design` section).
 **Leaves:** `design/README.md`, `design/tokens.json`, the tool's setup files, and the tool's block
 in `AGENTS.md`, changes staged, nothing committed.
 
 ## Steps
 
 1. **Scaffold.** Never overwrite an existing file, except the one-line `design/README.md` stub
-   init-project leaves. Create:
+   pm-init-project leaves. Create:
    - `design/README.md` from `templates/design-README.md`, `{{design}}` filled with the
      `design/` path from the repo root (e.g. `floatman/design`).
    - `design/tokens.json` from `templates/tokens.json`.
@@ -45,8 +45,8 @@ in `AGENTS.md`, changes staged, nothing committed.
    (from its `Design tool:` line to the end of its bullets), with the driver's AGENTS.md block,
    placeholders filled (`{{fm}}`, `<name>`, file URL). Show the diff. A tool change keeps the old
    designs where they are.
-6. **End.** Stage only the files this skill created or edited. Called from init-project or
-   refresh-project: return to it. Otherwise run `floatman:commit` (it asks yes or no).
+6. **End.** Stage only the files this skill created or edited. Called from pm-init-project or
+   pm-upgrade-project: return to it. Otherwise run `floatman:commit` (it asks yes or no).
 
 End with: design tool and mode, files created, and how to open the designs (the driver's **ready**
 command, the folder, or the file URL).

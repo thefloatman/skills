@@ -21,61 +21,78 @@ python3 hooks/terminal_notice.py --self-test            # prints "self-test ok"
 ```
 
 Run them after you change a script. After you change skills, use `grep` to check that each relative
-link (`../ticket-pick/reference/tickets.md` and similar) still points to a file that exists.
+link (`../pm-ticket-pick/reference/tickets.md` and similar) still points to a file that exists.
 
 ## How the skills fit together
 
-- **Ticket workflow:** `flow` routes a request to `ticket-creation`, `ticket-recommend` or a ticket
-  ID, then follows `ticket-loop`. The loop runs these steps in order: `ticket-pick`,
-  `ticket-research`, `ticket-plan`, `ticket-implement`, `ticket-review`, `ticket-ship`. Every step
+- **Subsets, shown by name prefix** (plugin skills must be flat folders): `setup-floatman-skills`,
+  `upgrade-floatman-skills` and `flow` start everything. `flow` and `loop-engineering` run the
+  version check in `harness.md`: `AGENTS.md` records `Floatman version:`, and a mismatch with
+  `plugin.json` tells the user to upgrade. `pm-*` is project management (tickets, init, upgrade), shared by the
+  other subsets. `loop-engineering` and `eng-*` are engineering, `design-*` design, `docs-*` docs,
+  `loop-qa` and `qa-*` QA. `commit` is shared. New skills take their subset's prefix.
+- **Ticket workflow:** `flow` picks the subset, routes a request to `pm-ticket-creation`,
+  `pm-ticket-recommend` or a ticket ID, then follows `loop-engineering` (or runs `design-ticket`,
+  the docs skills, or follows `loop-qa`). The loop runs these steps in order: `pm-ticket-pick`,
+  `pm-ticket-research`, `pm-ticket-plan`, `eng-implement`, `eng-review`, `eng-ship`. Every step
   states its **Input** and **Leaves** contract, and the next step relies on it. When you change one
   step's output, check the steps that consume it.
-- **Users invoke four skills directly:** `flow`, `ticket-loop`, `init-project` and
-  `refresh-project` have
-  `disable-model-invocation: true`. Claude cannot invoke them, so `flow` reads
-  `ticket-loop/SKILL.md` and follows it instead of calling it.
+- **Users invoke seven skills directly:** `flow`, `setup-floatman-skills`,
+  `upgrade-floatman-skills`, `loop-engineering`,
+  `pm-init-project`, `pm-upgrade-project` and `loop-qa` have `disable-model-invocation: true`.
+  Claude cannot invoke them, so `flow` reads `loop-engineering/SKILL.md` or `loop-qa/SKILL.md` and
+  follows it instead of calling it.
+- **Test repository:** `pm-init-project/templates/docs/qa/` defines it in the target repo:
+  `docs/qa/<feature>/<flow>.md`, stable case IDs `<KEY>-<NNN>`, `Automated:` pointing at the test.
+  `qa-test-cases` writes cases (also from `pm-ticket-plan`), `qa-test-build` and `eng-implement`
+  automate them with the level guides in `qa-test-build/reference/`, `eng-review` reviewer B checks
+  the link, `pm-upgrade-project` checks the index.
 - **Shared references** that many skills link to:
-  - `ticket-pick/reference/tickets.md` defines the ticket operations, written in **bold** in the
+  - `pm-ticket-pick/reference/tickets.md` defines the ticket operations, written in **bold** in the
     skills (**show**, **list-open**, **comment**). It also defines the platform adapters
-    `markdown.md`, `git-bug.md`, `jira.md` and `trello.md`, and the menu init-project asks with,
+    `markdown.md`, `git-bug.md`, `jira.md` and `trello.md`, and the menu pm-init-project asks with,
     sorted by token cost. Skills stay platform-neutral.
   - `commit/reference/ask.md` sets how every skill asks the user (yes or no, a pick, an open
     answer) and reports a stop. Both go to the Plannotator Inbox when it is available, otherwise to
     AskUserQuestion and the chat. It also says what to tell the user on No, and how terminal-only
     steps (`/clear`, permission prompts) are announced as Inbox action items.
+  - `commit/reference/grilling.md` sets interviews in rounds (pm-grill, pm-ticket-creation,
+    pm-ticket-plan), the glossary rules (`docs/GLOSSARY.md`) and when a DR is worth writing.
+    Ideas adapted from other people's skills keep a one-line credit in the file and a row in the
+    README's Credits.
   - `commit/reference/harness.md` names the capabilities skills use in **bold** (**delegate-read**,
     **run-long**, **open-browser**, **load-mcp**), `<scratchpad>` and other terms, each with a
     fallback for harnesses without that tool. Keep Claude Code tool names out of skills: put them
     there. `commit/scripts/trailers.py` has one session reader per harness (`READERS`).
-  - `ticket-review/reference/criteria.md` lists the reviewer criteria, which of the two reviewers covers each, its model and the
+  - `eng-review/reference/criteria.md` lists the reviewer criteria, which of the two reviewers covers each, its model and the
     JSON output format.
 - **Design skills:** `design-init/reference/design-tools.md` defines the design operations
   (**ready**, **setup**, **design**, **export**, **link**), the menu sorted by token cost, and one
   driver per tool in `reference/tools/` (code, markdown, html, openpencil, mcp). `design-init`
   creates `design/` and sets up the tool the user picks. `design-ticket` designs a ticket's screens.
   `design-review` exports them and sends them to
-  `doc-review`.
+  `docs-review`.
 - **Plugin hook:** `hooks/hooks.json` runs `hooks/terminal_notice.py` on permission prompts. It
-  posts an Inbox action item only while flow or ticket-loop has written its thread name to
+  posts an Inbox action item only while flow or loop-engineering has written its thread name to
   `<git-dir>/floatman-inbox-thread`.
-- **`init-project`** prepares a *target* repo from `templates/`: `AGENTS.md`, `docs/`, `design/`,
+- **`pm-init-project`** prepares a *target* repo from `templates/`: `AGENTS.md`, `docs/`, `design/`,
   `.logs/` and the ticket platform. It never moves code. The user picks the floatman folder (repo
   root, `floatman/` or `.floatman/`); `AGENTS.md` records it as `Floatman folder:`, and skills
-  resolve `docs/`, `design/` and `.logs/` under it (`ticket-pick/reference/tickets.md`, Floatman
+  resolve `docs/`, `design/` and `.logs/` under it (`pm-ticket-pick/reference/tickets.md`, Floatman
   folder). The other skills read those rules from the target repo's `AGENTS.md`.
-  `refresh-project` checks that setup against init-project's steps and templates, asks the user to
-  confirm it and applies only the fixes they pick. When you change init-project, update its checks.
+  `pm-upgrade-project` checks that setup against pm-init-project's steps and templates, asks the user to
+  confirm it and applies only the fixes they pick. When you change pm-init-project, update its checks.
 
 ## Rules the skills follow (keep them when editing)
 
 - Every commit goes through `floatman:commit`. Its `trailers.py` reads the audit trailers from the
   live session; never type trailer values by hand. Ticket work commits on the ticket branch, and
-  `ticket-ship` squashes the branch and fast-forwards `main`.
+  `eng-ship` squashes the branch and fast-forwards `main`.
 - Commit, push, ship and similar actions need the user's explicit yes, asked per `ask.md`.
 - Intermediate files (research, diffs, review pages) go in the scratchpad and are never committed.
 - Model choice: read-only subagents name a model on each spawn (Agent tool `model`). Research
   subagents use sonnet or haiku. Reviewers: correctness+security on sonnet, scope+tests on haiku. The main model plans, writes all code,
-  filters findings and talks to the user. `ticket-implement` is single-writer: it never delegates
+  filters findings and talks to the user. `eng-implement` is single-writer: it never delegates
   edits.
 - Write skill text the way the existing skills read: short imperative steps, one rule per line,
   each step ending with what it returns.

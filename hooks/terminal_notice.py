@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Claude Code Notification hook: tell the user in the Plannotator Inbox that the terminal waits.
 
-Runs on permission prompts and MCP input dialogs. Posts only while flow or ticket-loop runs, i.e.
+Runs on permission prompts and MCP input dialogs. Posts only while flow or loop-engineering runs, i.e.
 while `<git-dir>/floatman-inbox-thread` holds the Inbox thread name (see
 skills/commit/reference/ask.md). Never blocks the prompt: every failure exits 0 silently.
 

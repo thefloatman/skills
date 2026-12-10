@@ -3,7 +3,7 @@
 floatman runs in any coding agent that reads skills: Claude Code, Codex, OpenCode and others. The
 skills name a capability in **bold**; this file says how to do it with the tool you have, and what
 to do without it. Check which tools you have; never guess which harness you are in.
-Asking the user: [ask.md](ask.md). Reviews: [doc-review](../../doc-review/SKILL.md).
+Asking the user: [ask.md](ask.md). Reviews: [docs-review](../../docs-review/SKILL.md).
 
 ## Capabilities
 
@@ -25,7 +25,8 @@ mid-tier one. Another harness: use its matching tier, or the default when it has
 - `floatman:<name>` and `/floatman:<name>`: the floatman skill `<name>` (plain `<name>` where the
   harness has no plugin namespace). Run it the way the harness runs skills; it cannot: read that
   skill's `SKILL.md` and follow it.
-- `flow`, `ticket-loop`, `init-project`, `refresh-project`: run only when the user asks for them.
+- `flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `loop-engineering`, `pm-init-project`, `pm-upgrade-project`, `loop-qa`: run only
+  when the user asks for them.
 - "Claude", "as Claude": the agent running the skill, whatever its model.
 
 ## Scripts
@@ -34,3 +35,14 @@ mid-tier one. Another harness: use its matching tier, or the default when it has
 reader; any other harness gets `AI-Harness: unknown` and no model, session or tool trailers (with
 `warning:` lines). The transcript note (`ai_log_note.py`) needs a reader's transcript and skips
 otherwise. A new harness: add a reader there, never type trailer values by hand.
+
+## Version check
+
+flow and loop-engineering run this first; it never blocks.
+
+1. Plugin version: `version` in `.claude-plugin/plugin.json`, two folders up from the skill's
+   folder (`<skill dir>/../../.claude-plugin/plugin.json`). No such file (a copied install): skip.
+2. Repo version: the `Floatman version:` line in the root `AGENTS.md`. No `AGENTS.md`: skip.
+3. Different or missing line: tell the user in one line, then go on: "floatman is <plugin version>,
+   this repo was set up with <repo version or 'an older version'>: run
+   `/floatman:pm-upgrade-project` (and `/floatman:upgrade-floatman-skills` if tools changed)."

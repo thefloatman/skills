@@ -10,7 +10,7 @@ Target (optional, else the ticket ID from the branch name): `$ARGUMENTS`
 
 Design tool and its operations (**bold** names): [../design-init/reference/design-tools.md](../design-init/reference/design-tools.md).
 Questions and stops: [ask.md](../commit/reference/ask.md).
-`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../ticket-pick/reference/tickets.md#floatman-folder).
+`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
 
 **Input:** a ticket's design made by design-ticket, and the design tool's **ready** passing.
 **Leaves:** a verdict - `approved` or `changes requested` with the user's feedback. Nothing is
@@ -29,7 +29,7 @@ uploaded: exports stay in the scratchpad.
 
    Files reviewed as they are (HTML): they are the review, in flow order. Nothing exported
    (review only in the tool): skip to step 5.
-4. **Review.** Run `floatman:doc-review` on `review.md` or the files. Called from ticket-plan with
+4. **Review.** Run `floatman:docs-review` on `review.md` or the files. Called from pm-ticket-plan with
    new or changed specs: pass them in the same review, design last.
 5. **Review in the tool** (no export only): send the design link and the frame list, then ask per
    [ask.md](../commit/reference/ask.md): `Approved` / `Changes requested` (open answer for the

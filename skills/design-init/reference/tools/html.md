@@ -9,7 +9,7 @@ Static HTML mockups on the tokens as CSS variables. No tools to install; open th
 | **ready** | Always. |
 | **setup** | Write `design/tokens.css` from `design/tokens.json`: one `:root` block, one `--<group>-<name>: <value>;` per token (`--color-accent`), aliases resolved. Write `design/components.html`: the reusable components, each in a `<section id="<component>">`. Regenerate `tokens.css` whenever `tokens.json` changes. |
 | **design** | Folder `design/screens/TICKET<NNN>-<id>-<slug>/`, one file per screen or state: `<flow>-<state>.html` (kebab-case). Each file: `<link rel="stylesheet" href="../../tokens.css">`, styles in one `<style>` that uses only `var(--...)`, markup copied from `components.html`, a `<title>` of `<flow> / <state>`. Web at 1280 px wide, mobile in a 390×844 box. No scripts, no external fonts or images unless the brand guide names them (then from `design/assets/`). |
-| **export** | The screen files, reviewed as they are (doc-review takes `.html`). |
+| **export** | The screen files, reviewed as they are (docs-review takes `.html`). |
 | **link** | `**Design:** design/screens/TICKET<NNN>-<id>-<slug>/` |
 
 A new reusable component: add it to `components.html` and say so in `design/README.md`.

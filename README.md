@@ -45,24 +45,34 @@ agent lacks a tool: see [Best setup vs minimal setup](#best-setup-vs-minimal-set
 
 This README writes skills as `floatman <name>`. How you start one depends on the agent:
 
-| Agent | Run `init-project` |
+| Agent | Run `pm-init-project` |
 |---|---|
-| Claude Code (plugin) | `/floatman:init-project` |
-| OpenCode | `@init-project`, or ask "run init-project" |
-| Any other agent | Its skill command, or ask "run the floatman init-project skill" |
+| Claude Code (plugin) | `/floatman:pm-init-project` |
+| OpenCode | `@pm-init-project`, or ask "run pm-init-project" |
+| Any other agent | Its skill command, or ask "run the floatman pm-init-project skill" |
 
-`flow`, `ticket-loop`, `init-project` and `refresh-project` start only when you ask for them; the
-agent runs the other skills on its own when the workflow reaches them.
+`flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `loop-engineering`, `pm-init-project`, `pm-upgrade-project` and
+`loop-qa` start only when you ask for them; the agent runs the other skills on its own when the workflow
+reaches them.
 
-### 2. Run floatman `init-project`
+### 2. Run floatman `setup-floatman-skills`
+
+Once per machine. It checks the tools the skills use (git, python3, Plannotator, npx, and git-bug or
+OpenPencil if you plan to use them), tells you what falls back to the chat, and installs only what
+you say yes to.
+
+### 3. Run floatman `pm-init-project`
 
 Once per repo. It asks where floatman keeps its docs, your components and stories, where tickets
 live (Markdown, git-bug, Jira, Trello) and, for a UI, how screens are designed (code, Markdown,
-HTML, or a design tool through MCP). Change any of it later with floatman `refresh-project`.
+HTML, or a design tool through MCP). Change any of it later with floatman `pm-upgrade-project`.
 
-### 3. Run floatman `flow`
+### 4. Run floatman `flow`
 
-Give it an idea or a ticket ID, and it takes the work from ticket to shipped commit.
+Give it an idea, a ticket ID or doc files. It sorts the request into engineering, design, docs or
+QA, and runs that subset: engineering takes the work from ticket to shipped commit. Every ticket
+carries one `subset:` label (`engineering`, `design`, `docs`, `qa`, `other`), set when it is created,
+so a ticket ID goes straight to the right subset.
 
 ## Requirements
 
@@ -94,15 +104,15 @@ The best setup needs:
 
 Other agents (OpenCode, Codex, Pi, Cursor, ...) sit in between: they get every step, with the
 fallback wherever they lack a tool. OpenCode, for example, has subagents, so research and review
-still run in parallel there; the `ticket-reviewer` agent definition is Claude Code only, and other
+still run in parallel there; the `eng-reviewer` agent definition is Claude Code only, and other
 agents use a general subagent told to stay read-only. Commit trailers read Claude Code sessions only so far; adding a
 reader for another harness is one function in
 [trailers.py](skills/commit/scripts/trailers.py).
 
 ### You pick: tickets and design
 
-`init-project` asks where tickets live and how screens are designed. Each menu is sorted by token
-cost, cheapest first; change your pick later with `refresh-project`.
+`pm-init-project` asks where tickets live and how screens are designed. Each menu is sorted by token
+cost, cheapest first; change your pick later with `pm-upgrade-project`.
 
 | Tickets (`Ticket platform:`) | Tokens | Needs |
 |---|---|---|
@@ -127,19 +137,41 @@ with custom workflows or other MCP servers. If something does not fit, open an
 
 ```mermaid
 flowchart LR
-  flow["flow"] --> create[ticket-creation]
-  flow --> rec[ticket-recommend]
-  create --> loop
-  rec --> loop
-  subgraph loop[ticket-loop]
-    pick[ticket-pick] --> research[ticket-research] --> plan[ticket-plan] --> impl[ticket-implement] --> review[ticket-review] --> ship[ticket-ship]
+  flow["flow"] --> pm
+  flow --> docs
+  flow --> qa
+  subgraph pm[project management]
+    create[pm-ticket-creation]
+    rec[pm-ticket-recommend]
+  end
+  pm --> loop
+  pm --> design
+  subgraph loop[loop-engineering]
+    pick[pm-ticket-pick] --> research[pm-ticket-research] --> plan[pm-ticket-plan] --> impl[eng-implement] --> review[eng-review] --> ship[eng-ship]
     review -- changes requested --> plan
   end
+  subgraph design[design]
+    dt[design-ticket] --> dr[design-review]
+  end
+  subgraph docs[docs]
+    drv[docs-review]
+    dv[docs-visuals]
+  end
+  subgraph qa[loop-qa]
+    tc[qa-test-cases] --> tb[qa-test-build]
+  end
+  repo[("docs/qa/<br/>test repository")]
+  tc --> repo
+  plan -. runs .-> tc
+  repo --> impl
 ```
 
-_`flow` turns an idea into a ticket, or recommends one, then runs the loop. Review sends work back to planning._
+_`flow` picks a subset. Engineering and design get their ticket from project management (create
+or recommend); engineering then runs the loop, where review sends work back to planning. The test
+repository (`docs/qa/`, cases per feature and user flow) is the source of truth for manual testing
+and automation: planning updates its cases, implement and qa-test-build automate them._
 
-- Each ticket gets its own branch. Every round is committed there, and `ticket-ship` squashes the
+- Each ticket gets its own branch. Every round is committed there, and `eng-ship` squashes the
   branch and fast-forwards `main`.
 - Commit, push, close and ship each wait for your explicit yes, asked in the Plannotator Inbox
   when it is running.
@@ -155,15 +187,15 @@ Subagents read and review; one agent writes.
 
 ```mermaid
 flowchart LR
-  rCode(["ticket-research: Code<br/><i>Sonnet subagent</i>"]) --> plan
-  rCtx(["ticket-research: Context, External<br/><i>Haiku subagents</i>"]) --> plan
-  plan["ticket-plan<br/><b>main model</b>"] --> impl["ticket-implement<br/><b>main model</b>, only writer"]
+  rCode(["pm-ticket-research: Code<br/><i>Sonnet subagent</i>"]) --> plan
+  rCtx(["pm-ticket-research: Context, External<br/><i>Haiku subagents</i>"]) --> plan
+  plan["pm-ticket-plan<br/><b>main model</b>"] --> impl["eng-implement<br/><b>main model</b>, only writer"]
   impl --> checks{{"format, lint, tests<br/><i>repo scripts</i>"}}
-  checks --> rev(["ticket-review: 2 reviewers<br/>correctness+security (Sonnet), scope+tests (Haiku)<br/><i>subagents</i>"])
+  checks --> rev(["eng-review: 2 reviewers<br/>correctness+security (Sonnet), scope+tests (Haiku)<br/><i>subagents</i>"])
   rev --> fix["filter + fix findings<br/><b>main model</b>"]
   fix -. "until clean, max 3 rounds" .-> checks
   fix --> human{{"you, in Plannotator"}}
-  human -- approved --> ship["ticket-ship<br/><b>main model</b>"]
+  human -- approved --> ship["eng-ship<br/><b>main model</b>"]
   human -- "changes requested" --> plan
 ```
 
@@ -190,26 +222,43 @@ _Rounded: read-only subagents on cheaper models. Square: the main model, the onl
 
 Start each one the way your agent runs skills ([Running a skill](#running-a-skill)).
 
-| Skill | Use |
+| Subset | Skill | Use |
+|---|---|---|
+| Start | `setup-floatman-skills` | Check and install the tools the skills use, once per machine |
+| Start | `upgrade-floatman-skills` | Update the skills to the latest version, then recheck the tools |
+| Start | `flow [idea \| ticket-id \| filter \| files]` | One entry point: picks the subset and runs it |
+| Project management | `pm-init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `design/`, `.logs/` (at the root, in `floatman/` or `.floatman/`), ticket platform |
+| Project management | `pm-upgrade-project` | Bring a repo already using floatman up to the latest flow: check its setup, confirm it with you, fix what you pick |
+| Project management | `pm-grill [idea \| file]` | Grill you in rounds until every decision is settled; record terms in the glossary and DRs worth writing |
+| Project management | `pm-ticket-creation [feature or problem]` | Interview in rounds, then file a developer-ready ticket |
+| Project management | `pm-ticket-recommend [filter]` | Rank open tickets and let you choose one |
+| Project management | `pm-ticket-pick [ticket-id]` | Mark a ticket in-progress and create its branch |
+| Project management | `pm-ticket-research` | Research the ticket with read-only subagents |
+| Project management | `pm-ticket-plan` | Write the plan and get it approved |
+| Engineering | `loop-engineering [ticket-id \| filter]` | Run pick through ship for one ticket |
+| Engineering | `eng-implement` | Implement the approved plan test first, run the checks, commit |
+| Engineering | `eng-review` | Reviewer subagents, fixes, then your verdict |
+| Engineering | `eng-ship` | Squash, fast-forward `main`, close the ticket, push |
+| Design | `design-init` | Create `design/`: brand guide, tokens, and the design tool you pick |
+| Design | `design-ticket [ticket-id]` | Design a ticket's screens with the repo's design tool |
+| Design | `design-review [ticket-id \| page name]` | Review a ticket's design |
+| Docs | `docs-review [files...]` | Review docs in Plannotator |
+| Docs | `docs-visuals [files or folders...]` | Add Mermaid diagrams to docs and check they render |
+| QA | `loop-qa [ticket-id \| feature]` | Write the test cases, have them approved, automate the levels you pick |
+| QA | `qa-test-cases [ticket-id \| feature]` | Add, change or deprecate cases in the test repository (`docs/qa/`) |
+| QA | `qa-test-build [unit \| integration \| e2e] [case IDs \| feature]` | Automate approved cases in the repo's test framework |
+| Shared | `commit` | Commit staged changes with AI audit trailers |
+
+## Credits
+
+Some floatman ideas come from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT),
+rewritten for the floatman flow:
+
+| His skill | In floatman |
 |---|---|
-| `init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `design/`, `.logs/` (at the root, in `floatman/` or `.floatman/`), ticket platform |
-| `refresh-project` | Check the init-project setup, confirm it with you, fix what you pick |
-| `flow [idea \| ticket-id \| filter]` | One entry point from idea to shipped ticket |
-| `ticket-loop [ticket-id \| filter]` | Run pick through ship for one ticket |
-| `ticket-creation [feature or problem]` | Interview, then file a developer-ready ticket |
-| `ticket-recommend [filter]` | Rank open tickets and let you choose one |
-| `ticket-pick [ticket-id]` | Mark a ticket in-progress and create its branch |
-| `ticket-research` | Research the ticket with read-only subagents |
-| `ticket-plan` | Write the plan and get it approved |
-| `ticket-implement` | Implement the approved plan, run the checks, commit |
-| `ticket-review` | Reviewer subagents, fixes, then your verdict |
-| `ticket-ship` | Squash, fast-forward `main`, close the ticket, push |
-| `commit` | Commit staged changes with AI audit trailers |
-| `doc-review [files...]` | Review docs in Plannotator |
-| `doc-visuals [files or folders...]` | Add Mermaid diagrams to docs and check they render |
-| `design-init` | Create `design/`: brand guide, tokens, and the design tool you pick |
-| `design-ticket [ticket-id]` | Design a ticket's screens with the repo's design tool |
-| `design-review [ticket-id \| page name]` | Review a ticket's design |
+| [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (behind `grill-me`) | Interview rounds in [grilling.md](skills/commit/reference/grilling.md), used by `pm-grill`, `pm-ticket-creation` and `pm-ticket-plan` |
+| [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) (behind `grill-with-docs`) | The glossary (`docs/GLOSSARY.md`) and when a decision record is worth writing |
+| [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | The red-green-refactor loop in `eng-implement` |
 
 ## License
 

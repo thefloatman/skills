@@ -15,7 +15,7 @@ report a stop and what to do on No.
 ## Thread
 
 - One thread per work stream. A loop keeps one thread from its start to its end: flow's
-  `Flow: <short request>`, or a directly started ticket-loop's `Loop: <ticket ID or filter>`.
+  `Flow: <short request>`, or a directly started loop-engineering's `Loop: <ticket ID or filter>`.
   "Continue here" keeps it.
 - The loop writes that name to `<git-dir>/floatman-inbox-thread` (`git rev-parse --absolute-git-dir`)
   before its first message, and deletes the file when it stops or ends. While the file exists,
@@ -30,7 +30,7 @@ report a stop and what to do on No.
 1. **Show first.** Before the question, show exactly what Yes will do: the message, the
    `--stat` or diff, the commits to push, the files to move. The user decides on what they see.
 2. **Kind.** One `:::question` block per decision (yes/no, pick one), `:::question-multi` for
-   several, `:::question-text` for an open answer (e.g. a ticket-creation interview stage, with
+   several, `:::question-text` for an open answer (e.g. a pm-ticket-creation interview stage, with
    its example in the context lines).
 3. **Choices.** Use the skill's labels (`Yes` / `No`, `Apply` / `Stop`, ...) in their natural order.
    Plain yes/no: no `Recommended:` line. A note on the answer that asks something back or
