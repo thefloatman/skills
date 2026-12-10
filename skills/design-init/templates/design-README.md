@@ -13,7 +13,7 @@ Surfaces: {{surfaces}}
 What the product feels like and why.
 
 What {{project}} is NOT:
-- 
+-
 
 ## Content fundamentals
 
