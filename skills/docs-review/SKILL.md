@@ -9,7 +9,7 @@ argument-hint: "[files...]"
 Files (optional, else the docs this conversation wrote or changed): `$ARGUMENTS`
 
 **Input:** one or more `.md` or `.html` files, e.g. `product.md`, `tech.md`, a DR, a ticket plan, a design review page.
-Harness capabilities (**bold**): [harness.md](../commit/reference/harness.md).
+Harness capabilities (**bold**): [harness.md](reference/harness.md).
 **Leaves:** a verdict - `approved` or `changes requested` with the user's feedback - and the files
 revised until approved. With Plannotator, the review is the approval: never ask it again.
 
@@ -21,7 +21,7 @@ revised until approved. With Plannotator, the review is the approval: never ask 
    `floatman:docs-visuals` on it first.
 2. **Open** all files as one review with one decision:
    - No `plannotator` tool and no `plannotator` CLI (`command -v plannotator`): list the files in
-     reading order (a plan: its text in the chat), then ask per [ask.md](../commit/reference/ask.md):
+     reading order (a plan: its text in the chat), then ask per [ask.md](reference/ask.md):
      `Approved` / `Changes requested`, the feedback as an open answer. Go to step 4.
    - The `plannotator` tool is available: call it with `action: "annotate"`, `target: [<files>]`,
      `gate: true`. It returns at once with a session id (`pn-...`). Send the link (step 3), then

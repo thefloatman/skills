@@ -6,10 +6,12 @@ disable-model-invocation: true
 
 # Upgrade project
 
-Setup it checks against: [../pm-init-project/SKILL.md](../pm-init-project/SKILL.md) and its
-[templates/](../pm-init-project/templates/).
-Floatman folder and ticket platforms: [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
+Setup it checks against: the steps of `floatman:pm-init-project` (read its `SKILL.md`; not installed:
+stop, [harness.md, Missing skills](reference/harness.md#missing-skills)) and its templates (copied
+here: [templates/](reference/templates/)).
+Floatman folder and project files: [harness.md](reference/harness.md#project-files). Ticket platforms:
+[tickets menu](reference/tickets/menu.md). Design tools: [design menu](reference/design/menu.md).
+Questions and stops: [ask.md](reference/ask.md).
 
 **Input:** a git repo set up by pm-init-project (root `AGENTS.md`).
 **Leaves:** a check report. With fixes: branch `chore/pm-upgrade-project`, the fixes staged and
@@ -36,13 +38,21 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
      edited it on purpose (`git log` shows a commit that is not pm-init-project's). Show the diff only.
    - **AGENTS.md:** every `##` section of `templates/AGENTS.md` is present; no `{{...}}` left; no
      `codebase/` paths or other paths that no longer exist (`git ls-files` / `test -e`).
-     `Floatman version:` matches the plugin's ([harness.md, Version check](../commit/reference/harness.md#version-check)).
+     `Floatman version:` matches the plugin's ([harness.md, Version check](reference/harness.md#version-check)).
    - **Components:** each table row's folder exists; its test command is filled (`TBD` is drift).
      Code folders with a build manifest that no row names: list them.
    - **Stories:** `story:` labels on open tickets (**list-open**) that `AGENTS.md` does not list,
      and listed stories no open ticket uses.
    - **Subsets:** open tickets (**list-open**) with no `subset:` label, or more than one.
-   - **Ticket platform:** run the adapter's session setup.
+   - **Project files** ([harness.md](reference/harness.md#project-files)): a `Ticket adapter:` line
+     in `AGENTS.md` (none: drift; the platform is `Ticket platform:`, no line means `git-bug`).
+     `docs/floatman/tickets.md` equals `reference/tickets/tickets.md` and
+     `docs/floatman/ticket-adapter.md` equals `reference/tickets/<platform>.md`. Design tool not
+     `none`: a `Design driver:` line, `docs/floatman/design-tools.md` equals
+     `reference/design/design-tools.md` and `docs/floatman/design-driver.md` equals the tool's
+     driver in `reference/design/`. Missing or different: drift, show the diff. A repo's own
+     adapter or driver (another path): only check that it exists.
+   - **Ticket platform:** run the session setup of the plugin's adapter, `reference/tickets/<platform>.md`.
      - git-bug: `git-bug version`; `scripts/gb` exists and is executable; the identity IDs in
        `AGENTS.md` exist (`scripts/gb user`); the user's identity is active
        (`scripts/gb user show --field id`).
@@ -62,19 +72,19 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    - **Design:** no `Design tool:` line: drift (an older repo with `design/*.op` is `openpencil`;
      the fix writes the line). Tool not `none`: `design/tokens.json` exists, `design/README.md` is
      more than the pm-init-project stub, the driver's **setup** files exist (`html`: `tokens.css`
-     and `components.html`; `openpencil`: `design/*.op`), and its **ready** passes
-     ([design-tools.md](../design-init/reference/design-tools.md)). `Design driver: <path>`: the file exists.
+     and `components.html`; `openpencil`: `design/*.op`), and its **ready** passes (the driver in
+     [reference/design/](reference/design/)). `Design driver: <path>`: the file exists.
    - Returns: the check table.
 3. **Confirm.** Show the check table first. Then ask the user, one question per item, per
-   [ask.md](../commit/reference/ask.md):
+   [ask.md](reference/ask.md):
    - Floatman folder `<fm>`: still where you want it? `Yes` / `Change` (then repo root,
      `floatman/`, `.floatman/`).
    - Components (show the table): still right? `Yes` / `Edit` (open answer).
    - Stories (show the list and the step-2 gaps): still right? `Yes` / `Edit` (open answer).
    - Ticket platform `<platform>`: still right? `Yes` / `Change` (then the menu in
-     [tickets.md](../pm-ticket-pick/reference/tickets.md#menu), with its costs and compatibility note).
+     [tickets menu](reference/tickets/menu.md), with its costs and compatibility note).
    - Design tool `<tool>` (and mode): still right? `Yes` / `Change` (then the menu in
-     [design-tools.md](../design-init/reference/design-tools.md#menu)). `none` means no UI.
+     [design menu](reference/design/menu.md)). `none` means no UI.
    - AI session logs as git notes: on or off; still right? `Yes` / `No`.
    - Returns: the confirmed setup and the changes the user asked for.
 4. **Pick fixes.** List each fix: a `missing` or `drift` check, or a change from step 3, with
@@ -86,6 +96,9 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    - Missing files and sections: pm-init-project step 4 (never overwrite; existing `AGENTS.md`: add
      the missing sections only, show the diff).
    - Template drift: replace only on a yes per file, after showing the diff.
+   - Project files: copy the plugin's file over the project's after showing the diff (a yes per
+     file), and add a missing `Ticket adapter:` or `Design driver:` line, as pm-init-project step 5
+     and design-init step 5 write them.
    - Ticket platform: the adapter's "Setup (pm-init-project)" and its "AGENTS.md block". A platform
      change never moves existing tickets: list the open ones and tell the user to carry them over
      (or ask to re-create them with **create**, one yes for all).

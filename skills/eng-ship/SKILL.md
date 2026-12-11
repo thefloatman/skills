@@ -5,9 +5,10 @@ description: Ticket workflow step 6 - squash an approved ticket branch into one 
 
 # Ticket ship
 
-Ticket operations (**bold** names): [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
+Ticket operations (**bold** names): [project files](reference/harness.md#project-files).
 
-**Input:** ticket branch with its eng-implement commits, approved by eng-review, clean tree.
+**Input:** ticket branch with its round's commits, approved by its loop's review (eng-review;
+design-review in loop-design; docs-review in loop-docs; eng-review in loop-qa), clean tree.
 **Leaves:** on ship - one new commit on `main` (checked out, linear history, no merge commit) holding
 all the branch's commits squashed on the branch, ticket branch deleted, ticket closed without `in-progress`,
 ticket data synced. On "Stop" - branch and its commits untouched, ticket still `in-progress`.
@@ -24,7 +25,7 @@ Never commit on `main`: `main` only fast-forwards to the squashed branch.
 2. Show `git log --oneline main..<branch>`, `git diff --stat main...<branch>` and the proposed
    commit message (title max 50 chars, body says what and why across all branch commits,
    ends with `Ticket: TICKET<NNN> (<id>)`).
-3. Ask "Squash to main", "Edit message", "Stop", per [ask.md](../commit/reference/ask.md).
+3. Ask "Squash to main", "Edit message", "Stop", per [ask.md](reference/ask.md).
    - Edit message: ask what to change, show it again, ask again.
    - Stop (pause the ticket): leave everything as is. Tell the user: branch `<branch>` and its
      commits are untouched, the ticket is still `in-progress`. Next steps: to ship later, run

@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # Setup floatman skills
 
-Harness capabilities (**bold**) and terms: [harness.md](../commit/reference/harness.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
+Harness capabilities (**bold**) and terms: [harness.md](reference/harness.md).
+Questions and stops: [ask.md](reference/ask.md).
 
 **Input:** none. Run once per machine; per repo setup is `pm-init-project`.
 **Leaves:** a table of what is installed and what falls back, and only the installs the user said
@@ -27,7 +27,7 @@ yes to. Never changes a repo.
    Also note the harness: a subagent tool (**delegate-read**) or not.
    Returns one row per tool: found (with version) or missing.
 2. **Report.** Show the table: found, missing, and what each missing tool falls back to
-   ([harness.md](../commit/reference/harness.md)). Nothing missing: say so, point to
+   ([harness.md](reference/harness.md)). Nothing missing: say so, point to
    `pm-init-project`, stop.
 3. **Ask.** Ask per ask.md which missing tools to install (a pick, several allowed), with each
    tool's install link from the README's Requirements. Recommended: Plannotator. git-bug and

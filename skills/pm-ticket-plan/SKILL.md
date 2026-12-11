@@ -5,8 +5,8 @@ description: Ticket workflow step 3 - write an implementation plan for the curre
 
 # Ticket plan
 
-Ticket operations: [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
-Harness terms (`<scratchpad>`): [harness.md](../commit/reference/harness.md).
+Ticket operations: [project files](reference/harness.md#project-files).
+Harness terms (`<scratchpad>`): [harness.md](reference/harness.md).
 
 **Input:** on a ticket branch with an `in-progress` ticket (ID is in the branch name).
 Optional: review feedback or a reason the last plan failed.
@@ -24,8 +24,8 @@ Optional: review feedback or a reason the last plan failed.
    - Ticket has the `design` label or changes UI, `product.md` has no `**Design:**` link, and the
      repo's `Design tool:` is not `none`: run `floatman:design-ticket` first.
    - The ticket body has `Terms:`: add or update them in `docs/GLOSSARY.md` (none yet: copy the
-     [template](../pm-init-project/templates/docs/GLOSSARY.md)), reviewed with the other docs.
-   - Write a DR only when [grilling.md](../commit/reference/grilling.md#decision-records-worth-writing)'s
+     [template](reference/GLOSSARY.md)), reviewed with the other docs.
+   - Write a DR only when [grilling.md](reference/grilling.md#decision-records-worth-writing)'s
      three tests hold.
    - Run `floatman:qa-test-cases` on the ticket: it adds, changes or deprecates the cases in the
      test repository (`docs/qa/`) and returns their IDs.
@@ -35,11 +35,11 @@ Optional: review feedback or a reason the last plan failed.
    - Revision round: re-review only the docs that change.
 3. Start from the research file; explore read-only only its gaps and open questions. Questions
    only the user can decide: grill them in rounds per
-   [grilling.md](../commit/reference/grilling.md) before writing the plan; never guess them. Until
+   [grilling.md](reference/grilling.md) before writing the plan; never guess them. Until
    the plan is approved, edit no file except the plan file `<scratchpad>/plan/TICKET<NNN>.md`.
 4. Write the plan with these sections:
    - Goal (ticket ID + title)
-   - Acceptance criteria. Missing or unclear: ask the user per [ask.md](../commit/reference/ask.md).
+   - Acceptance criteria. Missing or unclear: ask the user per [ask.md](reference/ask.md).
      Never guess scope.
    - Files to change
    - Approach. Open it with a "to be" Mermaid diagram of the change, drawn per

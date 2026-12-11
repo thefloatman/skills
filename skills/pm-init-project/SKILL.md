@@ -10,8 +10,9 @@ disable-model-invocation: true
 Components (optional, comma-separated): `$ARGUMENTS`
 
 Templates: [templates/](templates/).
-Ticket platforms and their adapters: [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
-Floatman folder rule: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+Ticket platforms and their adapters: [tickets menu](reference/tickets/menu.md); this skill writes the
+[project files](reference/harness.md#project-files) the other skills read.
+Floatman folder rule: [harness.md, Floatman folder](reference/harness.md#floatman-folder).
 
 **Input:** a git repo, new or existing.
 **Leaves:** branch `chore/pm-init-project` with this layout, all changes staged, nothing committed:
@@ -19,6 +20,7 @@ Floatman folder rule: [tickets.md, Floatman folder](../pm-ticket-pick/reference/
 ```
 AGENTS.md                 workflow rules, at the repo root
 <fm>docs/GLOSSARY.md      the project's own terms
+<fm>docs/floatman/        ticket and design files the skills read
 <fm>docs/DR/  docs/specs/ decision records and specs
 <fm>docs/qa/              test repository: cases per feature and flow
 <fm>design/               brand guide, tokens, components
@@ -31,7 +33,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
 
 ## Steps
 
-1. **Preflight.** Yes/no questions in this skill follow [ask.md](../commit/reference/ask.md).
+1. **Preflight.** Yes/no questions in this skill follow [ask.md](reference/ask.md).
    - Not a git repo: ask yes or no to run `git init`. No: stop. Tell the user to run `git init`
      (or open the repo's root folder), then `/floatman:pm-init-project` again.
    - Tree not clean (`git status --porcelain`): stop and show it. Never stash or discard.
@@ -45,7 +47,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
    - Read any existing `AGENTS.md` / `CLAUDE.md`. Their rules stay.
    - A root `docs/` or `design/` that is not floatman's (a docs site, assets): note it for step 3.
    - Returns: mode, code folders found, existing `Floatman folder:` line, clashing folders.
-3. **Ask** per [ask.md](../commit/reference/ask.md):
+3. **Ask** per [ask.md](reference/ask.md):
    - Floatman folder, options in this order:
      - `Repo root`: `docs/`, `design/`, `.logs/` at the root.
      - `floatman/`: one visible folder, no clash with an existing `docs/`.
@@ -57,7 +59,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
    - Initial `story:` labels (epics). Free text through "Other".
    - Ticket platform: an existing `Ticket platform:` line in `AGENTS.md`: ask `Keep <platform>` /
      `Change` first. Otherwise, or Change: the menu in
-     [tickets.md](../pm-ticket-pick/reference/tickets.md#menu), in its order, with its cost and needs
+     [tickets menu](reference/tickets/menu.md), in its order, with its cost and needs
      lines and, for an external tracker, its compatibility note. No default, no recommendation.
    - Does the project have a UI? Yes: step 8 runs design-init, which asks for the design tool.
      No: `design/` gets only its README.
@@ -83,14 +85,17 @@ Code stays where it is. This skill never moves, creates or restructures code fol
      Uncomment one test hook per component that has tests; fill in its folder and test command.
    - Returns: files created and edited.
 5. **Ticket platform.** Follow the chosen adapter's "Setup (pm-init-project)" section
-   (adapters listed in [tickets.md](../pm-ticket-pick/reference/tickets.md#which-platform)).
+   (adapters listed in [tickets menu](reference/tickets/menu.md)).
    Then replace `{{ticket_platform_block}}` in `AGENTS.md` with the adapter's "AGENTS.md block",
-   its placeholders filled. Setup skipped: fill what is known, `TBD` for the rest.
+   its placeholders filled, plus the line `Ticket adapter: <fm>docs/floatman/ticket-adapter.md`.
+   Setup skipped: fill what is known, `TBD` for the rest.
+   Copy `reference/tickets/tickets.md` to `<fm>docs/floatman/tickets.md` and the adapter to
+   `<fm>docs/floatman/ticket-adapter.md`: every ticket skill reads them there.
    An existing `AGENTS.md` with a `Ticket platform:` line keeps it; a different choice: show both, ask.
 6. **Move an earlier layout.** Only when an existing `Floatman folder:` line differs from the
    choice: list `git mv <old>/docs <new>/docs` (and `design`, `.logs`) and every path that names
    the old folder (`git grep -n "<old>/\(docs\|design\)/"`). Ask "Apply", "Skip", per
-   [ask.md](../commit/reference/ask.md). Apply: `git mv`, then the path edits. Never copy and delete.
+   [ask.md](reference/ask.md). Apply: `git mv`, then the path edits. Never copy and delete.
 7. **First decision record.** Ask whether to add `<fm>docs/DR/<YYYYMMDD>-ADR001-floatman-layout.md`
    from the DR template: where the floatman folders live and why, and that code layout is the
    project's own choice. No: skip it. Tell the user they can add it later by copying the template.

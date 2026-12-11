@@ -8,9 +8,8 @@ argument-hint: "[ticket-id]"
 
 Ticket ID (optional, else from the branch name): `$ARGUMENTS`
 
-Ticket operations (**bold** names): [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
-Design tool and its operations (**bold** names): [../design-init/reference/design-tools.md](../design-init/reference/design-tools.md).
-`docs/` and `design/` sit under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+Ticket and design operations (**bold** names): [project files](reference/harness.md#project-files).
+`docs/` and `design/` sit under the repo's floatman folder: [harness.md, Floatman folder](reference/harness.md#floatman-folder).
 
 **Input:** a ticket with the `design` label or a UI change, and its spec folder
 `docs/specs/TICKET<NNN>-<id>-<slug>/`.

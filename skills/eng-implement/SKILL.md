@@ -14,8 +14,8 @@ description: Ticket workflow step 4 - implement the approved ticket plan test fi
    and run pm-ticket-plan.
 2. Implement exactly the approved plan, test first. Follow the repo's `AGENTS.md` / `CLAUDE.md`
    style rules. For each `pending` case ID in the plan's Tests section, in the style of its level's
-   guide ([unit](../qa-test-build/reference/unit.md), [integration](../qa-test-build/reference/integration.md),
-   [e2e](../qa-test-build/reference/e2e.md)):
+   guide ([unit](reference/test-levels/unit.md), [integration](reference/test-levels/integration.md),
+   [e2e](reference/test-levels/e2e.md)):
    - Red: write the test from the case's Steps and Expected, named `<case ID> <what it checks>`,
      run it, and check it fails for the expected reason (not a typo or import error).
    - Green: write the least code that makes it pass.
@@ -31,7 +31,7 @@ description: Ticket workflow step 4 - implement the approved ticket plan test fi
 4. The plan turns out wrong (missing file, wrong approach, scope change): stop. Say what is wrong
    and go back to pm-ticket-plan with that reason. Do not improvise around it.
 5. Repo has a `.logs/` session-log convention (in the floatman folder,
-   [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder)): add the ticket ID and a one-line summary.
+   [harness.md, Floatman folder](reference/harness.md#floatman-folder)): add the ticket ID and a one-line summary.
 6. Commit on the ticket branch, so eng-review sees only this round's changes. Never on `main`.
    - Stage only the files this round changed, plus the docs and design pm-ticket-plan approved
      (never `git add -A` or `git add .`).

@@ -8,6 +8,7 @@ Floatman version: {{version}}
 ```
 AGENTS.md                    this file: workflow rules
 {{fm}}docs/GLOSSARY.md       the project's own terms
+{{fm}}docs/floatman/         ticket and design files the floatman skills read
 {{fm}}docs/DR/               decision records
 {{fm}}docs/specs/            product and tech specs, one folder per ticket
 {{fm}}docs/qa/               test repository: test cases per feature and user flow
@@ -108,6 +109,8 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
   already says is not a rewrite.
 
 ### Specs (`{{fm}}docs/specs/`)
+- A story's spec, before it is split into tickets: `{{fm}}docs/specs/<story>/` (`/floatman:pm-spec`).
+  Its tickets link it.
 - One folder per ticket: `{{fm}}docs/specs/TICKET<NNN>-<ticket-id>-<short-slug>/`, where `<ticket-id>`
   is the ticket ID as the platform writes it and the slug matches the branch slug
   (e.g. `TICKET007-64bcf26-list-jobs/` on git-bug or Markdown, `TICKET007-PROJ-42-list-jobs/` on Jira).

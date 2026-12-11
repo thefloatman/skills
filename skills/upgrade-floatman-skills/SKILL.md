@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # Upgrade floatman skills
 
-Harness capabilities (**bold**) and terms: [harness.md](../commit/reference/harness.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
+Harness capabilities (**bold**) and terms: [harness.md](reference/harness.md).
+Questions and stops: [ask.md](reference/ask.md).
 
 **Input:** floatman installed on this machine. Per repo upgrade is `pm-upgrade-project`.
 **Leaves:** the skills at the latest version, and setup-floatman-skills' check table for it. Never
@@ -28,7 +28,8 @@ changes a repo.
    Failed: report the output, stop.
 3. **New version.** Read the version again. Same as before: say it is up to date. Changed: tell the
    user to restart the agent so the new skill text loads (Claude Code needs it for plugin updates).
-4. **Check tools.** Read [../setup-floatman-skills/SKILL.md](../setup-floatman-skills/SKILL.md) and
-   follow it from step 1: a new version may need a new tool.
+4. **Check tools.** Run `floatman:setup-floatman-skills` from its step 1 (a new version may need a
+   new tool); it is a user-invoked skill: read its `SKILL.md` and follow it. Not installed: tell the
+   user to install it ([harness.md, Missing skills](reference/harness.md#missing-skills)).
 5. **End.** Two lines: old and new version, tools still missing. Next: `/floatman:pm-upgrade-project`
    in each repo that uses floatman.

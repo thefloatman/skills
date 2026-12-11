@@ -3,7 +3,7 @@
 
 Runs on permission prompts and MCP input dialogs. Posts only while flow or loop-engineering runs, i.e.
 while `<git-dir>/floatman-inbox-thread` holds the Inbox thread name (see
-skills/commit/reference/ask.md). Never blocks the prompt: every failure exits 0 silently.
+shared/ask.md). Never blocks the prompt: every failure exits 0 silently.
 
 Usage: hook stdin JSON | terminal_notice.py      (or --self-test)
 """

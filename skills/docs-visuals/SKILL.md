@@ -13,7 +13,7 @@ diagram teaches the shape faster than prose: every doc gets at least one, and th
 the diagram.
 
 `docs/` and `design/` sit under the repo's floatman folder:
-[tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+[harness.md, Floatman folder](reference/harness.md#floatman-folder).
 
 **Input:** files, folders or globs (`docs/DR/*.md`, a spec folder, a plan file, a research file).
 None given and none written in this conversation: ask which files, or stop.
@@ -27,7 +27,7 @@ images or screenshots. UI is shown by the `**Design:**` link to the design, neve
 
 | Doc | Where | Diagram |
 |-----|-------|---------|
-| `product.md` | User Flows | `flowchart` of the user flow: screens and states as nodes, user actions as edge labels. UI ticket: the `**Design:**` link under `**Related:**`, in the form the design tool's **link** gives ([design-tools.md](../design-init/reference/design-tools.md)) |
+| `product.md` | User Flows | `flowchart` of the user flow: screens and states as nodes, user actions as edge labels. UI ticket: the `**Design:**` link under `**Related:**`, in the form the design tool's **link** gives ([project files](reference/harness.md#project-files)) |
 | `tech.md` | Design | `flowchart` of the components touched and how they connect; plus `sequenceDiagram` for a request or data flow across components |
 | `tech.md` | where it applies | `stateDiagram-v2` for a state machine (job, upload, screen states); `erDiagram` for a schema change |
 | DR | Context, Outcome | current structure in Context, chosen structure in Outcome. Options differ in shape: one small diagram per option |

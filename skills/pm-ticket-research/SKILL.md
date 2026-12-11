@@ -5,8 +5,8 @@ description: Ticket workflow step 2 - research the current ticket with read-only
 
 # Ticket research
 
-Ticket operations (**bold** names): [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
-Harness capabilities and `<scratchpad>`: [harness.md](../commit/reference/harness.md).
+Ticket operations (**bold** names): [project files](reference/harness.md#project-files).
+Harness capabilities and `<scratchpad>`: [harness.md](reference/harness.md).
 
 **Input:** on a ticket branch with an `in-progress` ticket (ID is in the branch name).
 Optional: a question pm-ticket-plan sends back.
@@ -22,7 +22,7 @@ never committed: no file in the repo or on the ticket changes.
    - **Code** (`sonnet`): files, functions and patterns the ticket touches; what to reuse; callers
      and tests the change must reach.
    - **Context** (`haiku`): related specs and DRs under `docs/`, the terms in `docs/GLOSSARY.md` (in the floatman folder:
-     [tickets.md](../pm-ticket-pick/reference/tickets.md#floatman-folder)), `AGENTS.md` rules that apply,
+     [harness.md, Floatman folder](reference/harness.md#floatman-folder)), `AGENTS.md` rules that apply,
      related tickets (**list-open**, **list-closed**), `git log` on the touched paths.
    - **External** (`haiku`), only when the ticket names a library, API or service: its current docs
      (context7, else the web).

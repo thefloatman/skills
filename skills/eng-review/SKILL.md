@@ -5,7 +5,7 @@ description: Ticket workflow step 5 - review the latest ticket round with two re
 
 # Ticket review
 
-Ticket operations (**bold** names): [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
+Ticket operations (**bold** names): [project files](reference/harness.md#project-files).
 Reviewer criteria, inputs and output: [reference/criteria.md](reference/criteria.md).
 
 **Input:** ticket branch whose last commit is the latest eng-implement round, approved plan
@@ -23,10 +23,10 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    none named: the whole repo. Docs, specs, DRs and design files are not reviewed here: pm-ticket-plan had them approved.
    `BASE` = `git rev-parse HEAD~1` (the commit before this round). `git diff BASE..HEAD --stat -- <code>`
    is empty: say "No code changes in this round; nothing to review", skip steps 3-8 and ask the
-   verdict per [ask.md](../commit/reference/ask.md) ("Approve", "Request changes"); Request changes goes to step 10.
+   verdict per [ask.md](reference/ask.md) ("Approve", "Request changes"); Request changes goes to step 10.
 3. **Agent review.** Write `git diff BASE..HEAD -- <code>` to `<scratchpad>/review/round.diff`. Run
    the two reviewers (A and B) from [criteria.md](reference/criteria.md) with **delegate-read**
-   ([harness.md](../commit/reference/harness.md)), on the models the criteria name. Agent type:
+   ([harness.md](reference/harness.md)), on the models the criteria name. Agent type:
    `floatman:eng-reviewer` if listed: its short tool list keeps MCP tool schemas out of its
    context. Give each reviewer its two criteria and the inputs from criteria.md. Collect the JSON findings.
 4. **Filter vs. intent.** For each finding, open the code and keep it only if it is real and in scope
@@ -39,7 +39,7 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    only when the fix diff is over ~200 lines. Repeat until no finding is kept, at most 3 rounds. Findings
    still kept after 3 rounds go to the user unfixed.
 6. **Human review.** No `plannotator` CLI: show `git diff BASE..HEAD --stat -- <code>`, the round's
-   commits and the dismissed or unfixed findings, ask per [ask.md](../commit/reference/ask.md)
+   commits and the dismissed or unfixed findings, ask per [ask.md](reference/ask.md)
    ("Approve", "Request changes" with the feedback as an open answer), and go to step 9's decision.
    Otherwise open Plannotator on the whole round with **run-long**. Do not use the
    `plannotator-review` skill: it blocks, so nothing can be posted while it waits. Pick a free port
@@ -49,14 +49,14 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
    `<scratchpad>/review/annotations.json`, the reason or "unfixed after 3 rounds" in `text`, and post it:
    `curl -s -w '%{http_code}' --retry 10 --retry-connrefused --retry-delay 1 http://localhost:<port>/api/external-annotations -H 'Content-Type: application/json' -d @<scratchpad>/review/annotations.json`
    - Not `201`: print them in chat, one line each (`path:line severity: problem - reason`), and go on.
-8. Send `http://localhost:<port>/` to the Plannotator Inbox, as [docs-review](../docs-review/SKILL.md)
-   step 3 does: the ticket, the round's commits, and "N fixed, M dismissed (annotated)".
+8. Send `http://localhost:<port>/` to the Plannotator Inbox per [ask.md](reference/ask.md), with the
+   ticket, the round's commits, and "N fixed, M dismissed (annotated)".
 9. Wait for the background review to finish and read its output. Closed without feedback (output
    "Review session closed without feedback." or empty): stop. Closing is not approval.
    Decide:
    - Approved, no annotations or requested changes: verdict `approved`.
    - Rejected, or any annotation or requested change: verdict `changes requested`.
-   - Unclear: ask per [ask.md](../commit/reference/ask.md), choices "Approve" and "Request changes".
+   - Unclear: ask per [ask.md](reference/ask.md), choices "Approve" and "Request changes".
 10. `changes requested`: as Claude, **comment** the feedback on the ticket (write it to a scratchpad
     file first, quoted as the user gave it). Then go to pm-ticket-plan with that feedback.
     Do not fix the user's feedback directly.

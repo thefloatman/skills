@@ -35,11 +35,26 @@ git clone https://github.com/thefloatman/floatman-skills ~/floatman-skills
 **Any agent** (OpenCode, Codex, Pi, Cursor, ...; copies editable files, updated by hand):
 
 ```
-npx skills@latest add thefloatman/floatman-skills -a <agent>   # omit -a to choose
+npx skills@latest add thefloatman/floatman-skills --skill '*' -a <agent>   # omit -a to choose
 ```
 
 Update with `npx skills@latest update`. Every skill runs there too, with chat fallbacks where the
 agent lacks a tool: see [Best setup vs minimal setup](#best-setup-vs-minimal-setup).
+
+**Only some skills.** Each skill installs on its own: it carries its own copy of the shared rules,
+and a skill it calls that is not installed falls back to a plain step or tells you what to install.
+
+```
+npx skills@latest add thefloatman/floatman-skills --skill commit                          # one skill
+npx skills@latest add thefloatman/floatman-skills --skill 'pm-*' --skill loop-pm          # one role
+npx skills@latest add thefloatman/floatman-skills --skill 'design-*' --skill loop-design
+npx skills@latest add thefloatman/floatman-skills --skill 'eng-*' --skill loop-engineering
+npx skills@latest add thefloatman/floatman-skills --skill 'qa-*' --skill loop-qa
+npx skills@latest add thefloatman/floatman-skills --skill 'docs-*' --skill loop-docs
+```
+
+Ticket skills read the project's ticket files, so run `pm-init-project` (role `pm-*`) once per repo
+first. `flow` runs every loop, so it needs all skills (`--skill '*'`).
 
 ### Running a skill
 
@@ -51,9 +66,9 @@ This README writes skills as `floatman <name>`. How you start one depends on the
 | OpenCode | `@pm-init-project`, or ask "run pm-init-project" |
 | Any other agent | Its skill command, or ask "run the floatman pm-init-project skill" |
 
-`flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `loop-engineering`, `pm-init-project`, `pm-upgrade-project` and
-`loop-qa` start only when you ask for them; the agent runs the other skills on its own when the workflow
-reaches them.
+`flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `pm-init-project`, `pm-upgrade-project`
+and the five `loop-*` skills start only when you ask for them; the agent runs the other skills on
+its own when the workflow reaches them.
 
 ### 2. Run floatman `setup-floatman-skills`
 
@@ -69,8 +84,9 @@ HTML, or a design tool through MCP). Change any of it later with floatman `pm-up
 
 ### 4. Run floatman `flow`
 
-Give it an idea, a ticket ID or doc files. It sorts the request into engineering, design, docs or
-QA, and runs that subset: engineering takes the work from ticket to shipped commit. Every ticket
+Give it an idea, a ticket ID or doc files. An idea goes through `loop-pm` (grill, spec, tickets),
+then each ticket through its role's loop (design, engineering, QA, docs), and flow asks before
+going on to the next. Every ticket
 carries one `subset:` label (`engineering`, `design`, `docs`, `qa`, `other`), set when it is created,
 so a ticket ID goes straight to the right subset.
 
@@ -78,7 +94,7 @@ so a ticket ID goes straight to the right subset.
 
 floatman works with just an agent and git. Each extra tool makes a step nicer or cheaper; without
 it, the skill falls back to the chat. Where the fallbacks are defined:
-[harness.md](skills/commit/reference/harness.md) and [ask.md](skills/commit/reference/ask.md).
+[harness.md](shared/harness.md) and [ask.md](shared/ask.md).
 
 ### Best setup vs minimal setup
 
@@ -137,39 +153,40 @@ with custom workflows or other MCP servers. If something does not fit, open an
 
 ```mermaid
 flowchart LR
-  flow["flow"] --> pm
-  flow --> docs
-  flow --> qa
-  subgraph pm[project management]
-    create[pm-ticket-creation]
-    rec[pm-ticket-recommend]
+  idea([idea]) --> lpm
+  subgraph lpm[loop-pm]
+    grill[pm-grill] --> spec[pm-spec] --> split[pm-ticket-split]
   end
-  pm --> loop
-  pm --> design
-  subgraph loop[loop-engineering]
-    pick[pm-ticket-pick] --> research[pm-ticket-research] --> plan[pm-ticket-plan] --> impl[eng-implement] --> review[eng-review] --> ship[eng-ship]
+  split --> tickets[("tickets, one subset each")]
+  tickets -- design --> ld
+  tickets -- engineering --> le
+  tickets -- qa --> lq
+  tickets -- docs --> lds
+  subgraph ld[loop-design]
+    dt[design-ticket] --> dr[design-review] --> da[design-audit]
+  end
+  subgraph le[loop-engineering]
+    pick[pm-ticket-pick] --> research[pm-ticket-research] --> plan[pm-ticket-plan] --> impl[eng-implement] --> review[eng-review]
     review -- changes requested --> plan
   end
-  subgraph design[design]
-    dt[design-ticket] --> dr[design-review]
-  end
-  subgraph docs[docs]
-    drv[docs-review]
-    dv[docs-visuals]
-  end
-  subgraph qa[loop-qa]
+  subgraph lq[loop-qa]
     tc[qa-test-cases] --> tb[qa-test-build]
   end
-  repo[("docs/qa/<br/>test repository")]
-  tc --> repo
-  plan -. runs .-> tc
-  repo --> impl
+  subgraph lds[loop-docs]
+    dw[docs-write] --> dv[docs-visuals] --> drv[docs-review]
+  end
+  da --> ship[eng-ship]
+  review --> ship
+  tb --> ship
+  drv --> ship
+  ship -. "next ticket? flow asks" .-> tickets
 ```
 
-_`flow` picks a subset. Engineering and design get their ticket from project management (create
-or recommend); engineering then runs the loop, where review sends work back to planning. The test
-repository (`docs/qa/`, cases per feature and user flow) is the source of truth for manual testing
-and automation: planning updates its cases, implement and qa-test-build automate them._
+_`flow` takes an idea through `loop-pm` (grill, story spec, tickets), then runs each ticket through
+the loop of its `subset:` label and asks before the next one. Every loop ships its ticket with
+`eng-ship`. A ticket ID or a one-ticket change skips `loop-pm`. The test repository (`docs/qa/`,
+cases per feature and user flow) is the source of truth for manual testing and automation:
+planning updates its cases, implement and qa-test-build automate them._
 
 - Each ticket gets its own branch. Every round is committed there, and `eng-ship` squashes the
   branch and fast-forwards `main`.
@@ -226,10 +243,13 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 |---|---|---|
 | Start | `setup-floatman-skills` | Check and install the tools the skills use, once per machine |
 | Start | `upgrade-floatman-skills` | Update the skills to the latest version, then recheck the tools |
-| Start | `flow [idea \| ticket-id \| filter \| files]` | One entry point: picks the subset and runs it |
+| Start | `flow [idea \| ticket-id \| filter \| files]` | Idea to finished work: loop-pm, then each ticket's loop, asking before the next |
+| Project management | `loop-pm [idea]` | Grill the idea, write the story spec, split it into tickets, recommend the first |
 | Project management | `pm-init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `design/`, `.logs/` (at the root, in `floatman/` or `.floatman/`), ticket platform |
 | Project management | `pm-upgrade-project` | Bring a repo already using floatman up to the latest flow: check its setup, confirm it with you, fix what you pick |
 | Project management | `pm-grill [idea \| file]` | Grill you in rounds until every decision is settled; record terms in the glossary and DRs worth writing |
+| Project management | `pm-spec [idea \| summary]` | Write a story-level product spec and get it approved |
+| Project management | `pm-ticket-split [spec]` | Split a spec into small, ordered tickets, one subset each |
 | Project management | `pm-ticket-creation [feature or problem]` | Interview in rounds, then file a developer-ready ticket |
 | Project management | `pm-ticket-recommend [filter]` | Rank open tickets and let you choose one |
 | Project management | `pm-ticket-pick [ticket-id]` | Mark a ticket in-progress and create its branch |
@@ -239,9 +259,13 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 | Engineering | `eng-implement` | Implement the approved plan test first, run the checks, commit |
 | Engineering | `eng-review` | Reviewer subagents, fixes, then your verdict |
 | Engineering | `eng-ship` | Squash, fast-forward `main`, close the ticket, push |
+| Design | `loop-design [ticket-id \| filter]` | Design a ticket's screens, review, audit, ship |
 | Design | `design-init` | Create `design/`: brand guide, tokens, and the design tool you pick |
 | Design | `design-ticket [ticket-id]` | Design a ticket's screens with the repo's design tool |
 | Design | `design-review [ticket-id \| page name]` | Review a ticket's design |
+| Design | `design-audit [ticket-id \| url]` | Check accessibility (WCAG 2.2 AA) and try to break each screen |
+| Docs | `loop-docs [ticket-id \| request]` | Write a document, add diagrams, review, ship |
+| Docs | `docs-write [readme \| changelog \| release-notes \| dr] [topic]` | Write a document from the real repo state |
 | Docs | `docs-review [files...]` | Review docs in Plannotator |
 | Docs | `docs-visuals [files or folders...]` | Add Mermaid diagrams to docs and check they render |
 | QA | `loop-qa [ticket-id \| feature]` | Write the test cases, have them approved, automate the levels you pick |
@@ -256,7 +280,7 @@ rewritten for the floatman flow:
 
 | His skill | In floatman |
 |---|---|
-| [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (behind `grill-me`) | Interview rounds in [grilling.md](skills/commit/reference/grilling.md), used by `pm-grill`, `pm-ticket-creation` and `pm-ticket-plan` |
+| [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) (behind `grill-me`) | Interview rounds in [grilling.md](shared/grilling.md), used by `pm-grill`, `pm-ticket-creation` and `pm-ticket-plan` |
 | [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) (behind `grill-with-docs`) | The glossary (`docs/GLOSSARY.md`) and when a decision record is worth writing |
 | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | The red-green-refactor loop in `eng-implement` |
 

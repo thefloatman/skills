@@ -8,12 +8,12 @@ argument-hint: "[ticket-id | feature]"
 
 Target (optional, else the ticket in the branch name): `$ARGUMENTS`
 
-Ticket operations (**bold** names): [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md).
-Harness capabilities (**bold**): [harness.md](../commit/reference/harness.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
-`docs/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+Ticket operations (**bold** names): [project files](reference/harness.md#project-files).
+Harness capabilities (**bold**): [harness.md](reference/harness.md).
+Questions and stops: [ask.md](reference/ask.md).
+`docs/` sits under the repo's floatman folder: [harness.md, Floatman folder](reference/harness.md#floatman-folder).
 Repository rules and case format: `docs/qa/README.md` and `docs/qa/TEMPLATE-flow.md`
-(from [templates/docs/qa/](../pm-init-project/templates/docs/qa/)).
+(from [qa/ templates](reference/qa/)).
 
 **Input:** a ticket ID (its acceptance criteria and spec folder), or a feature name for code that
 has no cases yet.
@@ -25,7 +25,7 @@ commit, loop-qa commits its own.
 
 1. **Read.**
    - No `docs/qa/README.md`: copy both templates from
-     [templates/docs/qa/](../pm-init-project/templates/docs/qa/) into `docs/qa/` (never overwrite).
+     [qa/ templates](reference/qa/) into `docs/qa/` (never overwrite).
    - Read the index, the flow files of the features in scope, and the accepted QDRs in `docs/DR/`
      (test strategy: which levels exist, what must be automated). Name cases with the
      terms in `docs/GLOSSARY.md`.

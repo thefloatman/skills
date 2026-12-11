@@ -8,9 +8,9 @@ argument-hint: "[idea | file]"
 
 Topic (optional): `$ARGUMENTS`
 
-Rounds, glossary and DR rules: [grilling.md](../commit/reference/grilling.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
-`docs/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+Rounds, glossary and DR rules: [grilling.md](reference/grilling.md).
+Questions and stops: [ask.md](reference/ask.md).
+`docs/` sits under the repo's floatman folder: [harness.md, Floatman folder](reference/harness.md#floatman-folder).
 
 **Input:** an idea, a plan or a doc file. Nothing given: ask what to grill.
 **Leaves:** a confirmed summary of the decisions. When terms or DR-worthy decisions were settled:
@@ -28,7 +28,7 @@ no file changes.
 4. **Write.** Nothing to record: end with the summary. Otherwise:
    - On `main`: `git switch -c docs/<slug>` first. Tree not clean: stop and show it.
    - Terms into `docs/GLOSSARY.md` (none yet: copy the
-     [template](../pm-init-project/templates/docs/GLOSSARY.md)). DRs from `docs/DR/TEMPLATE.md`.
+     [template](reference/GLOSSARY.md)). DRs from `docs/DR/TEMPLATE.md`.
    - Run `floatman:docs-review` on the DRs (the summary already approved the terms).
    - Stage only these files and run `floatman:commit` (it asks yes or no).
    - The topic was an idea to build: offer `floatman:pm-ticket-creation` with the summary.

@@ -12,10 +12,10 @@ Target (optional): `$ARGUMENTS`
 Runs the floatman QA skills in order. Each step's own rules apply. Every commit goes through
 `floatman:commit`, run by you. Never commit to `main` or push without the user's explicit yes.
 
-Every question, stop and summary goes to the user per [ask.md](../commit/reference/ask.md)
+Every question, stop and summary goes to the user per [ask.md](reference/ask.md)
 (Plannotator Inbox first). Started directly (not from flow): open the thread `QA: <target>` and
 write the marker file ask.md names, then run the
-[version check](../commit/reference/harness.md#version-check). Any stop: send the stop report per
+[version check](reference/harness.md#version-check). Any stop: send the stop report per
 ask.md, then delete the marker.
 
 ## Steps
@@ -23,7 +23,7 @@ ask.md, then delete the marker.
 1. Tree not clean: stop and show it. Never stash or discard.
 2. Choose the target.
    - `$ARGUMENTS` is a ticket ID (**show** finds it, see
-     [../pm-ticket-pick/reference/tickets.md](../pm-ticket-pick/reference/tickets.md)) or a feature
+     [project files](reference/harness.md#project-files)) or a feature
      in `docs/qa/README.md`: use it.
    - Empty: show each feature with its `pending` and `manual` counts, and code areas with no
      feature yet. Ask which one per ask.md; `Recommended:` the feature with the most `pending` P1

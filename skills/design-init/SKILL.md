@@ -6,9 +6,10 @@ description: Bootstrap or change the repo's design setup - brand guide, tokens.j
 # Design init
 
 Templates: [templates/](templates/).
-Design tools, menu and drivers: [reference/design-tools.md](reference/design-tools.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
-`design/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+Design tools, menu and drivers: [design menu](reference/design/menu.md); this skill writes the
+[project files](reference/harness.md#project-files) the other design skills read.
+Questions and stops: [ask.md](reference/ask.md).
+`design/` sits under the repo's floatman folder: [harness.md, Floatman folder](reference/harness.md#floatman-folder).
 
 **Input:** a repo set up by pm-init-project (root `AGENTS.md` with a `## Design` section).
 **Leaves:** `design/README.md`, `design/tokens.json`, the tool's setup files, and the tool's block
@@ -35,16 +36,19 @@ in `AGENTS.md`, changes staged, nothing committed.
    the user refines it later. Mark unknowns `TBD`, never invent brand facts.
 3. **Design tool.** An existing `Design tool:` line: ask `Keep <tool>` / `Change`; Keep goes to
    step 4 only if its **setup** is missing. Otherwise ask with the menu in
-   [design-tools.md](reference/design-tools.md#menu), in its order, with its cost and needs lines
+   [design menu](reference/design/menu.md), in its order, with its cost and needs lines
    and, for option D, its compatibility note. D: ask the tool and the mode as the menu says.
    - Returns: tool, mode (D only).
-4. **Set up.** Read the tool's driver. Run **ready**; it fails: show what it said and ask to pick
-   another option or stop. Then **setup**.
-   - Returns: files created or changed in the tool.
+4. **Set up.** Read the tool's driver in [reference/design/](reference/design/). Run **ready**; it
+   fails: show what it said and ask to pick another option or stop. Then **setup**.
+   - Copy `reference/design/design-tools.md` to `docs/floatman/design-tools.md` and the driver to
+     `docs/floatman/design-driver.md` (replace both on a tool change). Skip both for `none`.
+   - Returns: files created or changed in the tool and in `docs/floatman/`.
 5. **AGENTS.md.** Under `## Design`, replace `{{design_tool_block}}`, or the earlier tool's block
    (from its `Design tool:` line to the end of its bullets), with the driver's AGENTS.md block,
-   placeholders filled (`{{fm}}`, `<name>`, file URL). Show the diff. A tool change keeps the old
-   designs where they are.
+   placeholders filled (`{{fm}}`, `<name>`, file URL), plus the line
+   `Design driver: {{fm}}docs/floatman/design-driver.md` (not for `none`). Show the diff. A tool
+   change keeps the old designs where they are.
 6. **End.** Stage only the files this skill created or edited. Called from pm-init-project or
    pm-upgrade-project: return to it. Otherwise run `floatman:commit` (it asks yes or no).
 

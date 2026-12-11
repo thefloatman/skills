@@ -8,10 +8,10 @@ argument-hint: "[unit | integration | e2e] [case IDs | feature]"
 
 Level and cases (optional): `$ARGUMENTS`
 
-Harness capabilities (**bold**): [harness.md](../commit/reference/harness.md).
-Questions and stops: [ask.md](../commit/reference/ask.md).
-Level guides: [unit](reference/unit.md), [integration](reference/integration.md), [e2e](reference/e2e.md).
-`docs/` sits under the repo's floatman folder: [tickets.md, Floatman folder](../pm-ticket-pick/reference/tickets.md#floatman-folder).
+Harness capabilities (**bold**): [harness.md](reference/harness.md).
+Questions and stops: [ask.md](reference/ask.md).
+Level guides: [unit](reference/test-levels/unit.md), [integration](reference/test-levels/integration.md), [e2e](reference/test-levels/e2e.md).
+`docs/` sits under the repo's floatman folder: [harness.md, Floatman folder](reference/harness.md#floatman-folder).
 
 **Input:** approved cases in `docs/qa/` with `Automated: pending` (or `manual` the user wants
 automated), for code that already exists.
