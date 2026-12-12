@@ -46,7 +46,7 @@ Ticket adapter: docs/floatman/ticket-adapter.md
   labels (`skills`, `design`, `adr`).
 - Every ticket has exactly one `subset:` label, who does the work: `engineering`, `design`, `docs`,
   `qa` or `other`. `/floatman:flow <ticket>` runs that subset.
-- Every open ticket has exactly one `story:` (a label, or the parent epic on Jira) that groups it by epic: none yet.
+- Every open ticket has exactly one `story:` (a label, or the parent epic on Jira) that groups it by epic: `story:reusable-skills`.
   New story: add it here first.
 
 ## Branch Naming
