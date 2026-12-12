@@ -6,7 +6,7 @@
 **Status:** Proposed | Accepted | Superseded by <KIND><NNN>
 **Date:** <Month D, YYYY>
 **Authors:** <names>
-**Impacted Teams:** <cli, backend, frontend, design, data>
+**Impacted Domain / Area:** <cli, backend, frontend, design, data>
 **Related:** <other DRs, ticket IDs>
 
 ---
