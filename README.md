@@ -66,8 +66,8 @@ This README writes skills as `floatman <name>`. How you start one depends on the
 | OpenCode | `@pm-init-project`, or ask "run pm-init-project" |
 | Any other agent | Its skill command, or ask "run the floatman pm-init-project skill" |
 
-`flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `pm-init-project`, `pm-upgrade-project`
-and the five `loop-*` skills start only when you ask for them; the agent runs the other skills on
+`flow`, `idea`, `fix`, `setup-floatman-skills`, `upgrade-floatman-skills`, `pm-init-project`,
+`pm-upgrade-project` and the five `loop-*` skills start only when you ask for them; the agent runs the other skills on
 its own when the workflow reaches them.
 
 ### 2. Run floatman `setup-floatman-skills`
@@ -86,7 +86,9 @@ HTML, or a design tool through MCP). Change any of it later with floatman `pm-up
 
 Give it an idea, a ticket ID or doc files. An idea goes through `loop-pm` (grill, spec, tickets),
 then each ticket through its role's loop (design, engineering, QA, docs), and flow asks before
-going on to the next. Every ticket
+going on to the next. An idea to keep for later ("save this idea") goes to `idea`: grilled,
+written up as a spec and filed as one ticket, nothing built. Something broken ("test Y fails")
+goes to `fix`: fixed at the root cause with one review from you at the end. Every ticket
 carries one `subset:` label (`engineering`, `design`, `docs`, `qa`, `other`), set when it is created,
 so a ticket ID goes straight to the right subset.
 
@@ -180,11 +182,14 @@ flowchart LR
   tb --> ship
   drv --> ship
   ship -. "next ticket? flow asks" .-> tickets
+  park([idea for later]) --> ideask["idea: pm-grill, pm-spec, one ticket"]
+  bug([something broken]) --> fixsk["fix: reproduce, fix, your review"] --> main[(main)]
 ```
 
 _`flow` takes an idea through `loop-pm` (grill, story spec, tickets), then runs each ticket through
 the loop of its `subset:` label and asks before the next one. Every loop ships its ticket with
-`eng-ship`. A ticket ID or a one-ticket change skips `loop-pm`. The test repository (`docs/qa/`,
+`eng-ship`. A ticket ID or a one-ticket change skips `loop-pm`. An idea for later stops after `idea`'s one
+ticket; something broken goes through `fix` without a ticket. The test repository (`docs/qa/`,
 cases per feature and user flow) is the source of truth for manual testing and automation:
 planning updates its cases, implement and qa-test-build automate them._
 
