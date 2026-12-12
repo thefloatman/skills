@@ -244,6 +244,8 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 | Start | `setup-floatman-skills` | Check and install the tools the skills use, once per machine |
 | Start | `upgrade-floatman-skills` | Update the skills to the latest version, then recheck the tools |
 | Start | `flow [idea \| ticket-id \| filter \| files]` | Idea to finished work: loop-pm, then each ticket's loop, asking before the next |
+| Start | `idea [idea]` | Park an idea: grill it, write the spec, file one story ticket to revisit later. No design, code or split |
+| Start | `fix [problem]` | Small fix that keeps today's behaviour: reproduce, fix the root cause, run checks, then one review of the diff and summary before it lands on main |
 | Project management | `loop-pm [idea]` | Grill the idea, write the story spec, split it into tickets, recommend the first |
 | Project management | `pm-init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `design/`, `.logs/` (at the root, in `floatman/` or `.floatman/`), ticket platform |
 | Project management | `pm-upgrade-project` | Bring a repo already using floatman up to the latest flow: check its setup, confirm it with you, fix what you pick |

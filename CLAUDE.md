@@ -45,7 +45,8 @@ into another skill's folder.
 ## How the skills fit together
 
 - **Subsets, shown by name prefix** (plugin skills must be flat folders): `setup-floatman-skills`,
-  `upgrade-floatman-skills` and `flow` start everything. `flow` and `loop-engineering` run the
+  `upgrade-floatman-skills` and `flow` start everything; `idea` parks an idea as a spec and one
+  ticket; `fix` makes a small fix with one review at the end. `flow` and `loop-engineering` run the
   version check in `harness.md`: `AGENTS.md` records `Floatman version:`, and a mismatch with
   `plugin.json` tells the user to upgrade. Each subset has a loop: `loop-pm` and `pm-*` (project management:
   grill, spec, tickets, init, upgrade, shared by the other subsets), `loop-engineering` and `eng-*`,
@@ -57,7 +58,7 @@ into another skill's folder.
   `pm-ticket-research`, `pm-ticket-plan`, `eng-implement`, `eng-review`, `eng-ship`. Every step
   states its **Input** and **Leaves** contract, and the next step relies on it. When you change one
   step's output, check the steps that consume it.
-- **Users invoke ten skills directly:** `flow`, `setup-floatman-skills`,
+- **Users invoke twelve skills directly:** `flow`, `idea`, `fix`, `setup-floatman-skills`,
   `upgrade-floatman-skills`, `pm-init-project`, `pm-upgrade-project` and the five `loop-*` skills
   have `disable-model-invocation: true`. Claude cannot invoke them, so `flow` reads a loop's
   `SKILL.md` and follows it instead of calling it. The design, docs and QA loops ship their ticket
