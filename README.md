@@ -256,6 +256,7 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 | Project management | `pm-upgrade-project` | Bring a repo already using floatman up to the latest flow: check its setup, confirm it with you, fix what you pick |
 | Project management | `pm-grill [idea \| file]` | Grill you in rounds until every decision is settled; record terms in the glossary and DRs worth writing |
 | Project management | `pm-spec [idea \| summary]` | Write a story-level product spec and get it approved |
+| Project management | `pm-implement [story]` | Commit the approved spec, glossary and DRs through `implement` |
 | Project management | `pm-ticket-split [spec]` | Split a spec into small, ordered tickets, one subset each |
 | Project management | `pm-ticket-creation [feature or problem]` | Interview in rounds, then file a developer-ready ticket |
 | Project management | `pm-ticket-recommend [filter]` | Rank open tickets and let you choose one |
@@ -263,7 +264,7 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 | Project management | `pm-ticket-research` | Research the ticket with read-only subagents |
 | Project management | `pm-ticket-plan` | Write the plan and get it approved |
 | Engineering | `loop-engineering [ticket-id \| filter]` | Run pick through ship for one ticket |
-| Engineering | `eng-implement` | Implement the approved plan test first, run the checks, commit |
+| Engineering | `eng-implement` | Implement the approved plan test first, through `implement` |
 | Engineering | `eng-review` | Reviewer subagents, fixes, then your verdict |
 | Engineering | `eng-ship` | Squash, fast-forward `main`, close the ticket, push |
 | Design | `loop-design [ticket-id \| filter]` | Design a ticket's screens, review, audit, ship |
@@ -271,14 +272,18 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 | Design | `design-ticket [ticket-id]` | Design a ticket's screens with the repo's design tool |
 | Design | `design-review [ticket-id \| page name]` | Review a ticket's design |
 | Design | `design-audit [ticket-id \| url]` | Check accessibility (WCAG 2.2 AA) and try to break each screen |
+| Design | `design-implement [ticket-id]` | Commit the approved design through `implement` |
 | Docs | `loop-docs [ticket-id \| request]` | Write a document, add diagrams, review, ship |
 | Docs | `docs-write [readme \| changelog \| release-notes \| dr] [topic]` | Write a document from the real repo state |
 | Docs | `docs-review [files...]` | Review docs in Plannotator |
 | Docs | `docs-visuals [files or folders...]` | Add Mermaid diagrams to docs and check they render |
+| Docs | `docs-implement [ticket-id \| request]` | Commit the approved documents through `implement` |
 | QA | `loop-qa [ticket-id \| feature]` | Write the test cases, have them approved, automate the levels you pick |
 | QA | `qa-test-cases [ticket-id \| feature]` | Add, change or deprecate cases in the test repository (`docs/qa/`) |
 | QA | `qa-test-build [unit \| integration \| e2e] [case IDs \| feature]` | Automate approved cases in the repo's test framework |
+| QA | `qa-implement [levels] [ticket-id \| feature]` | Automate the chosen levels and commit once through `implement` |
 | Shared | `commit` | Commit staged changes with AI audit trailers |
+| Shared | `implement [ticket-id \| request]` | Build approved work: plan check, build, checks, evidence per criterion, one commit. Each `*-implement` skill runs it with its build rule |
 
 ## Credits
 

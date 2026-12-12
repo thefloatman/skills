@@ -50,8 +50,9 @@ into another skill's folder.
   version check in `harness.md`: `AGENTS.md` records `Floatman version:`, and a mismatch with
   `plugin.json` tells the user to upgrade. Each subset has a loop: `loop-pm` and `pm-*` (project management:
   grill, spec, tickets, init, upgrade, shared by the other subsets), `loop-engineering` and `eng-*`,
-  `loop-design` and `design-*`, `loop-docs` and `docs-*`, `loop-qa` and `qa-*`. `commit` is shared.
-  New skills take their subset's prefix.
+  `loop-design` and `design-*`, `loop-docs` and `docs-*`, `loop-qa` and `qa-*`. `commit` and
+  `implement` are shared: each subset's `*-implement` skill runs `implement` with its build rule
+  (ADR002). New skills take their subset's prefix.
 - **Ticket workflow:** `flow` picks the subset, routes a request to `pm-ticket-creation`,
   `pm-ticket-recommend` or a ticket ID, then follows `loop-engineering` (or runs `design-ticket`,
   the docs skills, or follows `loop-qa`). The loop runs these steps in order: `pm-ticket-pick`,
@@ -113,7 +114,7 @@ into another skill's folder.
 - Intermediate files (research, diffs, review pages) go in the scratchpad and are never committed.
 - Model choice: read-only subagents name a model on each spawn (Agent tool `model`). Research
   subagents use sonnet or haiku. Reviewers: correctness+security on sonnet, scope+tests on haiku. The main model plans, writes all code,
-  filters findings and talks to the user. `eng-implement` is single-writer: it never delegates
+  filters findings and talks to the user. `implement` is single-writer: it never delegates
   edits.
 - Write skill text the way the existing skills read: short imperative steps, one rule per line,
   each step ending with what it returns.

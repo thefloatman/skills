@@ -32,8 +32,8 @@ in `<scratchpad>/review/`: scratchpad only, never committed.
 4. **Filter vs. intent.** For each finding, open the code and keep it only if it is real and in scope
    of the ticket and the approved plan. Dismissed findings keep a one-line reason. A kept finding that
    needs a plan change: stop and go to pm-ticket-plan with it.
-5. **Fix** the kept findings yourself (single writer). Run the gates (eng-implement step 3), then
-   commit as eng-implement step 6 does, title `<id>: review fixes`. Re-review only the fix
+5. **Fix** the kept findings yourself (single writer). Run the gates (implement step 3), then
+   commit as implement step 6 does, title `<id>: review fixes`. Re-review only the fix
    (`git diff <HEAD before the fix>..HEAD -- <code>`) against the four criteria. Do this yourself, without
    subagents: fix diffs are small, and you already hold the findings. Spawn the reviewers again (step 3)
    only when the fix diff is over ~200 lines. Repeat until no finding is kept, at most 3 rounds. Findings

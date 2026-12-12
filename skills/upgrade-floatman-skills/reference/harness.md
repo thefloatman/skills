@@ -85,4 +85,5 @@ step. Install one: `npx skills add thefloatman/floatman-skills --skill <name>`; 
 | `pm-ticket-research` | Read the code, docs and related tickets yourself; write the summary it would. |
 | `qa-test-cases` | The plan's Tests section names one test per acceptance criterion instead of case IDs. |
 | `design-ticket` | No design step: say the ticket's UI is built straight in code. |
+| `implement` | Build the approved input with the caller's build rule, run the repo's checks, then stage only the round's files and run `floatman:commit` (or its fallback). |
 | any other | None. |

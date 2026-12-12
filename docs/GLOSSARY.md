@@ -11,6 +11,12 @@ under `###` headings when clusters form.
 
 ## Terms
 
-**<Term>**:
-<What it is, in one or two sentences, with related **Terms** in bold.>
-_Avoid_: <other names people use for it>
+**Build rule**:
+The domain-specific way a **Domain implement skill** tells `implement` to build, e.g.
+red-green-refactor for code. Without one, `implement` checks each acceptance criterion by hand.
+_Avoid_: strategy, mode
+
+**Domain implement skill**:
+`eng-implement`, `design-implement`, `qa-implement`, `docs-implement` or `pm-implement`: a skill that
+runs `implement` with its **Build rule**. Loops call these, never `implement` directly.
+_Avoid_: implement variant

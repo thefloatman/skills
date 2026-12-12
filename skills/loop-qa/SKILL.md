@@ -32,8 +32,8 @@ ask.md, then delete the marker.
    Feature: on `main`, `git switch -c test/<feature>-<slug>`.
 4. `qa-test-cases` with the target. It ends approved.
 5. Ask which levels to build now (several allowed), each with its count of `pending` cases.
-   None: commit the approved cases alone (stage `docs/qa/` files only, `floatman:commit`), go to 7.
-6. `qa-test-build` per chosen level, lowest first, with the target's `pending` cases.
+6. `qa-implement` with the chosen levels (none: it commits the approved cases alone) and the
+   target: builds the `pending` cases per level, lowest first, and commits once.
 7. Ticket: `eng-review` on the round (the tests are code; the approved cases stand in for the
    plan). `changes requested`: back to step 4 with the feedback. Approved: `eng-ship`, which
    squashes, closes the ticket and pushes, each on the user's yes.

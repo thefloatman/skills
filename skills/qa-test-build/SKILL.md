@@ -1,6 +1,6 @@
 ---
 name: qa-test-build
-description: Automate approved test cases from the repo's test repository (docs/qa/) as unit, integration or e2e tests in the repo's own test framework, check each test can fail, run them, record the test in the case, then commit. Use when the user asks for floatman qa-test-build [unit | integration | e2e] [case IDs | feature], or from loop-qa. Do not use to write test cases (qa-test-cases) or inside a ticket round (eng-implement builds those test first).
+description: Automate approved test cases from the repo's test repository (docs/qa/) as unit, integration or e2e tests in the repo's own test framework, check each test can fail, run them, record the test in the case, then commit (qa-implement commits instead when it calls this). Use when the user asks for floatman qa-test-build [unit | integration | e2e] [case IDs | feature], or from qa-implement. Do not use to write test cases (qa-test-cases) or inside a ticket round (eng-implement builds those test first).
 argument-hint: "[unit | integration | e2e] [case IDs | feature]"
 ---
 
@@ -15,7 +15,7 @@ Level guides: [unit](reference/test-levels/unit.md), [integration](reference/tes
 
 **Input:** approved cases in `docs/qa/` with `Automated: pending` (or `manual` the user wants
 automated), for code that already exists.
-**Leaves:** one commit on a `test/` branch: the tests, and each case's `Automated:` set to
+**Leaves:** one commit on a `test/` branch (none when called from qa-implement): the tests, and each case's `Automated:` set to
 `<test file>::<test name>`. Bugs found are reported, never fixed here.
 
 ## Steps
@@ -44,6 +44,7 @@ automated), for code that already exists.
    green, except tests of listed bugs, which are skipped with the case ID and a note.
 6. **Commit.** Stage only the test files, the flow files and the index. Message title
    `test: <feature> <levels> cases`, body with the case IDs. Run `floatman:commit` (it asks yes or no).
+   Called from qa-implement: skip this step and return; qa-implement commits.
 
 End with: commit hash, cases automated per level, cases left `pending` or `manual`, bugs found
 (case ID, what fails, file:line). Bugs: offer `floatman:pm-ticket-creation` for each, per ask.md.

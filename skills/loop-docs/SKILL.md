@@ -26,7 +26,8 @@ Any stop: send the stop report per ask.md, then delete the marker. A missing ski
 3. `docs-write` with the ticket's or the request's kind and topic.
 4. `docs-visuals` on the document when it explains a flow, a structure or a decision.
 5. `docs-review` on the files. `changes requested`: back to step 3 with the feedback.
-6. Stage the files; run `floatman:commit`.
+6. `docs-implement` with the ticket or the request: checks it against the approved files and
+   commits them.
 7. Ticket: `eng-ship` (docs-review's approval stands in for eng-review). Request: next steps are
    to merge the `docs/` branch (fast-forward or a pull request).
 8. Summary in two lines: the document, the commit, and what is left.

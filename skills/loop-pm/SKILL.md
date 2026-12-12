@@ -23,7 +23,7 @@ skills](reference/harness.md#missing-skills).
 1. Tree not clean: stop and show it. Never stash or discard.
 2. `pm-grill` on the idea (none given: ask for it). Ends with a confirmed summary.
 3. On `main`: `git switch -c docs/<story>-spec`. `pm-spec` with the summary. Ends approved.
-4. Stage the spec, the glossary and any DRs; run `floatman:commit`. Then ask per ask.md to
+4. `pm-implement` with the story: commits the spec, the glossary and any DRs. Then ask per ask.md to
    fast-forward `main` to the branch, so every ticket branch starts from the spec. Yes:
    `git switch main`, `git merge --ff-only docs/<story>-spec`, delete the branch. Push only on
    its own yes. No: stop; the tickets need the spec on `main`.

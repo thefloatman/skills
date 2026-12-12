@@ -29,3 +29,4 @@ docs/qa/
 
 | Feature | Key | Flows |
 |---------|-----|-------|
+| implement | IMP | [build-a-plan](implement/build-a-plan.md) |

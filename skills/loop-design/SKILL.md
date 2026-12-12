@@ -28,7 +28,8 @@ Any stop: send the stop report per ask.md, then delete the marker. A missing ski
 4. `pm-ticket-pick` with the ID.
 5. `design-ticket` with the ID. It designs the screens and runs `design-review` until approved.
 6. `design-audit` on the ticket. Picked findings go back to step 5; then audit again.
-7. Stage the design files, `product.md` and the flow files; run `floatman:commit`.
+7. `design-implement` with the ID: checks the criteria against the approved screens and commits
+   the design files, `product.md` and the flow files.
 8. `eng-ship`: squash, fast-forward `main`, close the ticket and push, each on the user's yes.
    (design-review's approval stands in for eng-review.)
 9. Summary in two lines: ticket ID and title, commit on `main`, and the engineering tickets that

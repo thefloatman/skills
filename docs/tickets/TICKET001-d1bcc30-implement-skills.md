@@ -1,7 +1,7 @@
 ---
 id: d1bcc30
 title: TICKET001 - skills: add implement and domain implement skills
-status: open
+status: closed
 labels: [type:refactor, subset:engineering, story:reusable-skills, skills]
 created: 2026-12-12
 ---
@@ -31,3 +31,6 @@ Terms:
 - **Domain implement skill**: `eng-implement`, `design-implement`, `qa-implement`, `docs-implement`, `pm-implement`; each runs `implement` with its build rule. Avoid: implement variant
 
 ## Comments
+
+### 2026-12-12 claude
+Landed on main in the squash commit "skills: add implement and domain implement skills".
