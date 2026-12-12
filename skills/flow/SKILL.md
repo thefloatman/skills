@@ -1,6 +1,6 @@
 ---
 name: flow
-description: One entry point from idea to finished work for a solo developer - an idea goes through loop-pm (grill, spec, tickets), then each ticket through its subset's loop (design, engineering, QA, docs), stopping after each loop to ask before going on; a ticket ID, a filter or a small change goes straight to the right loop. Use when the user asks for floatman flow [idea | ticket-id | filter | files].
+description: One entry point from idea to finished work for a solo developer - an idea goes through loop-pm (grill, spec, tickets), then each ticket through its subset's loop (design, engineering, QA, docs), stopping after each loop to ask before going on; a ticket ID, a filter or a small change goes straight to the right loop; an idea to keep for later goes to idea, something broken to fix. Use when the user asks for floatman flow [idea | ticket-id | filter | files].
 argument-hint: "[idea | ticket-id | filter | files]"
 disable-model-invocation: true
 ---
@@ -21,6 +21,8 @@ apply. flow needs every floatman skill installed (`npx skills add thefloatman/fl
 | `engineering`, `other` | [loop-engineering](../loop-engineering/SKILL.md) |
 | `qa` | [loop-qa](../loop-qa/SKILL.md) |
 | `docs` | [loop-docs](../loop-docs/SKILL.md) |
+| (an idea to keep for later) | [idea](../idea/SKILL.md): grill, spec, one ticket, then stop |
+| (something broken, no ticket) | [fix](../fix/SKILL.md): small fix, one review at the end |
 
 Every question, stop and summary goes to the user per [ask.md](reference/ask.md)
 (Plannotator Inbox first), on the thread `Flow: <short request>`. Write that name to the marker
@@ -36,14 +38,18 @@ reuse it. Ticket operations (**bold**): [project files](reference/harness.md#pro
 2. **Read the request** from `$ARGUMENTS`:
    - A ticket ID (**show** finds it): step 4 with it.
    - Grill words ("grill me", "poke holes in"): `pm-grill` with the topic, then stop.
+   - Park words ("save this idea", "for later", "just capture it"): follow idea with it, then stop.
+   - Something broken that should work again ("X crashes", "test Y fails", an error): follow fix
+     with it, then stop. Fix stops as too big: the small-change route below.
    - Doc files to review or illustrate ("review this spec", "add diagrams to X"): `docs-review` or
      `docs-visuals` on them, then stop.
    - A filter or a request for advice ("any backend ticket", "what next?", empty):
      `pm-ticket-recommend` with it, then step 4 with the chosen ticket. None chosen: stop.
-   - A small change, one ticket's worth ("fix X", "rename Y"): `pm-ticket-creation` with it, then
-     step 4 with the ticket (several created: the one the others depend on).
+   - A small change, one ticket's worth ("rename Y", "add a flag to Z"): `pm-ticket-creation`
+     with it, then step 4 with the ticket (several created: the one the others depend on).
    - An idea, a feature or a product ("build X", "I want users to Y"): step 3.
    - Unclear between the last two: ask per ask.md, "One ticket" or "Spec and split (loop-pm)".
+     Unclear between a broken thing and a change: ask "Quick fix (fix)" or "One ticket".
 3. **Plan the idea.** Follow loop-pm with the idea. It ends with the story's tickets and the one to
    start. Ask per ask.md before going on: `Start <ticket> (<subset>)`, `Stop`.
 4. **Run the ticket's loop.** Read its `subset:` (none: propose one, `type:test` → `qa`,

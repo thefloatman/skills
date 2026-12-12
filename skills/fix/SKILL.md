@@ -13,8 +13,9 @@ Makes a broken thing work again without changing how the rest behaves. No resear
 plan, no reviewers, no ticket: the user's review of the result is the only gate.
 
 Every question, stop and summary goes to the user per [ask.md](reference/ask.md) (Plannotator
-Inbox first), on the thread `Fix: <short problem>`. Write that name to the marker file ask.md
-names before the first message, then run the [version check](reference/harness.md#version-check).
+Inbox first). Started directly (not from flow): open the thread `Fix: <short problem>`, write
+that name to the marker file ask.md names before the first message, then run the
+[version check](reference/harness.md#version-check). From flow: reuse its thread and marker.
 Any stop: send the stop report per ask.md, then delete the marker. A missing skill:
 [harness.md, Missing skills](reference/harness.md#missing-skills).
 

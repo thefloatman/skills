@@ -13,9 +13,10 @@ Parks an idea as a spec and one ticket, so you can come back later and check whe
 holds. Each step's own rules apply. Never commit to `main` or push without the user's explicit yes.
 
 Every question, stop and summary goes to the user per [ask.md](reference/ask.md) (Plannotator
-Inbox first), on the thread `Idea: <short idea>`. Write that name to the marker file ask.md names
-before the first message, then run the [version check](reference/harness.md#version-check). Any
-stop: send the stop report per ask.md, then delete the marker. Ticket operations (**bold**):
+Inbox first). Started directly (not from flow): open the thread `Idea: <short idea>`, write that
+name to the marker file ask.md names before the first message, then run the
+[version check](reference/harness.md#version-check). From flow: reuse its thread and marker.
+Any stop: send the stop report per ask.md, then delete the marker. Ticket operations (**bold**):
 [project files](reference/harness.md#project-files). A missing skill:
 [harness.md, Missing skills](reference/harness.md#missing-skills).
 
