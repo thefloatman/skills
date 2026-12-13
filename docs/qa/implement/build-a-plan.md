@@ -71,8 +71,8 @@ flowchart LR
 - **Level:** unit
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (run `grep -niwE 'engineering|design|docs|qa|pm|subset|eng-implement|red-green-refactor' skills/implement/SKILL.md`)
+- **Tickets:** TICKET001, TICKET002
+- **Automated:** `scripts/check_skills.py::IMP-004 implement names no domain`
 - **Preconditions:** none
 
 **Steps**
@@ -88,8 +88,8 @@ flowchart LR
 - **Level:** unit
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (run `grep -n 'implement' skills/loop-*/SKILL.md`)
+- **Tickets:** TICKET001, TICKET002
+- **Automated:** `scripts/check_skills.py::IMP-005 each loop commits through its domain implement skill`
 - **Preconditions:** none
 
 **Steps**
@@ -124,8 +124,8 @@ flowchart LR
 - **Level:** unit
 - **Priority:** P3
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (read `shared/harness.md`, Missing skills)
+- **Tickets:** TICKET001, TICKET002
+- **Automated:** `scripts/check_skills.py::IMP-007 harness has an implement fallback`
 - **Preconditions:** none
 
 **Steps**
@@ -141,8 +141,8 @@ flowchart LR
 - **Level:** unit
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (the five checks in CLAUDE.md, plus `sync_shared.py --check`)
+- **Tickets:** TICKET001, TICKET002
+- **Automated:** `scripts/check_skills.py::IMP-008 README and CLAUDE.md list the implement skills`
 - **Preconditions:** none
 
 **Steps**

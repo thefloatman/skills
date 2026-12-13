@@ -11,7 +11,7 @@ no build step: the Markdown is the product.
 
 ## Checks
 
-The only code is five Python scripts, and each one carries its own asserts:
+The only code is six Python scripts, and each one carries its own asserts:
 
 ```bash
 python3 skills/commit/scripts/trailers.py --self-test   # prints "self-test ok"; warning: lines are expected
@@ -19,6 +19,7 @@ python3 skills/commit/scripts/ai_log_note.py --self-test # prints "self-test ok"
 python3 skills/design-review/scripts/frames.py          # pass = usage line (exit 1); fail = AssertionError
 python3 hooks/terminal_notice.py --self-test            # prints "self-test ok"
 python3 scripts/sync_shared.py --self-test              # prints "self-test ok"
+python3 scripts/check_skills.py --self-test             # prints "self-test ok"; the static IMP cases
 ```
 
 Run them after you change a script. After you change skills, run `python3 scripts/sync_shared.py`
@@ -51,8 +52,8 @@ into another skill's folder.
   `plugin.json` tells the user to upgrade. Each subset has a loop: `loop-pm` and `pm-*` (project management:
   grill, spec, tickets, init, upgrade, shared by the other subsets), `loop-engineering` and `eng-*`,
   `loop-design` and `design-*`, `loop-docs` and `docs-*`, `loop-qa` and `qa-*`. `commit` and
-  `implement` are shared: each subset's `*-implement` skill runs `implement` with its build rule
-  (ADR002). New skills take their subset's prefix.
+  `implement` are shared: each subset's skill (`eng-implement`, `design-implement`,
+  `docs-implement`, `qa-implement`, `pm-implement`) runs `implement` with its build rule (ADR002). New skills take their subset's prefix.
 - **Ticket workflow:** `flow` picks the subset, routes a request to `pm-ticket-creation`,
   `pm-ticket-recommend` or a ticket ID, then follows `loop-engineering` (or runs `design-ticket`,
   the docs skills, or follows `loop-qa`). The loop runs these steps in order: `pm-ticket-pick`,

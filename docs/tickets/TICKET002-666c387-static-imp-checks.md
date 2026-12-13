@@ -1,7 +1,7 @@
 ---
 id: 666c387
 title: TICKET002 - skills: check static IMP cases in a self-test
-status: open
+status: closed
 labels: [type:test, subset:qa, story:skill-tests, skills]
 created: 2026-12-13
 ---
@@ -20,3 +20,6 @@ Technical notes:
 - AGENTS.md `## Quality Assurance` unit row already names the self-tests; add the new script there.
 
 ## Comments
+
+### 2026-12-13 claude
+Landed on main in the squash commit "skills: check static IMP cases on every commit".

@@ -43,3 +43,10 @@ repos:
         language: system
         pass_filenames: false
         files: \.py$
+      # Static IMP cases (docs/qa/implement/): skill wiring, so it runs on skill and doc changes too
+      - id: check-skills
+        name: Implement skill wiring
+        entry: python3 scripts/check_skills.py --self-test
+        language: system
+        pass_filenames: false
+        files: ^(skills|shared|scripts)/|^(README|CLAUDE)\.md$

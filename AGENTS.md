@@ -138,7 +138,7 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
 
 | Level | Command | Framework |
 |-------|---------|-----------|
-| unit | each `scripts/*.py --self-test` (see `CLAUDE.md`, Checks) | Python `assert` self-tests |
+| unit | each `scripts/*.py --self-test`, including `scripts/check_skills.py` (see `CLAUDE.md`, Checks) | Python `assert` self-tests |
 | integration | TBD | TBD |
 | e2e | TBD | TBD |
 
