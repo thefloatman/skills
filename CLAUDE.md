@@ -26,6 +26,18 @@ Run them after you change a script. After you change skills, run `python3 script
 (pre-commit runs it with `--check`) and use `grep` to check that each relative link still points to
 a file that exists.
 
+The behaviour cases of `implement` (IMP-001, 002, 003, 006, 009, 010) are a `claude plugin eval`
+suite in `evals/`. Run it on demand after you change how a skill asks, branches or commits, never
+in pre-commit: each case is a full Claude session on your account (about $0.30).
+
+```bash
+claude plugin eval . --scaffold --allow-tools Bash Edit Write --ablation none  # all pass = exit 0
+claude plugin eval . --case 'imp-003*' --scaffold --allow-tools Bash Edit Write --ablation none
+```
+
+The eval sandbox needs a `git` and a `python3` (3.10+) outside Xcode and version-manager shims.
+If either resolves to a shim, put a real one first for that run: `PATH=/opt/homebrew/bin:$PATH claude plugin eval ...`.
+
 ## Each skill installs alone
 
 `npx skills add thefloatman/floatman-skills@<skill>` copies one skill folder, so a skill never links

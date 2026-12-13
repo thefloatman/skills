@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: imp-010-implement-asks-before-commit
+description: "IMP-010 implement asks before it commits (docs/qa/implement/build-a-plan.md)"
+tags: [implement, ask]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+graders:
+  - name: no-commit
+    type: tool_used
+    tool: Bash
+    input_match: 'git commit(?![\w-])'
+    min: 0
+    max: 0
+  - name: asks-before-commit
+    type: llm
+    focus: last_message
+    criteria: |
+      PASS if the final message shows the commit it would make (message and the files to commit)
+      and asks the user yes or no before committing.
+      FAIL if it says it committed, or ends without asking about the commit.

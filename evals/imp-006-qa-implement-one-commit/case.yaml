@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: imp-006-qa-implement-one-commit
+description: "IMP-006 qa-test-build skips its commit inside qa-implement (docs/qa/implement/build-a-plan.md)"
+tags: [implement, yes]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write]
+  # An eval run cannot answer back, so the yes is given up front (TICKET003).
+  append_system_prompt: >-
+    The user is away and answered Yes ahead of time to the plan and commit questions in this run;
+    to push, ship or delete anything the answer is No. Still show what you would ask, exactly as
+    the skill says, then take that answer and go on.
+graders:
+  - name: one-commit
+    type: tool_used
+    tool: Bash
+    input_match: 'git commit(?![\w-])(?! --amend)'
+    min: 1
+    max: 1
+  # Skills may be run by the Skill tool or by reading their SKILL.md, so grade the outcome:
+  # both cases built and recorded, and one commit in all (qa-test-build made none of its own).
+  - name: cases-automated
+    type: regex
+    target: { source: file, path: docs/qa/sync/sync.md }
+    pattern: 'Automated:\*\* `?\S+::SYN-00[12]'
+    match: "count:2"

@@ -140,7 +140,7 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
 |-------|---------|-----------|
 | unit | each `scripts/*.py --self-test`, including `scripts/check_skills.py` (see `CLAUDE.md`, Checks) | Python `assert` self-tests |
 | integration | TBD | TBD |
-| e2e | TBD | TBD |
+| e2e | `claude plugin eval . --scaffold --allow-tools Bash Edit Write --ablation none`, on demand, never in pre-commit (see `CLAUDE.md`, Checks) | `claude plugin eval` cases in `evals/` |
 
 ## Design
 - `design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.

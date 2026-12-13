@@ -1,3 +1,4 @@
 .openidea/
 __pycache__/
 .logs/
+evals/results/

@@ -1,7 +1,7 @@
 ---
 id: 0eb835f
 title: TICKET003 - skills: run behaviour IMP cases as plugin evals
-status: open
+status: closed
 labels: [type:test, subset:qa, story:skill-tests, skills]
 created: 2026-12-13
 ---
@@ -20,3 +20,6 @@ Technical notes:
 - Each run is a full Claude session on the user's account: keep cases small, run with `--case` while building.
 
 ## Comments
+
+### 2026-12-13 claude
+Landed on main in the squash commit "skills: run behaviour IMP cases as plugin evals".

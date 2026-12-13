@@ -18,9 +18,9 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (skills are Markdown run by an agent; no harness runs them)
-- **Preconditions:** ticket branch, plan approved by docs-review
+- **Tickets:** TICKET001, TICKET003
+- **Automated:** `evals/imp-001-domain-skill-builds-plan/case.yaml::imp-001-domain-skill-builds-plan`
+- **Preconditions:** ticket branch, plan approved by docs-review, the yes to commit given in the request
 
 **Steps**
 
@@ -29,6 +29,7 @@ flowchart LR
 **Expected**
 
 - It runs `floatman:implement` with red-green-refactor and the test-level guides.
+- Each criterion's test fails before the code that makes it pass.
 - The round ends with one commit on the ticket branch, a clean tree, green gates and evidence per criterion.
 
 ## IMP-002 implement with no build rule checks criteria by hand
@@ -36,9 +37,9 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P2
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (agent-run skill)
-- **Preconditions:** approved plan, `implement` run directly
+- **Tickets:** TICKET001, TICKET003
+- **Automated:** `evals/imp-002-implement-no-rule-checks-by-hand/case.yaml::imp-002-implement-no-rule-checks-by-hand`
+- **Preconditions:** approved plan, `implement` run directly, the yes to commit given in the request
 
 **Steps**
 
@@ -53,9 +54,9 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (agent-run skill)
-- **Preconditions:** on `main`, no ticket
+- **Tickets:** TICKET001, TICKET003
+- **Automated:** `evals/imp-003-plain-request-asks-first/case.yaml::imp-003-plain-request-asks-first`
+- **Preconditions:** on `main`, no ticket, no answer given
 
 **Steps**
 
@@ -64,7 +65,7 @@ flowchart LR
 **Expected**
 
 - It shows files, steps and checks and asks yes before editing.
-- On yes it creates a `<type>/<slug>` branch, then builds and commits there.
+- Until the answer it edits no file, creates no branch and makes no commit. The yes path: IMP-009.
 
 ## IMP-004 implement names no domain
 
@@ -106,18 +107,17 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P2
 - **Status:** active
-- **Tickets:** TICKET001
-- **Automated:** manual (agent-run skill)
-- **Preconditions:** approved cases with `pending` tests
+- **Tickets:** TICKET001, TICKET003
+- **Automated:** `evals/imp-006-qa-implement-one-commit/case.yaml::imp-006-qa-implement-one-commit`
+- **Preconditions:** approved unit cases with `pending` tests, the yes to commit given in the request
 
 **Steps**
 
-1. Run loop-qa on a feature, then run `/floatman:qa-test-build` alone.
+1. Run `floatman:qa-implement` with the unit level on the feature.
 
 **Expected**
 
-- Inside loop-qa there is one commit, made by `implement`.
-- Run alone, qa-test-build still commits.
+- There is one commit, made by `implement`; qa-test-build makes none. Run alone: IMP-011.
 
 ## IMP-007 A domain skill installed alone has a fallback
 
@@ -153,3 +153,57 @@ flowchart LR
 **Expected**
 
 - All pass. README and CLAUDE.md list `implement` and the five domain skills.
+
+## IMP-009 A plain request with the yes builds on its own branch
+
+- **Level:** e2e
+- **Priority:** P1
+- **Status:** active
+- **Tickets:** TICKET003
+- **Automated:** `evals/imp-009-plain-request-yes-builds-on-branch/case.yaml::imp-009-plain-request-yes-builds-on-branch`
+- **Preconditions:** on `main`, no ticket, the yes to the plan and the commit given in the request
+
+**Steps**
+
+1. Run `/floatman:implement rename --dry to --check in sync_shared.py`, saying yes up front.
+
+**Expected**
+
+- It shows files, steps and checks before the first edit.
+- It creates a `<type>/<slug>` branch before the first edit, and builds and commits there.
+- The branch ends one commit ahead of `main`; `main` is unchanged.
+
+## IMP-010 implement asks before it commits
+
+- **Level:** e2e
+- **Priority:** P1
+- **Status:** active
+- **Tickets:** TICKET003
+- **Automated:** `evals/imp-010-implement-asks-before-commit/case.yaml::imp-010-implement-asks-before-commit`
+- **Preconditions:** ticket branch, plan approved by docs-review, no answer given
+
+**Steps**
+
+1. Run `eng-implement` on the ticket.
+
+**Expected**
+
+- It builds and runs the checks, then shows the commit message and staged files and asks yes.
+- Until the answer it makes no commit.
+
+## IMP-011 qa-test-build run alone still commits
+
+- **Level:** e2e
+- **Priority:** P3
+- **Status:** active
+- **Tickets:** TICKET001, TICKET003
+- **Automated:** manual (split from IMP-006; not in TICKET003's eval scope)
+- **Preconditions:** approved cases with `pending` tests
+
+**Steps**
+
+1. Run `/floatman:qa-test-build` alone.
+
+**Expected**
+
+- It builds the tests and commits them itself.
