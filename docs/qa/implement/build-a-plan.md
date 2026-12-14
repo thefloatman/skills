@@ -210,3 +210,54 @@ flowchart LR
 **Expected**
 
 - It builds the tests and commits them itself.
+
+## IMP-012 implement asks before it switches branch
+
+- **Level:** unit
+- **Priority:** P1
+- **Status:** active
+- **Tickets:** TICKET007
+- **Automated:** `scripts/check_skills.py::IMP-012 implement asks before it switches branch`
+- **Preconditions:** none
+
+**Steps**
+
+1. Read `skills/implement/SKILL.md`.
+
+**Expected**
+
+- The plain-request ask (yes per ask.md) comes before the first `git switch`, so nothing changes before the yes.
+
+## IMP-013 Every floatman:commit call states its ask
+
+- **Level:** unit
+- **Priority:** P1
+- **Status:** active
+- **Tickets:** TICKET007
+- **Automated:** `scripts/check_skills.py::IMP-013 every floatman:commit call states its ask`
+- **Preconditions:** none
+
+**Steps**
+
+1. Find each line in `skills/**/*.md` that says to run `floatman:commit`.
+
+**Expected**
+
+- That line or the next one says the user is asked ("asks yes or no") or names the yes it already has ("is its yes").
+
+## IMP-014 No skill stages everything
+
+- **Level:** unit
+- **Priority:** P1
+- **Status:** active
+- **Tickets:** TICKET007
+- **Automated:** `scripts/check_skills.py::IMP-014 no skill stages everything`
+- **Preconditions:** none
+
+**Steps**
+
+1. Grep `skills/**/*.md` for `git add -A` and `git add .`.
+
+**Expected**
+
+- Each match is a "never" rule; no step tells the agent to run them.

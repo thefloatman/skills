@@ -19,7 +19,7 @@ this conversation), plus the glossary terms and DRs written with it.
    - **Build rule:** nothing to build; the spec is written. Check the spec has every section of its
      template and that each open question is either answered or listed as open.
    - **Commit title:** `docs: <story> spec`.
-   implement missing: stage those files and run `floatman:commit` yourself
+   implement missing: stage those files and run `floatman:commit` yourself (it asks yes or no)
    ([harness.md, Missing skills](reference/harness.md#missing-skills)).
 
 End with implement's report: commit hash, files.

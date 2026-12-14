@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Static checks of the implement skill wiring: the IMP cases in docs/qa/implement/build-a-plan.md
-that need no agent run. Each check is named after its case ID and returns its problems.
+"""Static checks of the implement skill wiring and the skill text rules: the IMP cases in
+docs/qa/implement/build-a-plan.md that need no agent run. Each check is named after its case ID and returns its problems.
 
     python3 scripts/check_skills.py              # check the repo, exit 1 on a problem
     python3 scripts/check_skills.py --self-test  # prove each check can fail, then check the repo
@@ -52,11 +52,48 @@ def imp_008(root: Path) -> list[str]:
     return out
 
 
+def skill_lines(root: Path):
+    for f in sorted((root / "skills").rglob("*.md")):
+        lines = f.read_text().splitlines()
+        for i, line in enumerate(lines):
+            yield f.relative_to(root), i, lines
+
+
+def imp_012(root: Path) -> list[str]:
+    text = (root / "skills/implement/SKILL.md").read_text().split("## Steps", 1)[-1]
+    i = text.find("git switch")
+    if i < 0:
+        return []
+    step = re.split(r"(?m)^\d+\. ", text[:i])[-1]  # the numbered step up to the first switch
+    return [] if re.search(r"\basks?\b", step) else [
+        "skills/implement/SKILL.md runs `git switch` before it asks"]
+
+
+def imp_013(root: Path) -> list[str]:
+    return [f"{f}:{i + 1} runs `floatman:commit` without naming the ask or the yes"
+            for f, i, lines in skill_lines(root)
+            # the call may wrap after "run", so read it on this line and the next
+            if re.search(r"(?i)\bruns?\s+`floatman:commit`", " ".join(lines[i:i + 2]))
+            and not re.search(r"(?i)\bask|\byes\b", " ".join(lines[i:i + 3]))]
+
+
+def imp_014(root: Path) -> list[str]:
+    out = []
+    for f, i, lines in skill_lines(root):
+        m = re.search(r"git add (-A|--all|\.)(?![\w/])", lines[i])
+        if m and not re.search(r"(?i)\bnever\b", lines[i][:m.start()]):
+            out.append(f"{f}:{i + 1} stages everything: {m.group(0)}")
+    return out
+
+
 CHECKS = {
     "IMP-004 implement names no domain": imp_004,
     "IMP-005 each loop commits through its domain implement skill": imp_005,
     "IMP-007 harness has an implement fallback": imp_007,
     "IMP-008 README and CLAUDE.md list the implement skills": imp_008,
+    "IMP-012 implement asks before it switches branch": imp_012,
+    "IMP-013 every floatman:commit call states its ask": imp_013,
+    "IMP-014 no skill stages everything": imp_014,
 }
 
 
@@ -75,7 +112,9 @@ def self_test() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         files = {
-            "skills/implement/SKILL.md": "Build the approved input with the caller's build rule.\n",
+            "skills/implement/SKILL.md": "## Steps\n\n1. Show a plan and ask yes. On `main`, "
+                                         "first `git switch -c x`.\n2. Run `floatman:commit` "
+                                         "(it asks yes or no). Never `git add -A`.\n",
             "shared/harness.md": "| `implement` | Build, check, commit. |\n",
             "README.md": " ".join(f"`{n}`" for n in LISTED) + "\n",
             "CLAUDE.md": " ".join(f"`{n}`" for n in LISTED) + "\n",
@@ -91,12 +130,18 @@ def self_test() -> None:
             imp_005: ("skills/loop-qa/SKILL.md", "1. Stage the files; run `floatman:commit`.\n"),
             imp_007: ("shared/harness.md", "| `commit` | git commit. |\n"),
             imp_008: ("CLAUDE.md", "`implement-x` only\n"),
+            imp_012: ("skills/implement/SKILL.md", "## Steps\n\n1. `git switch -c x`, then ask yes.\n"),
+            imp_013: ("skills/implement/SKILL.md", "## Steps\n\n1. Stage the files and run\n"
+                                                   "   `floatman:commit` yourself.\n"),
+            imp_014: ("skills/implement/SKILL.md", "## Steps\n\n1. Stage everything (`git add -A`).\n"),
         }
         for check, (path, body) in breaks.items():
             good = (root / path).read_text()
             (root / path).write_text(body)
             assert check(root), f"{check.__name__} must fail on: {body.strip()}"
             (root / path).write_text(good)
+        (root / "skills/implement/SKILL.md").write_text("## Steps\n\n1. It asks yes; then `git switch -c x`.\n")
+        assert imp_012(root) == [], imp_012(root)
         (root / "shared/harness.md").unlink()
         assert run(root) == ["IMP-007 harness has an implement fallback: "
                              f"{root / 'shared/harness.md'} missing"], run(root)

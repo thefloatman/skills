@@ -88,7 +88,7 @@ flowchart LR
 - **Level:** unit
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET004
+- **Tickets:** TICKET004, TICKET007
 - **Automated:** `evals/run.py::EVL-005 fake agents prove a check.py catches a bad run`
 - **Preconditions:** a case with `fake/good-*.sh` and `fake/bad-*.sh`
 
@@ -99,6 +99,8 @@ flowchart LR
 **Expected**
 
 - Each good fake passes the case's `check.py` and each bad fake fails it; a `check.py` that catches nothing is reported by name.
+- Every case has a good and a bad fake; the bad ones cover a commit without asking (IMP-010), two commits (IMP-006) and edits before the yes (IMP-003).
+- Pre-commit runs it on every change under `evals/`.
 
 ## EVL-006 --agent runs one agent; one it can't run is an error
 

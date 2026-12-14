@@ -22,7 +22,7 @@ files; each acceptance criterion marked met or not met.
      against the approved screens and name the screen that shows it. A criterion no screen shows is
      wrong input: implement stops before it commits.
    - **Commit title:** `<id>: design <what>`.
-   implement missing: stage those files and run `floatman:commit` yourself
+   implement missing: stage those files and run `floatman:commit` yourself (it asks yes or no)
    ([harness.md, Missing skills](reference/harness.md#missing-skills)).
 3. implement returns a wrong-input reason (a criterion no screen shows): go back to `design-ticket`
    with it.

@@ -45,9 +45,9 @@ except the bug.
    changed and why it keeps the rest as it was, the checks run with their result. The cause
    spans more than one component or a flow: add a Mermaid diagram and run `floatman:docs-visuals`
    on the file. Returns the summary.
-7. **Gate.** Stage everything (`git add -A`), write `git diff --cached main` to
-   `<scratchpad>/fix/fix.diff`. With the `plannotator` CLI: pick a free port between 20000 and
-   40000 and run, with **run-long**,
+7. **Gate.** Stage the files the fix changed (never `git add -A` or `git add .`), write
+   `git diff --cached main` to `<scratchpad>/fix/fix.diff`. With the `plannotator` CLI: pick a
+   free port between 20000 and 40000 and run, with **run-long**,
    `PLANNOTATOR_PORT=<port> plannotator review --patch-file <scratchpad>/fix/fix.diff`.
    No CLI: show the diff stat in the chat. Send the summary (diagram in place), the diff stat and
    the review link per ask.md, with one question: `Approve`, `Change`, `Drop`.

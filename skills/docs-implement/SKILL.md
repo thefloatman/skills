@@ -21,7 +21,7 @@ marked met or not met.
      points to a file that exists. A criterion the documents miss, or a broken link, is wrong input:
      implement stops before it commits.
    - **Commit title:** `<id or docs>: <document>`.
-   implement missing: stage those files and run `floatman:commit` yourself
+   implement missing: stage those files and run `floatman:commit` yourself (it asks yes or no)
    ([harness.md, Missing skills](reference/harness.md#missing-skills)).
 3. implement returns a wrong-input reason: go back to `docs-write` with it.
 

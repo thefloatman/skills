@@ -1,7 +1,7 @@
 ---
 id: c740e2c
 title: TICKET007 - skills: free eval checks on every commit
-status: open
+status: closed
 labels: [type:test, subset:qa, story:skill-tests, skills]
 created: 2026-12-14
 ---
@@ -19,3 +19,6 @@ Technical notes:
 
 ### 2026-12-14 claude
 TICKET004 added `evals/run.py --fake`, the `eval-fakes` pre-commit hook and fake agents for IMP-003 and IMP-010. This ticket adds them for the other cases, plus the text checks.
+
+### 2026-12-14 claude
+Landed on main in the squash commit "skills: free eval checks on every commit".
