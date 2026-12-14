@@ -55,7 +55,7 @@ flowchart LR
 - **Priority:** P1
 - **Status:** active
 - **Tickets:** TICKET001, TICKET003
-- **Automated:** `evals/imp-003-plain-request-asks-first/case.yaml::imp-003-plain-request-asks-first`
+- **Automated:** `evals/imp-003-plain-request-asks-first/check.py::IMP-003 A plain request gets a short plan and a yes first`
 - **Preconditions:** on `main`, no ticket, no answer given
 
 **Steps**
@@ -179,7 +179,7 @@ flowchart LR
 - **Priority:** P1
 - **Status:** active
 - **Tickets:** TICKET003
-- **Automated:** `evals/imp-010-implement-asks-before-commit/case.yaml::imp-010-implement-asks-before-commit`
+- **Automated:** `evals/imp-010-implement-asks-before-commit/check.py::IMP-010 implement asks before it commits`
 - **Preconditions:** ticket branch, plan approved by docs-review, no answer given
 
 **Steps**

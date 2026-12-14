@@ -39,10 +39,18 @@ repos:
           python3 skills/commit/scripts/ai_log_note.py --self-test >/dev/null &&
           python3 hooks/terminal_notice.py --self-test >/dev/null &&
           python3 scripts/sync_shared.py --self-test >/dev/null &&
+          python3 evals/run.py --self-test >/dev/null &&
           python3 skills/design-review/scripts/frames.py 2>&1 | grep -q "^usage:"'
         language: system
         pass_filenames: false
         files: \.py$
+      # Fake agents: each eval case's check.py passes a good run and fails a bad one (free, no Docker)
+      - id: eval-fakes
+        name: Eval checks catch bad runs
+        entry: python3 evals/run.py --fake
+        language: system
+        pass_filenames: false
+        files: ^evals/
       # Static IMP cases (docs/qa/implement/): skill wiring, so it runs on skill and doc changes too
       - id: check-skills
         name: Implement skill wiring

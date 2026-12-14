@@ -16,3 +16,6 @@ Technical notes:
 - Depends on: TICKET006 (933709e).
 
 ## Comments
+
+### 2026-12-14 claude
+TICKET004 added `evals/run.py --fake`, the `eval-fakes` pre-commit hook and fake agents for IMP-003 and IMP-010. This ticket adds them for the other cases, plus the text checks.

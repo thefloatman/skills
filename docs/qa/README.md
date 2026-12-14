@@ -30,3 +30,4 @@ docs/qa/
 | Feature | Key | Flows |
 |---------|-----|-------|
 | implement | IMP | [build-a-plan](implement/build-a-plan.md) |
+| evals | EVL | [run-cases](evals/run-cases.md) |

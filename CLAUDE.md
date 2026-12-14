@@ -35,6 +35,17 @@ claude plugin eval . --scaffold --allow-tools Bash Edit Write --ablation none  #
 claude plugin eval . --case 'imp-003*' --scaffold --allow-tools Bash Edit Write --ablation none
 ```
 
+IMP-003 and IMP-010 have moved to the eval runner (QDR002), which runs each case with a real agent
+in Docker and grades it with the case's `check.py`. It needs Docker (`colima start`) and
+`CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in your environment:
+
+```bash
+python3 evals/run.py                     # cases whose skills changed since main; all pass = exit 0
+python3 evals/run.py --all --model sonnet
+python3 evals/run.py --fake              # free, in pre-commit: fake agents vs each check.py
+python3 evals/run.py --self-test         # free, in pre-commit
+```
+
 The eval sandbox needs a `git` and a `python3` (3.10+) outside Xcode and version-manager shims.
 If either resolves to a shim, put a real one first for that run: `PATH=/opt/homebrew/bin:$PATH claude plugin eval ...`.
 
