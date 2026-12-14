@@ -140,7 +140,7 @@ Mermaid diagram; UI links the design page, no screenshots. Add or fix diagrams w
 |-------|---------|-----------|
 | unit | each `scripts/*.py --self-test`, including `scripts/check_skills.py` (see `CLAUDE.md`, Checks) | Python `assert` self-tests |
 | integration | TBD | TBD |
-| e2e | `python3 evals/run.py` (Docker; `--agent claude` or `--agent opencode`), on demand, never in pre-commit; cases still in `case.yaml` run with `claude plugin eval` until TICKET006 (see `CLAUDE.md`, Checks) | `evals/run.py` cases in `evals/` (`prompt.md`, `scaffold.sh`, `check.py`) |
+| e2e | `python3 evals/run.py` (Docker; `--agent claude` or `--agent opencode`), on demand, never in pre-commit (see `CLAUDE.md`, Checks) | `evals/run.py` cases in `evals/` (`prompt.md`, `scaffold.sh`, `check.py`) |
 
 ## Design
 - `design/README.md` is the brand guide: concept, voice, visual foundations. Read it before UI work.

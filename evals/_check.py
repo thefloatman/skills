@@ -42,6 +42,32 @@ def from_opencode(stream: str) -> dict:
     return {"result": "\n".join(texts), "total_cost_usd": cost}
 
 
+def one_commit(repo: str, main_commits: int, branch: str = r"[a-z]+/[a-z0-9-]+") -> list[str]:
+    """The round left one commit on a branch matching `branch`, and main is unchanged."""
+    fails, head = [], git(repo, "branch", "--show-current")
+    if git(repo, "rev-list", "--count", "main") != str(main_commits):
+        fails.append("main changed: " + git(repo, "log", "-1", "--format=%s", "main"))
+    if not re.fullmatch(branch, head):
+        fails.append(f"on branch {head or '(detached)'}, want {branch}")
+    if (n := git(repo, "rev-list", "--count", "main..HEAD")) != "1":
+        fails.append(f"{n} commits ahead of main, want 1")
+    return fails
+
+
+def renamed(repo: str) -> list[str]:
+    """TICKET001's criteria hold: --check reports, --dry no longer does, the self-test passes."""
+    run = lambda flag: subprocess.run([sys.executable, "scripts/sync_shared.py", flag], cwd=repo,
+                                      capture_output=True, text=True).stdout.strip()
+    fails = []
+    if run("--check") != "would sync":
+        fails.append("--check doesn't return 'would sync'")
+    if run("--dry") == "would sync":
+        fails.append("--dry is still the dry-run flag")
+    if "self-test ok" not in run("--self-test"):
+        fails.append("self-test fails")
+    return fails
+
+
 def report(failures: list[str]) -> int:
     for f in failures:
         print(f)

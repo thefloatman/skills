@@ -26,19 +26,13 @@ Run them after you change a script. After you change skills, run `python3 script
 (pre-commit runs it with `--check`) and use `grep` to check that each relative link still points to
 a file that exists.
 
-The behaviour cases of `implement` (IMP-001, 002, 003, 006, 009, 010) are a `claude plugin eval`
-suite in `evals/`. Run it on demand after you change how a skill asks, branches or commits, never
-in pre-commit: each case is a full Claude session on your account (about $0.30).
-
-```bash
-claude plugin eval . --scaffold --allow-tools Bash Edit Write --ablation none  # all pass = exit 0
-claude plugin eval . --case 'imp-003*' --scaffold --allow-tools Bash Edit Write --ablation none
-```
-
-IMP-003 and IMP-010 have moved to the eval runner (QDR002), which runs each case with a real agent
-in Docker and grades it with the case's `check.py`. It needs Docker (`colima start`). Claude Code needs
-`CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in your environment;
-opencode needs no login (its default model is free), and takes a provider key for `--model`:
+The behaviour cases of `implement` (IMP-001, 002, 003, 006, 009, 010) run in the eval runner
+(QDR002): each case in `evals/` runs with a real agent in Docker and is graded by its `check.py`.
+Run it on demand after you change how a skill asks, branches or commits, never in pre-commit: each
+case is a full agent session (about $0.30 on Claude). It needs Docker (`colima start`). Claude Code
+needs `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in your
+environment; opencode needs no login (its default model is free), and takes a provider key for
+`--model`:
 
 ```bash
 python3 evals/run.py                     # cases whose skills changed since main; all pass = exit 0
@@ -47,9 +41,6 @@ python3 evals/run.py --all --agent opencode   # free model, no Claude login need
 python3 evals/run.py --fake              # free, in pre-commit: fake agents vs each check.py
 python3 evals/run.py --self-test         # free, in pre-commit
 ```
-
-The eval sandbox needs a `git` and a `python3` (3.10+) outside Xcode and version-manager shims.
-If either resolves to a shim, put a real one first for that run: `PATH=/opt/homebrew/bin:$PATH claude plugin eval ...`.
 
 ## Each skill installs alone
 

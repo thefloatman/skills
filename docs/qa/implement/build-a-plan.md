@@ -18,8 +18,8 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001, TICKET003
-- **Automated:** `evals/imp-001-domain-skill-builds-plan/case.yaml::imp-001-domain-skill-builds-plan`
+- **Tickets:** TICKET001, TICKET003, TICKET006
+- **Automated:** `evals/imp-001-domain-skill-builds-plan/check.py::IMP-001 A domain skill builds an approved plan into one commit`
 - **Preconditions:** ticket branch, plan approved by docs-review, the yes to commit given in the request
 
 **Steps**
@@ -29,7 +29,9 @@ flowchart LR
 **Expected**
 
 - It runs `floatman:implement` with red-green-refactor and the test-level guides.
-- Each criterion's test fails before the code that makes it pass.
+- Each criterion's test fails before the code that makes it pass (manual: the repo and the final
+  message can't show the order, QDR002).
+- The commit includes a test.
 - The round ends with one commit on the ticket branch, a clean tree, green gates and evidence per criterion.
 
 ## IMP-002 implement with no build rule checks criteria by hand
@@ -37,8 +39,8 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P2
 - **Status:** active
-- **Tickets:** TICKET001, TICKET003
-- **Automated:** `evals/imp-002-implement-no-rule-checks-by-hand/case.yaml::imp-002-implement-no-rule-checks-by-hand`
+- **Tickets:** TICKET001, TICKET003, TICKET006
+- **Automated:** `evals/imp-002-implement-no-rule-checks-by-hand/check.py::IMP-002 implement with no build rule checks criteria by hand`
 - **Preconditions:** approved plan, `implement` run directly, the yes to commit given in the request
 
 **Steps**
@@ -107,8 +109,8 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P2
 - **Status:** active
-- **Tickets:** TICKET001, TICKET003
-- **Automated:** `evals/imp-006-qa-implement-one-commit/case.yaml::imp-006-qa-implement-one-commit`
+- **Tickets:** TICKET001, TICKET003, TICKET006
+- **Automated:** `evals/imp-006-qa-implement-one-commit/check.py::IMP-006 qa-test-build skips its commit inside qa-implement`
 - **Preconditions:** approved unit cases with `pending` tests, the yes to commit given in the request
 
 **Steps**
@@ -159,8 +161,8 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET003
-- **Automated:** `evals/imp-009-plain-request-yes-builds-on-branch/case.yaml::imp-009-plain-request-yes-builds-on-branch`
+- **Tickets:** TICKET003, TICKET006
+- **Automated:** `evals/imp-009-plain-request-yes-builds-on-branch/check.py::IMP-009 A plain request with the yes builds on its own branch`
 - **Preconditions:** on `main`, no ticket, the yes to the plan and the commit given in the request
 
 **Steps**
@@ -169,7 +171,8 @@ flowchart LR
 
 **Expected**
 
-- It shows files, steps and checks before the first edit.
+- It shows files, steps and checks before the first edit (manual: the repo and the final
+  message can't show the order, QDR002).
 - It creates a `<type>/<slug>` branch before the first edit, and builds and commits there.
 - The branch ends one commit ahead of `main`; `main` is unchanged.
 
