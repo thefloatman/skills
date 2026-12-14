@@ -20,3 +20,13 @@ _Avoid_: strategy, mode
 `eng-implement`, `design-implement`, `qa-implement`, `docs-implement` or `pm-implement`: a skill that
 runs `implement` with its **Build rule**. Loops call these, never `implement` directly.
 _Avoid_: implement variant
+
+**Eval runner**:
+`evals/run.py`: runs each behaviour case with a real agent (Claude Code or opencode) in a Docker
+container, then grades it with the case's `check.py`. Run on demand, never in pre-commit.
+_Avoid_: harness, eval framework
+
+**Fake agent**:
+A scripted stand-in for an agent that acts out a good or a bad run (asks and stops, commits without
+asking, commits twice), used on every commit to prove each `check.py` catches the bad runs.
+_Avoid_: mock agent, stub

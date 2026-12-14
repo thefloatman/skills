@@ -1,6 +1,6 @@
 # QDR001: Run behaviour cases as plugin evals
 
-**Status:** Accepted
+**Status:** Superseded by QDR002
 **Date:** December 13, 2026
 **Authors:** thefloatman, Claude
 **Impacted Domain / Area:** skills, tests
