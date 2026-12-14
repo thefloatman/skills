@@ -16,6 +16,11 @@ The domain-specific way a **Domain implement skill** tells `implement` to build,
 red-green-refactor for code. Without one, `implement` checks each acceptance criterion by hand.
 _Avoid_: strategy, mode
 
+**Crucial flow**:
+A user flow in `docs/qa/` whose main-path case is P1, such as sign up or checkout. Only a crucial
+flow gets an e2e test, at most one, on its main path.
+_Avoid_: critical path, happy flow
+
 **Domain implement skill**:
 `eng-implement`, `design-implement`, `qa-implement`, `docs-implement` or `pm-implement`: a skill that
 runs `implement` with its **Build rule**. Loops call these, never `implement` directly.
@@ -30,3 +35,8 @@ _Avoid_: harness, eval framework
 A scripted stand-in for an agent that acts out a good or a bad run (asks and stops, commits without
 asking, commits twice), used on every commit to prove each `check.py` catches the bad runs.
 _Avoid_: mock agent, stub
+
+**Needs**:
+The line on a test case naming what its automated test needs to run: `none`, `postgres container`,
+`full stack + browser`. It shows the test's cost when the case is approved.
+_Avoid_: dependencies field, cost
