@@ -39,8 +39,12 @@ commit, loop-qa commits its own.
 3. **Write cases.**
    - Each acceptance criterion or behavior: at least one case, with its edge cases the spec or code
      implies (empty, invalid, no permission, limits). Never invent behavior the spec does not have.
-   - Level: the lowest that proves it (README rules). e2e only for each flow's main path.
-   - New case: next ID, `Automated: pending`, or `manual (<why>)` when no test can check it.
+   - Priority first, per the README's test pyramid: P1 crucial, P2 important, P3 nice to check.
+   - Level: the lowest layer that proves it. e2e only for a crucial flow's main path, at most one
+     per flow. P2 is never e2e: move it to unit or integration.
+   - New case: next ID, `Automated: pending`; P3: `manual (P3)`; `manual (<why>)` when no test
+     can check it. Each new automated case gets `Needs:`: what its test needs to run (`none` for
+     unit). Weigh it: a cheaper level that still proves the case wins.
    - Changed behavior: edit the case in place, add the ticket to `Tickets:`; a built test that no
      longer matches: set `Automated: pending` and keep the old path in a note.
    - Removed behavior: `Status: deprecated (TICKET<NNN>: <why>)`. Never delete or renumber.

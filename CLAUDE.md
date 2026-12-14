@@ -26,8 +26,9 @@ Run them after you change a script. After you change skills, run `python3 script
 (pre-commit runs it with `--check`) and use `grep` to check that each relative link still points to
 a file that exists.
 
-The behaviour cases of `implement` (IMP-001, 002, 003, 006, 009, 010) run in the eval runner
-(QDR002): each case in `evals/` runs with a real agent in Docker and is graded by its `check.py`.
+The behaviour cases of `implement` (IMP-001, 002, 003, 006, 009, 010) and `qa-test-cases`
+(QAS-004) run in the eval runner (QDR002): each case in `evals/` runs with a real agent in Docker
+and is graded by its `check.py`.
 Run it on demand after you change how a skill asks, branches or commits, never in pre-commit: each
 case is a full agent session (about $0.30 on Claude). It needs Docker (`colima start`). Claude Code
 needs `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in your

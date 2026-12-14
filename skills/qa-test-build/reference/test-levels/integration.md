@@ -3,6 +3,9 @@
 For behavior across a real boundary: the code with its database, an HTTP API, a queue, another
 component.
 
+Covers service communication, database queries and contract checks. Dependency level: low (a
+test container or a local database); its case's `Needs:` names each one.
+
 - **Where:** the repo's integration folder (`tests/integration/`, `*_integration_test.go`, or a
   tag). None yet: `tests/integration/` in the component.
 - **Command:** the `integration` row of `## Quality Assurance` in `AGENTS.md`.

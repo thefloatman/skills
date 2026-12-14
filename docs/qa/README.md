@@ -21,9 +21,28 @@ docs/qa/
 - Behavior removed: set the case to `deprecated`, never delete it.
 - `Automated:` is `pending` (to build), `manual` (a person runs it, with why), or
   `<test file>::<test name>`. The test name starts with the case ID.
-- Lowest level that proves the behavior: unit for logic, integration across a boundary (database,
-  API, another component), e2e for the main path of each flow.
 - Write and change cases with `floatman:qa-test-cases`; automate them with `floatman:qa-test-build`.
+
+## Test pyramid
+
+A good automated test covers a crucial case and is cheap to run. Few dependencies beat wide
+coverage: most tests need nothing, some need a local service, few need the full stack.
+
+| Test layer | What to cover | Dependency level |
+|---|---|---|
+| Unit | Edge cases, math, validation rules, isolated logic. | None (faked or stubbed) |
+| Integration / API | Service communication, database queries, contract checks. | Low (test containers, local database) |
+| E2E | Only the crucial happy paths (sign up, checkout, the core workflow). | High (full stack) |
+
+- **Priority** decides what is automated. P1: crucial (a core flow, or a rule whose failure stops
+  the product), always automated. P2: important, not core; unit or integration only, never e2e.
+  P3: nice to check; written with `Automated: manual (P3)`.
+- **Level:** the lowest layer that proves the behavior.
+- **Crucial flow:** a flow whose main-path case is P1. Only a crucial flow gets an e2e test, at
+  most one e2e per flow, on its main path.
+- `Needs:` on each new automated case: what its test needs to run, in plain words (`none`,
+  `postgres container`, `full stack + browser`). Unit: `none`. Cases written before this rule
+  may have no `Needs:` line.
 
 ## Features
 
@@ -31,3 +50,4 @@ docs/qa/
 |---------|-----|-------|
 | implement | IMP | [build-a-plan](implement/build-a-plan.md) |
 | evals | EVL | [run-cases](evals/run-cases.md) |
+| qa-skills | QAS | [write-cases](qa-skills/write-cases.md) |

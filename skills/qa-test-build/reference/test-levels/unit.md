@@ -2,6 +2,9 @@
 
 For one function, class or module in isolation: logic, rules, edge values.
 
+Covers edge cases, math, validation rules and isolated logic. Dependency level: none (faked
+or stubbed); its case has `Needs: none`.
+
 - **Where:** next to the code the way the repo already does it (same folder, `tests/`, `__tests__/`).
   None yet: the language's default (`*_test.go`, `test_*.py`, `*.test.ts`).
 - **Command:** the component's test command in `AGENTS.md`; the `unit` row of `## Quality Assurance`

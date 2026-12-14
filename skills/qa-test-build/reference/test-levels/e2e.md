@@ -1,7 +1,8 @@
 # E2E tests
 
-For a user flow from start to end, through the running app, as the user sees it. One test per
-flow's main path; the rest stay at lower levels.
+For a user flow from start to end, through the running app, as the user sees it. Only a crucial
+flow's main path (a P1 case), one test per flow; the rest stay at lower levels. Dependency
+level: high (full stack); its case's `Needs:` says so.
 
 - **Where:** the repo's e2e folder (`e2e/`, `tests/e2e/`). Name the file after the flow file.
 - **Command:** the `e2e` row of `## Quality Assurance` in `AGENTS.md`, with how to start the app.

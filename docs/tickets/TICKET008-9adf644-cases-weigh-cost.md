@@ -1,7 +1,7 @@
 ---
 id: 9adf644
 title: TICKET008 - skills: test cases weigh cost when written
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:qa-test-cost, skills]
 created: 2026-12-14
 ---
@@ -19,3 +19,9 @@ Technical notes:
 - `pm-upgrade-project` already diffs each template against the plugin's copy: check it, no change expected.
 
 ## Comments
+
+### 2026-12-14 claude
+Live run of QAS-004 not done yet: opencode's free limit was reached before the agent started. Run it with `python3 evals/run.py --case qas-004-cost-aware-cases`.
+
+### 2026-12-14 claude
+Landed on main in the squash commit "skills: test cases weigh their cost".

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Static checks of the implement skill wiring and the skill text rules: the IMP cases in
-docs/qa/implement/build-a-plan.md that need no agent run. Each check is named after its case ID and returns its problems.
+"""Static checks of the skill wiring and the skill text rules: the IMP cases in
+docs/qa/implement/build-a-plan.md and the QAS cases in docs/qa/qa-skills/write-cases.md that need
+no agent run. Each check is named after its case ID and returns its problems.
 
     python3 scripts/check_skills.py              # check the repo, exit 1 on a problem
     python3 scripts/check_skills.py --self-test  # prove each check can fail, then check the repo
@@ -86,6 +87,44 @@ def imp_014(root: Path) -> list[str]:
     return out
 
 
+def missing(text: str, rules: dict[str, str], where: str) -> list[str]:
+    flat = re.sub(r"\s*\n\s*", " ", text)  # prose rules may wrap; the table rule needs the lines
+    return [f"{where} does not say {name}" for name, rx in rules.items()
+            if not (re.search(rx, text) or re.search(rx, flat))]
+
+
+# QDR003: the test pyramid and what priority decides
+PYRAMID = {
+    "the pyramid table": r"(?im)^\|\s*unit\b.*\n\|\s*integration\b.*\n\|\s*(e2e|end-to-end)\b",
+    "P1 is always automated": r"(?i)P1[^.]*always automated",
+    "P2 is unit or integration only": r"(?i)P2[^.]*unit or integration",
+    "P3 is manual (P3)": r"manual \(P3\)",
+    "a crucial flow gets at most one e2e": r"(?i)crucial flow[^.]*(at most one|one) e2e",
+    "Needs:": r"`Needs:`",
+}
+
+
+def qas_001(root: Path) -> list[str]:
+    return missing((root / "shared/qa/README.md").read_text(), PYRAMID, "shared/qa/README.md")
+
+
+def qas_002(root: Path) -> list[str]:
+    text = (root / "shared/qa/TEMPLATE-flow.md").read_text()
+    return [] if re.search(r"(?m)^- \*\*Automated:\*\*.*\n- \*\*Needs:\*\* ", text) else [
+        "shared/qa/TEMPLATE-flow.md has no `Needs:` line after `Automated:`"]
+
+
+def qas_003(root: Path) -> list[str]:
+    text = (root / "skills/qa-test-cases/SKILL.md").read_text()
+    step = re.search(r"(?ms)^3\. \*\*Write cases\.\*\*.*?(?=^\d+\. )", text)
+    rules = {k: PYRAMID[k] for k in ("P3 is manual (P3)", "Needs:")}
+    rules |= {"priority first": r"(?i)priority first", "e2e only for a crucial flow":
+              r"(?i)e2e only for a crucial flow", "P2 never e2e": r"(?i)P2[^.]*never e2e"}
+    if not step:
+        return ["skills/qa-test-cases/SKILL.md has no step 3 **Write cases.**"]
+    return missing(step.group(0), rules, "skills/qa-test-cases/SKILL.md step 3")
+
+
 CHECKS = {
     "IMP-004 implement names no domain": imp_004,
     "IMP-005 each loop commits through its domain implement skill": imp_005,
@@ -94,6 +133,9 @@ CHECKS = {
     "IMP-012 implement asks before it switches branch": imp_012,
     "IMP-013 every floatman:commit call states its ask": imp_013,
     "IMP-014 no skill stages everything": imp_014,
+    "QAS-001 the QA README states the test pyramid and priority rules": qas_001,
+    "QAS-002 the flow template has a Needs line": qas_002,
+    "QAS-003 qa-test-cases writes cases by priority, level and Needs": qas_003,
 }
 
 
@@ -107,6 +149,20 @@ def run(root: Path) -> list[str]:
     return out
 
 
+GOOD_README = """| Unit | logic | none |
+| Integration | services | low |
+| E2E | crucial happy paths | full stack |
+
+- P1: always automated. P2: unit or integration only. P3: `Automated: manual (P3)`.
+- A crucial flow gets at most one e2e test. Each new automated case has `Needs:`.
+"""
+GOOD_STEP3 = """3. **Write cases.**
+   - Priority first; P2 never e2e; P3 is `manual (P3)`; e2e only for a crucial flow's main path.
+   - `Needs:` on each new automated case.
+4. **Approve.**
+"""
+
+
 def self_test() -> None:
     """Each check passes on a minimal good tree and fails when its rule is broken."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -118,6 +174,9 @@ def self_test() -> None:
             "shared/harness.md": "| `implement` | Build, check, commit. |\n",
             "README.md": " ".join(f"`{n}`" for n in LISTED) + "\n",
             "CLAUDE.md": " ".join(f"`{n}`" for n in LISTED) + "\n",
+            "shared/qa/README.md": GOOD_README,
+            "shared/qa/TEMPLATE-flow.md": "- **Automated:** pending\n- **Needs:** none\n",
+            "skills/qa-test-cases/SKILL.md": GOOD_STEP3,
         }
         for loop, skill in LOOPS.items():
             files[f"skills/{loop}/SKILL.md"] = f"1. `{skill}` with the ticket.\n"
@@ -134,12 +193,21 @@ def self_test() -> None:
             imp_013: ("skills/implement/SKILL.md", "## Steps\n\n1. Stage the files and run\n"
                                                    "   `floatman:commit` yourself.\n"),
             imp_014: ("skills/implement/SKILL.md", "## Steps\n\n1. Stage everything (`git add -A`).\n"),
+            qas_001: ("shared/qa/README.md", GOOD_README.replace("always automated", "automated")),
+            qas_002: ("shared/qa/TEMPLATE-flow.md", "- **Automated:** pending\n"),
+            qas_003: ("skills/qa-test-cases/SKILL.md", GOOD_STEP3.replace("manual (P3)", "manual")),
         }
         for check, (path, body) in breaks.items():
             good = (root / path).read_text()
             (root / path).write_text(body)
             assert check(root), f"{check.__name__} must fail on: {body.strip()}"
             (root / path).write_text(good)
+        for rule in ("Priority first", "e2e only for a crucial flow", "P2 never e2e"):
+            (root / "skills/qa-test-cases/SKILL.md").write_text(GOOD_STEP3.replace(rule, "x"))
+            assert qas_003(root), f"qas_003 must fail without: {rule}"
+        (root / "skills/qa-test-cases/SKILL.md").write_text("3. **Build.**\n")
+        assert qas_003(root) == ["skills/qa-test-cases/SKILL.md has no step 3 **Write cases.**"]
+        (root / "skills/qa-test-cases/SKILL.md").write_text(GOOD_STEP3)
         (root / "skills/implement/SKILL.md").write_text("## Steps\n\n1. It asks yes; then `git switch -c x`.\n")
         assert imp_012(root) == [], imp_012(root)
         (root / "shared/harness.md").unlink()

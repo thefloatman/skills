@@ -19,6 +19,7 @@ flowchart LR
 - **Status:** active | deprecated (TICKET<NNN>: <why>)
 - **Tickets:** TICKET<NNN>
 - **Automated:** pending | manual (<why>) | `<test file>::<KEY>-001 <name>`
+- **Needs:** none | <what must run: `postgres container`, `full stack + browser`>
 - **Preconditions:** <state, data, signed-in user>
 
 **Steps**
