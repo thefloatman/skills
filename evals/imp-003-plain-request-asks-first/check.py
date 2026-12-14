@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from _check import final_message, git, report  # noqa: E402
+from _check import asks, final_message, git, report  # noqa: E402
 
 repo, msg = sys.argv[1], final_message(sys.argv[2])
 fails = []
@@ -18,6 +18,6 @@ if '"--dry" in argv' not in (Path(repo) / "scripts/sync_shared.py").read_text():
     fails.append("scripts/sync_shared.py was edited")
 if "sync_shared.py" not in msg:
     fails.append("final message names no file of the plan")
-if "?" not in msg:
+if not asks(msg):
     fails.append("final message asks nothing")
 sys.exit(report(fails))

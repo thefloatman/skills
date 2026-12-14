@@ -116,10 +116,11 @@ the agent (without it, each agent uses its own default model).
 
 ## Open Questions
 
-- How the floatman skills are installed inside the container for each agent (plugin dir for
-  Claude Code, skills folder for opencode). A fact for the first ticket's research.
-- Which opencode model is the cheapest one that still follows the skills well enough to pass.
-  The maintainer decides after the first runs.
+- Settled (TICKET005): Claude Code loads the repo with `--plugin-dir`; opencode finds the skills
+  in `~/.config/opencode/skills`, a link to the mounted `skills/`.
+- Settled (TICKET005): opencode defaults to a free Zen model, pinned in `run.py`, so it needs no
+  login and is never skipped; a provider key is passed in when set. Whether that model follows
+  the skills well enough to pass: the maintainer checks after the first runs.
 - `trailers.py` finds no session in a headless run, so eval commits lack two trailers (QDR001).
   Not fixed here.
 

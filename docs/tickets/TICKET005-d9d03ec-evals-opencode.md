@@ -1,7 +1,7 @@
 ---
 id: d9d03ec
 title: TICKET005 - skills: run evals with opencode
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:skill-tests, skills]
 created: 2026-12-14
 ---
@@ -18,3 +18,6 @@ Technical notes:
 - Research how opencode loads the skills, and its non-interactive permission setting.
 
 ## Comments
+
+### 2026-12-14 claude
+Landed on main in the squash commit "skills: run evals with opencode". The final message is all the run's text and the IMP-003/IMP-010 checks accept a Yes/No offer (both decided by the user during the round). Real opencode runs on the free model: IMP-003 and IMP-010 pass with no Claude login and fail when the skills skip their question.

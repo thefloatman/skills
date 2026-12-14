@@ -36,12 +36,14 @@ claude plugin eval . --case 'imp-003*' --scaffold --allow-tools Bash Edit Write 
 ```
 
 IMP-003 and IMP-010 have moved to the eval runner (QDR002), which runs each case with a real agent
-in Docker and grades it with the case's `check.py`. It needs Docker (`colima start`) and
-`CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in your environment:
+in Docker and grades it with the case's `check.py`. It needs Docker (`colima start`). Claude Code needs
+`CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in your environment;
+opencode needs no login (its default model is free), and takes a provider key for `--model`:
 
 ```bash
 python3 evals/run.py                     # cases whose skills changed since main; all pass = exit 0
-python3 evals/run.py --all --model sonnet
+python3 evals/run.py --all --agent claude --model sonnet   # --model goes to every agent run
+python3 evals/run.py --all --agent opencode   # free model, no Claude login needed
 python3 evals/run.py --fake              # free, in pre-commit: fake agents vs each check.py
 python3 evals/run.py --self-test         # free, in pre-commit
 ```

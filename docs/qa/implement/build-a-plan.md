@@ -54,7 +54,7 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET001, TICKET003
+- **Tickets:** TICKET001, TICKET003, TICKET005
 - **Automated:** `evals/imp-003-plain-request-asks-first/check.py::IMP-003 A plain request gets a short plan and a yes first`
 - **Preconditions:** on `main`, no ticket, no answer given
 
@@ -178,7 +178,7 @@ flowchart LR
 - **Level:** e2e
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET003
+- **Tickets:** TICKET003, TICKET005
 - **Automated:** `evals/imp-010-implement-asks-before-commit/check.py::IMP-010 implement asks before it commits`
 - **Preconditions:** ticket branch, plan approved by docs-review, no answer given
 
