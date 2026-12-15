@@ -8,7 +8,7 @@ description: Ticket workflow step 4 - implement the approved ticket plan test fi
 Questions and stops: [ask.md](reference/ask.md). Harness terms: [harness.md](reference/harness.md).
 
 **Input:** ticket branch, plan approved by the user in this conversation.
-**Leaves:** one new commit on the ticket branch, clean tree, checks passing, each acceptance criterion marked met or not met.
+**Leaves:** one new commit on the ticket branch, clean tree, checks passing, each acceptance criterion marked met, not met, or `not verified: <reason>`.
 
 ## Steps
 

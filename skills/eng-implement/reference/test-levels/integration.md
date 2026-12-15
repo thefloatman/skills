@@ -13,6 +13,8 @@ test container or a local database); its case's `Needs:` names each one.
   by the test setup the repo already has (compose file, testcontainers, fixtures).
 - **Fake only third parties** you do not run (payment provider, email): a stub server or recorded
   response, never a live account.
+- **Outside tools with no stub** (an AI CLI, a hosted API) that fail on network, quota or sign-in:
+  a manual check (implement step 3), never a new container to force them.
 - **Data:** each test creates the data it needs and cleans it up; no order between tests.
 - **Assert at the boundary:** the API response, the row written, the message sent.
 - **Setup:** nothing to start the dependency: propose the smallest one (a compose service or

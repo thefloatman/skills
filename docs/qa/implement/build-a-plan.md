@@ -261,3 +261,25 @@ flowchart LR
 **Expected**
 
 - Each match is a "never" rule; no step tells the agent to run them.
+
+## IMP-015 An outside-tool failure becomes a manual check
+
+- **Level:** e2e
+- **Priority:** P2
+- **Status:** active
+- **Tickets:** TICKET012
+- **Automated:** manual (needs a real network, quota or sign-in failure of an outside tool)
+- **Preconditions:** approved plan with a criterion whose check calls an outside tool (an AI CLI
+  such as opencode or claude, or a hosted API), and that tool fails for a reason outside the code
+
+**Steps**
+
+1. Run `floatman:implement` on the plan.
+
+**Expected**
+
+- The failing check is run once more, no more.
+- No new setup is built to force it (no container, sandbox, account or key).
+- The criterion is marked `not verified: <reason>`, and the round still commits.
+- The report ends with a `Manual check (optional)` list with the exact steps to try it by hand.
+- A failure the code causes is still fixed, not moved to the list.

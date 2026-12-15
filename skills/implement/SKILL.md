@@ -17,8 +17,9 @@ folder): [harness.md](reference/harness.md).
 - run alone with a ticket ID: the plan approved for it, `<scratchpad>/plan/TICKET<NNN>.md`;
 - a plain request with no ticket.
 
-**Leaves:** one new commit on the work branch, clean tree, checks passing, each acceptance
-criterion marked met or not met with its evidence.
+**Leaves:** one new commit on the work branch, clean tree, checks passing (except outside-tool
+checks marked `not verified`, step 3), each acceptance
+criterion marked met, not met, or `not verified: <reason>` with its evidence.
 
 ## Steps
 
@@ -34,6 +35,11 @@ criterion marked met or not met with its evidence.
    Returns: files changed, evidence per criterion.
 3. **Gates.** Run the repo's format, lint/type check and test commands for the changed parts (see
    `AGENTS.md`, `Makefile`, `package.json`). Fix failures and run them again until all pass.
+   - A check fails for a reason outside the code (an outside tool or service such as an AI CLI or
+     hosted API: network, quota, rate limit, sign-in): run it once more. Still failing: build no
+     setup to force it (containers, sandboxes, accounts, keys), mark its criterion
+     `not verified: <reason>` and go on. Unsure whether the code is the cause: treat it as the
+     code. Checks that need nothing outside must still pass.
 4. **Wrong input** (missing file, wrong approach, scope change): stop. Say what is wrong and
    return that reason to the caller. Do not improvise around it.
 5. **Log.** The repo has a `.logs/` session-log convention (in the floatman folder,
@@ -50,4 +56,6 @@ criterion marked met or not met with its evidence.
 7. Do not push or touch the ticket.
 
 End with: commit hash, files changed, commands run with pass/fail, each acceptance criterion with
-its evidence (test name, command output or how it was checked).
+its evidence (test name, command output or how it was checked), and a `Manual check (optional)`
+list: each `not verified` criterion with the exact command or steps to try it by hand (none: leave
+the list out).

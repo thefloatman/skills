@@ -42,7 +42,8 @@ stop report per ask.md, then delete the marker.
 7. `eng-review` (reviewer subagents, fixes until clean, then your verdict).
    `changes requested`: back to step 5 with the feedback.
 8. `eng-ship`. User picks "Stop": end the loop here with a summary.
-9. Summary in two lines: ticket ID + title, commit hash on main. Then ask whether to start the next
+9. Summary in two lines: ticket ID + title, commit hash on main, plus implement's
+   `Manual check (optional)` list when it has one. Then ask whether to start the next
    ticket, per [ask.md](reference/ask.md). Choices: "Clear and continue", "Continue here",
    "Stop". Recommended: "Clear and continue" - each ticket should start with fresh context.
    - "Clear and continue": send an `:::action` block per ask.md: run `/clear`, then
