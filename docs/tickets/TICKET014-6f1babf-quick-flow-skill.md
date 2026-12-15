@@ -1,7 +1,7 @@
 ---
 id: 6f1babf
 title: TICKET014 - skills: /quick-flow, small features in a few steps
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:quick-flow, skills]
 created: 2026-12-15
 ---
@@ -42,3 +42,6 @@ Terms:
   no subagents. Avoid: lite flow, demo flow.
 
 ## Comments
+
+### 2026-12-15 claude
+Landed on main in the squash commit "skills: add /quick-flow for small features".

@@ -53,3 +53,4 @@ coverage: most tests need nothing, some need a local service, few need the full 
 | qa-skills | QAS | [write-cases](qa-skills/write-cases.md) |
 | install | INS | [native-install](install/native-install.md) |
 | hooks | HOOK | [terminal-notice](hooks/terminal-notice.md) |
+| quick-flow | QFL | [run-a-request](quick-flow/run-a-request.md) |

@@ -25,7 +25,7 @@ mid-tier one. Another harness: use its matching tier, or the default when it has
 - `floatman:<name>` and `/floatman:<name>`: the floatman skill `<name>` (plain `<name>` where the
   harness has no plugin namespace). Run it the way the harness runs skills; it cannot: read that
   skill's `SKILL.md` and follow it. Not installed: [Missing skills](#missing-skills).
-- `flow`, `idea`, `fix`, `setup-floatman-skills`, `upgrade-floatman-skills`, `loop-engineering`, `pm-init-project`, `pm-upgrade-project`, `loop-qa`, `loop-pm`, `loop-design`, `loop-docs`: run only
+- `flow`, `idea`, `fix`, `quick-flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `loop-engineering`, `pm-init-project`, `pm-upgrade-project`, `loop-qa`, `loop-pm`, `loop-design`, `loop-docs`: run only
   when the user asks for them.
 - "Claude", "as Claude": the agent running the skill, whatever its model.
 

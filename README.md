@@ -89,7 +89,7 @@ This README writes skills as `floatman <name>`. How you start one depends on the
 | OpenCode | `@pm-init-project`, or ask "run pm-init-project" |
 | Any other agent | Its skill command, or ask "run the floatman pm-init-project skill" |
 
-`flow`, `idea`, `fix`, `setup-floatman-skills`, `upgrade-floatman-skills`, `pm-init-project`,
+`flow`, `idea`, `fix`, `quick-flow`, `setup-floatman-skills`, `upgrade-floatman-skills`, `pm-init-project`,
 `pm-upgrade-project` and the five `loop-*` skills start only when you ask for them; the agent runs the other skills on
 its own when the workflow reaches them.
 
@@ -274,6 +274,7 @@ Start each one the way your agent runs skills ([Running a skill](#running-a-skil
 | Start | `flow [idea \| ticket-id \| filter \| files]` | Idea to finished work: loop-pm, then each ticket's loop, asking before the next |
 | Start | `idea [idea]` | Park an idea: grill it, write the spec, file one story ticket to revisit later. No design, code or split |
 | Start | `fix [problem]` | Small fix that keeps today's behaviour: reproduce, fix the root cause, run checks, then one review of the diff and summary before it lands on main |
+| Start | `quick-flow [request]` | One small change in a few visible steps, for demos and free models: a short plan you approve, build and checks, then the diff to approve before it lands on main. No ticket, no subagents |
 | Project management | `loop-pm [idea]` | Grill the idea, write the story spec, split it into tickets, recommend the first |
 | Project management | `pm-init-project [components]` | Set up a repo for the workflow: `AGENTS.md`, `docs/`, `design/`, `.logs/` (at the root, in `floatman/` or `.floatman/`), ticket platform |
 | Project management | `pm-upgrade-project` | Bring a repo already using floatman up to the latest flow: check its setup, confirm it with you, fix what you pick |
