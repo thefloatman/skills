@@ -36,6 +36,11 @@ A scripted stand-in for an agent that acts out a good or a bad run (asks and sto
 asking, commits twice), used on every commit to prove each `check.py` catches the bad runs.
 _Avoid_: mock agent, stub
 
+**Native install**:
+The install command a coding agent offers for itself: the Claude Code plugin, the Codex plugin, the
+OpenCode plugin. It installs and updates floatman as one unit.
+_Avoid_: plugin install, marketplace install
+
 **Needs**:
 The line on a test case naming what its automated test needs to run: `none`, `postgres container`,
 `full stack + browser`. It shows the test's cost when the case is approved.
