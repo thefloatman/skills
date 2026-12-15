@@ -51,3 +51,4 @@ coverage: most tests need nothing, some need a local service, few need the full 
 | implement | IMP | [build-a-plan](implement/build-a-plan.md) |
 | evals | EVL | [run-cases](evals/run-cases.md) |
 | qa-skills | QAS | [write-cases](qa-skills/write-cases.md) |
+| install | INS | [native-install](install/native-install.md) |

@@ -6,6 +6,7 @@ no agent run. Each check is named after its case ID and returns its problems.
     python3 scripts/check_skills.py              # check the repo, exit 1 on a problem
     python3 scripts/check_skills.py --self-test  # prove each check can fail, then check the repo
 """
+import json
 import re
 import subprocess
 import sys
@@ -152,6 +153,48 @@ def qas_007(root: Path) -> list[str]:
     return missing(row.group(0), rules, "the eng-review `tests` row")
 
 
+def ins_001(root: Path) -> list[str]:
+    market = json.loads((root / ".agents/plugins/marketplace.json").read_text())
+    entry = next((p for p in market.get("plugins", []) if p.get("name") == "floatman"), None)
+    if not entry:
+        return [".agents/plugins/marketplace.json has no floatman plugin"]
+    plugin = root / entry["source"]["path"]
+    manifest = json.loads((plugin / ".codex-plugin/plugin.json").read_text())
+    out = [f".codex-plugin/plugin.json names {k} (skills only)"
+           for k in ("hooks", "agents", "mcpServers", "apps") if k in manifest]
+    skills = plugin / manifest.get("skills", "")
+    out += [f"Codex plugin skills path has no {d.name}"
+            for d in sorted((root / "skills").iterdir())
+            if (d / "SKILL.md").exists() and not (skills / d.name / "SKILL.md").exists()]
+    return out
+
+
+def ins_002(root: Path) -> list[str]:
+    main = json.loads((root / "package.json").read_text()).get("main", "")
+    if not main:
+        return ["package.json has no main entry"]
+    if not re.search(r"new URL\(\"\./skills\"", (root / main).read_text()):
+        return [f"{main} does not add the package's skills/ folder"]
+    return []
+
+
+def ins_003(root: Path) -> list[str]:
+    want = json.loads((root / ".claude-plugin/plugin.json").read_text())["version"]
+    out = []
+    for path in (".codex-plugin/plugin.json", "package.json"):
+        have = json.loads((root / path).read_text()).get("version")
+        if have != want:
+            out.append(f"{path} has version {have}, .claude-plugin/plugin.json has {want}")
+    return out
+
+
+def ins_004(root: Path) -> list[str]:
+    text = (root / "skills/upgrade-floatman-skills/SKILL.md").read_text()
+    return missing(text, {k: re.escape(k) for k in ("Codex plugin", "OpenCode plugin",
+                   "codex plugin marketplace upgrade", "opencode plugin update")},
+                   "skills/upgrade-floatman-skills/SKILL.md")
+
+
 CHECKS = {
     "IMP-004 implement names no domain": imp_004,
     "IMP-005 each loop commits through its domain implement skill": imp_005,
@@ -165,6 +208,10 @@ CHECKS = {
     "QAS-003 qa-test-cases writes cases by priority, level and Needs": qas_003,
     "QAS-006 qa-test-build stops when a test needs more than its case's Needs": qas_006,
     "QAS-007 the tests reviewer flags tests that break the cost rules": qas_007,
+    "INS-001 the Codex marketplace leads to every skill": ins_001,
+    "INS-002 the OpenCode plugin adds the skills folder": ins_002,
+    "INS-003 plugin versions match": ins_003,
+    "INS-004 upgrade-floatman-skills updates Codex and OpenCode installs": ins_004,
 }
 
 
@@ -204,6 +251,14 @@ GOOD_TESTS_ROW = ("| B | `tests` | `haiku` | Test cost, from the `docs/qa/` flow
                   "`Needs:` (one written before the rule may have none). |\n")
 
 
+GOOD_MARKET = ('{"name": "floatman", "plugins": [{"name": "floatman", '
+               '"source": {"source": "local", "path": "./"}}]}')
+GOOD_CODEX = '{"name": "floatman", "version": "1.0.0", "skills": "./skills/"}'
+GOOD_UPGRADE = ("1. **Find the install.** Codex plugin: ... OpenCode plugin: ...\n"
+                "2. Codex plugin: `codex plugin marketplace upgrade floatman`. "
+                "OpenCode plugin: `opencode plugin update floatman`.\n")
+
+
 def self_test() -> None:
     """Each check passes on a minimal good tree and fails when its rule is broken."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -220,6 +275,12 @@ def self_test() -> None:
             "skills/qa-test-cases/SKILL.md": GOOD_STEP3,
             "skills/qa-test-build/SKILL.md": GOOD_BUILD,
             "skills/eng-review/reference/criteria.md": GOOD_TESTS_ROW,
+            ".claude-plugin/plugin.json": '{"version": "1.0.0"}',
+            ".agents/plugins/marketplace.json": GOOD_MARKET,
+            ".codex-plugin/plugin.json": GOOD_CODEX,
+            "package.json": '{"version": "1.0.0", "main": "opencode.ts"}',
+            "opencode.ts": 'const root = fileURLToPath(new URL("./skills", import.meta.url))\n',
+            "skills/upgrade-floatman-skills/SKILL.md": GOOD_UPGRADE,
         }
         for loop, skill in LOOPS.items():
             files[f"skills/{loop}/SKILL.md"] = f"1. `{skill}` with the ticket.\n"
@@ -242,7 +303,27 @@ def self_test() -> None:
             qas_006: ("skills/qa-test-build/SKILL.md", GOOD_BUILD.replace("Leave manual", "Skip")),
             qas_007: ("skills/eng-review/reference/criteria.md",
                       GOOD_TESTS_ROW.replace("**Crucial flow**'s main path", "any flow")),
+            ins_001: (".codex-plugin/plugin.json", GOOD_CODEX.replace("./skills/", "./skill/")),
+            ins_002: ("opencode.ts", "export default {}\n"),
+            ins_003: ("package.json", '{"version": "0.9.0", "main": "opencode.ts"}'),
+            ins_004: ("skills/upgrade-floatman-skills/SKILL.md",
+                      GOOD_UPGRADE.replace("opencode plugin update", "git pull")),
         }
+        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX[:-1] + ', "hooks": "./hooks/hooks.json"}')
+        assert ins_001(root), "ins_001 must fail when the Codex manifest names hooks"
+        for word in ("Codex plugin", "OpenCode plugin", "codex plugin marketplace upgrade",
+                     "opencode plugin update"):
+            (root / "skills/upgrade-floatman-skills/SKILL.md").write_text(GOOD_UPGRADE.replace(word, "x"))
+            assert ins_004(root), f"ins_004 must fail without: {word}"
+        (root / "skills/upgrade-floatman-skills/SKILL.md").write_text(GOOD_UPGRADE)
+        (root / "package.json").write_text('{"version": "1.0.0"}')
+        assert ins_002(root) == ["package.json has no main entry"], ins_002(root)
+        (root / "package.json").write_text('{"version": "1.0.0", "main": "opencode.ts"}')
+        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX)
+        (root / ".codex-plugin/plugin.json").write_text('{"version": "2.0.0", "skills": "./skills/"}')
+        assert ins_003(root) == [".codex-plugin/plugin.json has version 2.0.0, "
+                                 ".claude-plugin/plugin.json has 1.0.0"], ins_003(root)
+        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX)
         for check, (path, body) in breaks.items():
             good = (root / path).read_text()
             (root / path).write_text(body)

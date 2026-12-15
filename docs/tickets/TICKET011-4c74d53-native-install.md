@@ -1,7 +1,7 @@
 ---
 id: 4c74d53
 title: TICKET011 - skills: native install for Codex and OpenCode
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:native-install, skills]
 created: 2026-12-15
 ---
@@ -33,7 +33,7 @@ Technical notes:
   root `plugin.json` or `.codex-plugin/plugin.json`; can an OpenCode plugin register `skills/`
   (the spike).
 - INVEST: not Small (Codex plugin, OpenCode spike and plugin, version check, README, setup and
-  upgrade skills). Split with pm-ticket-split when picked up.
+  upgrade skills). The user chose to build it as one ticket, in one go.
 
 Terms:
 - **Native install**: the install command a coding agent offers for itself (Claude Code plugin,
@@ -41,3 +41,9 @@ Terms:
   docs/GLOSSARY.md.)
 
 ## Comments
+
+### 2026-12-15 claude
+Picked. Built as one ticket instead of split (user's choice); the OpenCode spike is the build's first step.
+
+### 2026-12-15 claude
+Landed on main (squash of bb4d524, a4850e7).

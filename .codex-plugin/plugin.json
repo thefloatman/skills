@@ -1,0 +1,7 @@
+{
+  "name": "floatman",
+  "version": "0.18.0",
+  "description": "Personal skills by thefloatman.",
+  "author": { "name": "thefloatman" },
+  "skills": "./skills/"
+}

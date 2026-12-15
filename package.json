@@ -1,0 +1,9 @@
+{
+  "name": "floatman",
+  "version": "0.18.0",
+  "description": "Personal skills by thefloatman.",
+  "private": true,
+  "type": "module",
+  "main": "opencode.ts",
+  "exports": { ".": "./opencode.ts" }
+}

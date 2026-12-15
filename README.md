@@ -2,14 +2,19 @@
 
 Agent skills for taking a ticket from idea to shipped commit: research, plan, implement, review
 and ship, with you approving each step. They are plain `SKILL.md` files, so they run in any coding
-agent that reads skills: Claude Code, OpenCode, Codex, Pi, Cursor and others. Claude Code also gets
-them as a plugin.
+agent that reads skills: Claude Code, OpenCode, Codex, Pi, Cursor and others. Claude Code, Codex
+and OpenCode also get them as a plugin, a **Native install**.
 
 ## Installation (30-second setup)
 
 Pick one install method per agent. Installing twice gives you every skill twice.
 
 ### 1. Get the skills
+
+#### Native install
+
+One command in the agent's own plugin system; updates like any other plugin. Only the skills come
+along: the `eng-reviewer` subagent and the terminal notice hook are Claude Code only.
 
 **Claude Code** (plugin; update it from the `/plugin` menu):
 
@@ -21,8 +26,22 @@ claude plugin install floatman@floatman
 Or inside a session: `/plugin marketplace add thefloatman/floatman-skills`, then
 `/plugin install floatman@floatman`. Skills are invoked as `/floatman:<name>`.
 
-**OpenCode** (point it at a clone; update with `git pull`). Clone the repo, then add its `skills/`
-folder to `~/.config/opencode/opencode.json`:
+**Codex** (plugin; update with `codex plugin marketplace upgrade floatman`):
+
+```
+codex plugin marketplace add thefloatman/floatman-skills
+```
+
+Then enable `floatman` in `/plugins`. Skills are invoked as `$<name>`.
+
+**OpenCode** (plugin; updates itself, or run `opencode plugin update floatman`):
+
+```
+opencode plugin add github:thefloatman/floatman-skills
+```
+
+Or, without the plugin, clone the repo and add its `skills/` folder to
+`~/.config/opencode/opencode.json` (update with `git pull`):
 
 ```
 git clone https://github.com/thefloatman/floatman-skills ~/floatman-skills
@@ -31,6 +50,8 @@ git clone https://github.com/thefloatman/floatman-skills ~/floatman-skills
 ```jsonc
 { "skills": ["~/floatman-skills/skills"] }
 ```
+
+#### Copied files
 
 **Any agent** (OpenCode, Codex, Pi, Cursor, ...; copies editable files, updated by hand):
 
@@ -63,6 +84,7 @@ This README writes skills as `floatman <name>`. How you start one depends on the
 | Agent | Run `pm-init-project` |
 |---|---|
 | Claude Code (plugin) | `/floatman:pm-init-project` |
+| Codex (plugin) | `$pm-init-project` |
 | OpenCode | `@pm-init-project`, or ask "run pm-init-project" |
 | Any other agent | Its skill command, or ask "run the floatman pm-init-project skill" |
 

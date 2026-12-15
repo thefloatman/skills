@@ -141,5 +141,6 @@ into another skill's folder.
 
 - Commit titles: `<skill or area>: <what changed>`, at most 50 characters, e.g.
   `design-review: export frames with plain commands`.
-- Plugin version is `version` in `.claude-plugin/plugin.json`. Bump it in its own commit, e.g.
-  `Bump plugin version to 0.6.1`.
+- Plugin version is `version` in `.claude-plugin/plugin.json`, repeated in
+  `.codex-plugin/plugin.json` and `package.json` (`check_skills.py` INS-003 fails when they differ).
+  Bump all three in its own commit, e.g. `Bump plugin version to 0.6.1`.
