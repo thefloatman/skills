@@ -36,6 +36,16 @@ A scripted stand-in for an agent that acts out a good or a bad run (asks and sto
 asking, commits twice), used on every commit to prove each `check.py` catches the bad runs.
 _Avoid_: mock agent, stub
 
+**Hook adapter**:
+The small per-agent piece (a hooks file entry or plugin code) that turns one agent's "waiting for
+you" event into a call to the **Hook core**. A new agent needs only a new adapter (ADR003).
+_Avoid_: hook wrapper, platform hook
+
+**Hook core**:
+`hooks/terminal_notice.py`: given a folder and a message, it finds the flow's Inbox thread from the
+marker file and posts the **Terminal notice**. It knows no agent.
+_Avoid_: notice script, hook runner
+
 **Native install**:
 The install command a coding agent offers for itself: the Claude Code plugin, the Codex plugin, the
 OpenCode plugin. It installs and updates floatman as one unit.
@@ -45,3 +55,8 @@ _Avoid_: plugin install, marketplace install
 The line on a test case naming what its automated test needs to run: `none`, `postgres container`,
 `full stack + browser`. It shows the test's cost when the case is approved.
 _Avoid_: dependencies field, cost
+
+**Terminal notice**:
+The Inbox message saying the agent waits in the terminal for something the Inbox cannot answer,
+such as a permission prompt. Posted only while flow or a loop runs.
+_Avoid_: permission notification, terminal alert
