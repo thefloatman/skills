@@ -112,9 +112,11 @@ into another skill's folder.
   creates `design/` and sets up the tool the user picks. `design-ticket` designs a ticket's screens.
   `design-review` exports them and sends them to
   `docs-review`.
-- **Plugin hook:** `hooks/hooks.json` runs `hooks/terminal_notice.py` on permission prompts. It
-  posts an Inbox action item only while flow or loop-engineering has written its thread name to
-  `<git-dir>/floatman-inbox-thread`.
+- **Plugin hooks (ADR003):** `hooks/terminal_notice.py` is the hook core; each agent has a hook
+  adapter: `hooks/hooks.json` (Claude Code, `Notification`), `hooks/codex-hooks.json` (Codex,
+  `PermissionRequest`, named in `.codex-plugin/plugin.json`) and `opencode.ts` (`permission.asked`).
+  It posts an Inbox action item only while flow or a loop has written its thread name to
+  `<git-dir>/floatman-inbox-thread`. A new agent: one new adapter, no skill change.
 - **`pm-init-project`** prepares a *target* repo from `templates/`: `AGENTS.md`, `docs/`, `design/`,
   `.logs/` and the ticket platform. It never moves code. The user picks the floatman folder (repo
   root, `floatman/` or `.floatman/`); `AGENTS.md` records it as `Floatman folder:`, and skills

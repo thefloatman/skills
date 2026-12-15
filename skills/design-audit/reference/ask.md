@@ -19,8 +19,8 @@ report a stop and what to do on No.
   "Continue here" keeps it.
 - The loop writes that name to `<git-dir>/floatman-inbox-thread` (`git rev-parse --absolute-git-dir`)
   before its first message, and deletes the file when it stops or ends. While the file exists,
-  every message of every skill goes to that thread, and the plugin's permission-prompt hook posts
-  there too.
+  every message of every skill goes to that thread, and the agent's terminal notice hook (Claude
+  Code, Codex, OpenCode) posts there too when a prompt waits in the terminal.
 - No such file: ticket work uses `TICKET<NNN> - <title>`; other work is named after the action,
   e.g. `Commit`.
 - Later messages `reply_to` the thread's latest message.

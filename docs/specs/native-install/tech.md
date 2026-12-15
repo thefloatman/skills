@@ -41,6 +41,8 @@ Answers to the product spec's open questions:
    the portable root `plugin.json`. The portable layout auto-discovers parts from the root, which
    could pick up the Claude-only `hooks/hooks.json` and `agents/`; the explicit field names skills
    only. It also keeps the root free of a second `plugin.json` next to `.claude-plugin/`.
+   Since TICKET013 (ADR003) the manifest also names its own `hooks/codex-hooks.json`; it still
+   never uses Claude's `hooks/hooks.json`.
 3. **OpenCode:** a root `package.json` (`name`, `version`, `type: module`, `main: opencode.ts`) and
    `opencode.ts`, a plugin whose `config` hook adds the absolute path of the package's `skills/`
    to the config's skill paths (`@opencode-ai/plugin` `Hooks.config`; SDK config

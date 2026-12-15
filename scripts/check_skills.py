@@ -7,6 +7,7 @@ no agent run. Each check is named after its case ID and returns its problems.
     python3 scripts/check_skills.py --self-test  # prove each check can fail, then check the repo
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -160,8 +161,10 @@ def ins_001(root: Path) -> list[str]:
         return [".agents/plugins/marketplace.json has no floatman plugin"]
     plugin = root / entry["source"]["path"]
     manifest = json.loads((plugin / ".codex-plugin/plugin.json").read_text())
-    out = [f".codex-plugin/plugin.json names {k} (skills only)"
-           for k in ("hooks", "agents", "mcpServers", "apps") if k in manifest]
+    out = [f".codex-plugin/plugin.json names {k} (skills and hooks only)"
+           for k in ("agents", "mcpServers", "apps") if k in manifest]
+    if os.path.normpath(str(manifest.get("hooks", "."))) == "hooks/hooks.json":
+        out.append(".codex-plugin/plugin.json shares Claude Code's hooks/hooks.json")
     skills = plugin / manifest.get("skills", "")
     out += [f"Codex plugin skills path has no {d.name}"
             for d in sorted((root / "skills").iterdir())
@@ -195,6 +198,21 @@ def ins_004(root: Path) -> list[str]:
                    "skills/upgrade-floatman-skills/SKILL.md")
 
 
+def hook_005(root: Path) -> list[str]:
+    """Codex names its own hooks file with PermissionRequest; Claude's file has none (ADR003)."""
+    path = json.loads((root / ".codex-plugin/plugin.json").read_text()).get("hooks", "")
+    if not isinstance(path, str) or not path or os.path.normpath(path) == "hooks/hooks.json":
+        return [".codex-plugin/plugin.json names no hooks file of its own"]
+    if not (root / path).is_file():
+        return [f"{path} missing"]
+    out = []
+    if "PermissionRequest" not in json.loads((root / path).read_text()).get("hooks", {}):
+        out.append(f"{path} registers no PermissionRequest")
+    if "PermissionRequest" in json.loads((root / "hooks/hooks.json").read_text()).get("hooks", {}):
+        out.append("hooks/hooks.json registers PermissionRequest (Claude Code would post twice)")
+    return out
+
+
 CHECKS = {
     "IMP-004 implement names no domain": imp_004,
     "IMP-005 each loop commits through its domain implement skill": imp_005,
@@ -212,6 +230,7 @@ CHECKS = {
     "INS-002 the OpenCode plugin adds the skills folder": ins_002,
     "INS-003 plugin versions match": ins_003,
     "INS-004 upgrade-floatman-skills updates Codex and OpenCode installs": ins_004,
+    "HOOK-005 each agent registers its own hooks file": hook_005,
 }
 
 
@@ -253,7 +272,10 @@ GOOD_TESTS_ROW = ("| B | `tests` | `haiku` | Test cost, from the `docs/qa/` flow
 
 GOOD_MARKET = ('{"name": "floatman", "plugins": [{"name": "floatman", '
                '"source": {"source": "local", "path": "./"}}]}')
-GOOD_CODEX = '{"name": "floatman", "version": "1.0.0", "skills": "./skills/"}'
+GOOD_CODEX = ('{"name": "floatman", "version": "1.0.0", "skills": "./skills/", '
+              '"hooks": "./hooks/codex-hooks.json"}')
+GOOD_CODEX_HOOKS = '{"hooks": {"PermissionRequest": [{"hooks": [{"type": "command"}]}]}}'
+GOOD_CLAUDE_HOOKS = '{"hooks": {"Notification": [{"hooks": [{"type": "command"}]}]}}'
 GOOD_UPGRADE = ("1. **Find the install.** Codex plugin: ... OpenCode plugin: ...\n"
                 "2. Codex plugin: `codex plugin marketplace upgrade floatman`. "
                 "OpenCode plugin: `opencode plugin update floatman`.\n")
@@ -278,6 +300,8 @@ def self_test() -> None:
             ".claude-plugin/plugin.json": '{"version": "1.0.0"}',
             ".agents/plugins/marketplace.json": GOOD_MARKET,
             ".codex-plugin/plugin.json": GOOD_CODEX,
+            "hooks/codex-hooks.json": GOOD_CODEX_HOOKS,
+            "hooks/hooks.json": GOOD_CLAUDE_HOOKS,
             "package.json": '{"version": "1.0.0", "main": "opencode.ts"}',
             "opencode.ts": 'const root = fileURLToPath(new URL("./skills", import.meta.url))\n',
             "skills/upgrade-floatman-skills/SKILL.md": GOOD_UPGRADE,
@@ -308,9 +332,19 @@ def self_test() -> None:
             ins_003: ("package.json", '{"version": "0.9.0", "main": "opencode.ts"}'),
             ins_004: ("skills/upgrade-floatman-skills/SKILL.md",
                       GOOD_UPGRADE.replace("opencode plugin update", "git pull")),
+            hook_005: ("hooks/hooks.json", GOOD_CLAUDE_HOOKS.replace("Notification", "PermissionRequest")),
         }
-        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX[:-1] + ', "hooks": "./hooks/hooks.json"}')
-        assert ins_001(root), "ins_001 must fail when the Codex manifest names hooks"
+        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX[:-1] + ', "agents": "./agents/"}')
+        assert ins_001(root), "ins_001 must fail when the Codex manifest names agents"
+        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX.replace("codex-hooks", "hooks"))
+        assert ins_001(root), "ins_001 must fail when Codex shares Claude's hooks/hooks.json"
+        assert hook_005(root), "hook_005 must fail when Codex shares Claude's hooks/hooks.json"
+        (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX)
+        (root / "hooks/codex-hooks.json").write_text(GOOD_CLAUDE_HOOKS)
+        assert hook_005(root), "hook_005 must fail when the Codex hooks file has no PermissionRequest"
+        (root / "hooks/codex-hooks.json").unlink()
+        assert hook_005(root), "hook_005 must fail when the Codex hooks file is missing"
+        (root / "hooks/codex-hooks.json").write_text(GOOD_CODEX_HOOKS)
         for word in ("Codex plugin", "OpenCode plugin", "codex plugin marketplace upgrade",
                      "opencode plugin update"):
             (root / "skills/upgrade-floatman-skills/SKILL.md").write_text(GOOD_UPGRADE.replace(word, "x"))

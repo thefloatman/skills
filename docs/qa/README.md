@@ -52,3 +52,4 @@ coverage: most tests need nothing, some need a local service, few need the full 
 | evals | EVL | [run-cases](evals/run-cases.md) |
 | qa-skills | QAS | [write-cases](qa-skills/write-cases.md) |
 | install | INS | [native-install](install/native-install.md) |
+| hooks | HOOK | [terminal-notice](hooks/terminal-notice.md) |

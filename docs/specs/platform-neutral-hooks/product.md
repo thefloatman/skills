@@ -69,7 +69,9 @@ flowchart LR
    prompt still shows.
 6. No agent posts twice for one prompt.
 7. A Codex install whose CLI ignores plugin hooks gets the hook from `setup-floatman-skills`.
-8. No file under `skills/` changes for this story.
+   Not needed: the Codex CLI runs plugin hooks (TICKET013).
+8. No skill's steps change for a new agent: only install tooling (`setup-floatman-skills`,
+   `upgrade-floatman-skills`) and wording in shared docs may change.
 
 ## Acceptance Criteria
 
@@ -81,14 +83,14 @@ flowchart LR
   appears, as before.
 - Given no marker file, when any agent asks for approval, then nothing is posted.
 - Given Plannotator is not installed, when any adapter fires, then the prompt shows normally.
-- Given a Codex CLI that ignores plugin hooks, when the user runs `setup-floatman-skills`, then
+- (Not needed, TICKET013: the Codex CLI runs plugin hooks.) Given a Codex CLI that ignores plugin hooks, when the user runs `setup-floatman-skills`, then
   `~/.codex/hooks.json` holds the floatman hook and the next approval posts a notice.
 
 ## Open Questions
 
-- Does the Codex CLI run plugin hooks, or only the desktop app? (Owner: engineering, Codex ticket;
-  decides whether the fallback ships.)
-- Which OpenCode binary loads 2.x plugins, to test against? (Owner: engineering, OpenCode ticket.)
+- Answered (TICKET013): the Codex CLI runs plugin hooks (shared loader in codex-rs
+  `core-plugins/src/loader.rs`; trust once in `/hooks`), so no fallback ships.
+- Answered (TICKET013): OpenCode 2.4.5 is tested by hand (HOOK-006); `opencode.ts` serves 1.x and 2.x.
 
 ## Terms
 

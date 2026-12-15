@@ -14,7 +14,8 @@ Pick one install method per agent. Installing twice gives you every skill twice.
 #### Native install
 
 One command in the agent's own plugin system; updates like any other plugin. Only the skills come
-along: the `eng-reviewer` subagent and the terminal notice hook are Claude Code only.
+along, plus the terminal notice hook (Codex: trust it once in `/hooks`, again after an update
+changes it). Only the `eng-reviewer` subagent is Claude Code only.
 
 **Claude Code** (plugin; update it from the `/plugin` menu):
 

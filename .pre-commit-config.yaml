@@ -57,4 +57,4 @@ repos:
         entry: python3 scripts/check_skills.py --self-test
         language: system
         pass_filenames: false
-        files: ^(skills|shared|scripts|\.claude-plugin|\.codex-plugin|\.agents)/|^(README|CLAUDE)\.md$|^(package\.json|opencode\.ts)$
+        files: ^(skills|shared|scripts|hooks|\.claude-plugin|\.codex-plugin|\.agents)/|^(README|CLAUDE)\.md$|^(package\.json|opencode\.ts)$

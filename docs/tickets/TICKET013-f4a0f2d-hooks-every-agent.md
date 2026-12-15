@@ -1,7 +1,7 @@
 ---
 id: f4a0f2d
 title: TICKET013 - skills: terminal notice on every agent
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:platform-neutral-hooks, skills]
 created: 2026-12-15
 ---
@@ -23,3 +23,11 @@ Technical notes:
 - Docs: reword spec requirement 8 to "No skill's steps change for a new agent: only install tooling (`setup-floatman-skills`, `upgrade-floatman-skills`) and wording in shared docs may change" (approved in the split); `shared/ask.md` names the hook without Claude-only wording; README says the notice works on Claude Code, Codex (one-time `/hooks` trust) and OpenCode.
 
 ## Comments
+
+### 2026-12-15 claude
+Codex CLI answer: yes, the CLI runs plugin hooks. The loader is shared core
+(`codex-rs/core-plugins/src/loader.rs:1194-1260`), and the hooks docs say "In the CLI, open /hooks"
+to trust them. The `~/.codex/hooks.json` fallback is not built.
+
+### 2026-12-15 claude
+Landed on main in the squash commit "hooks: terminal notice on Codex and OpenCode".

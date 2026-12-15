@@ -22,7 +22,7 @@ flowchart LR
 - **Level:** unit
 - **Priority:** P1
 - **Status:** active
-- **Tickets:** TICKET011
+- **Tickets:** TICKET011, TICKET013
 - **Automated:** `scripts/check_skills.py::INS-001 the Codex marketplace leads to every skill`
 - **Needs:** none
 - **Preconditions:** the repo checkout
@@ -35,7 +35,8 @@ flowchart LR
 **Expected**
 
 - The path exists and holds every folder of `skills/` that has a `SKILL.md`.
-- The manifest names no hooks, agents or MCP servers.
+- The manifest names no agents or MCP servers; its `hooks` path, if any, is not `hooks/hooks.json`
+  (Claude Code's file, TICKET013).
 
 ## INS-002 The OpenCode plugin adds the skills folder
 
