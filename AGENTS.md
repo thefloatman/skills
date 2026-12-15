@@ -3,7 +3,7 @@
 ## Repo Layout
 
 Floatman folder: .
-Floatman version: 0.18.0
+Floatman version: 0.19.0
 
 ```
 AGENTS.md                    this file: workflow rules
