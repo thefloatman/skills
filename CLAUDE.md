@@ -86,7 +86,7 @@ into another skill's folder.
   `docs/qa/<feature>/<flow>.md`, stable case IDs `<KEY>-<NNN>`, `Automated:` pointing at the test.
   `qa-test-cases` writes cases (also from `pm-ticket-plan`), `qa-test-build` and `eng-implement`
   automate them with the level guides in `qa-test-build/reference/`, `eng-review` reviewer B checks
-  the link, `pm-upgrade-project` checks the index.
+  the link and the test cost, `pm-upgrade-project` checks the index.
 - **Shared references** that many skills link to:
   - `shared/tickets/tickets.md` defines the ticket operations, written in **bold** in the
     skills (**show**, **list-open**, **comment**). The platform adapters are `markdown.md`,

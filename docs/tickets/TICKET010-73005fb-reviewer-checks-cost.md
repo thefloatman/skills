@@ -1,7 +1,7 @@
 ---
 id: 73005fb
 title: TICKET010 - skills: tests reviewer checks test cost
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:qa-test-cost, skills]
 created: 2026-12-14
 ---
@@ -17,3 +17,6 @@ Technical notes:
 - Depends on: TICKET008 (9adf644).
 
 ## Comments
+
+### 2026-12-15 claude
+Landed on main in the squash commit "skills: tests reviewer checks test cost".

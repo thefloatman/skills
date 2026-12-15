@@ -137,6 +137,21 @@ def qas_006(root: Path) -> list[str]:
     return missing(step.group(0), rules, "skills/qa-test-build/SKILL.md step 4")
 
 
+def qas_007(root: Path) -> list[str]:
+    text = (root / "skills/eng-review/reference/criteria.md").read_text()
+    row = re.search(r"(?m)^\|\s*B\s*\|\s*`tests`.*$", text)
+    if not row:
+        return ["skills/eng-review/reference/criteria.md has no `tests` row"]
+    rules = {"read the case's flow file": r"`docs/qa/` flow file of each case",
+             "a test above its case's level": r"(?i)above its case's level",
+             "a test that starts more than `Needs:`": r"(?i)starts more than its case's `Needs:`",
+             "e2e only on a crucial flow": r"(?i)e2e only on a \*\*Crucial flow\*\*",
+             "at most one e2e per flow": r"(?i)at most one per flow",
+             "each new automated case has `Needs:`": r"(?i)new automated case has `Needs:`",
+             "old cases may have no `Needs:`": r"(?i)written before the rule"}
+    return missing(row.group(0), rules, "the eng-review `tests` row")
+
+
 CHECKS = {
     "IMP-004 implement names no domain": imp_004,
     "IMP-005 each loop commits through its domain implement skill": imp_005,
@@ -149,6 +164,7 @@ CHECKS = {
     "QAS-002 the flow template has a Needs line": qas_002,
     "QAS-003 qa-test-cases writes cases by priority, level and Needs": qas_003,
     "QAS-006 qa-test-build stops when a test needs more than its case's Needs": qas_006,
+    "QAS-007 the tests reviewer flags tests that break the cost rules": qas_007,
 }
 
 
@@ -181,6 +197,12 @@ GOOD_BUILD = """4. **Build.**
 5. **Gates.**
 """
 
+GOOD_TESTS_ROW = ("| B | `tests` | `haiku` | Test cost, from the `docs/qa/` flow file of each case: "
+                  "none above its case's level; none starts more than its case's `Needs:` says; "
+                  "e2e only on a **Crucial flow**'s main path, at most one per flow; each new "
+                  "automated case has "
+                  "`Needs:` (one written before the rule may have none). |\n")
+
 
 def self_test() -> None:
     """Each check passes on a minimal good tree and fails when its rule is broken."""
@@ -197,6 +219,7 @@ def self_test() -> None:
             "shared/qa/TEMPLATE-flow.md": "- **Automated:** pending\n- **Needs:** none\n",
             "skills/qa-test-cases/SKILL.md": GOOD_STEP3,
             "skills/qa-test-build/SKILL.md": GOOD_BUILD,
+            "skills/eng-review/reference/criteria.md": GOOD_TESTS_ROW,
         }
         for loop, skill in LOOPS.items():
             files[f"skills/{loop}/SKILL.md"] = f"1. `{skill}` with the ticket.\n"
@@ -217,6 +240,8 @@ def self_test() -> None:
             qas_002: ("shared/qa/TEMPLATE-flow.md", "- **Automated:** pending\n"),
             qas_003: ("skills/qa-test-cases/SKILL.md", GOOD_STEP3.replace("manual (P3)", "manual")),
             qas_006: ("skills/qa-test-build/SKILL.md", GOOD_BUILD.replace("Leave manual", "Skip")),
+            qas_007: ("skills/eng-review/reference/criteria.md",
+                      GOOD_TESTS_ROW.replace("**Crucial flow**'s main path", "any flow")),
         }
         for check, (path, body) in breaks.items():
             good = (root / path).read_text()

@@ -129,3 +129,24 @@ flowchart LR
 - A test that needs more than its case's `Needs:` (a service, a browser) stops that case before the test is written.
 - It asks per ask.md with three choices: move it down a level (saying what that takes), keep it and update `Needs:`, or leave it `manual`.
 - A case with no `Needs:` line (written before the rule) is built as before.
+
+## QAS-007 The tests reviewer flags tests that break the cost rules
+
+- **Level:** unit
+- **Priority:** P2
+- **Status:** active
+- **Tickets:** TICKET010
+- **Automated:** `scripts/check_skills.py::QAS-007 the tests reviewer flags tests that break the cost rules`
+- **Needs:** none
+- **Preconditions:** none
+
+**Steps**
+
+1. Read the `tests` row of `skills/eng-review/reference/criteria.md`.
+
+**Expected**
+
+- It tells the reviewer to read the `docs/qa/` flow file of each case the round's tests cover.
+- It flags a test above its case's level, and a test that starts more than its case's `Needs:` says (a service, a container, a browser).
+- It flags an e2e test outside a **Crucial flow**, and a new automated case without `Needs:`.
+- A case with no `Needs:` line written before the rule is not flagged.
