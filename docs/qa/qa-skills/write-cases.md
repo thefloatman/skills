@@ -109,3 +109,23 @@ flowchart LR
 **Expected**
 
 - It lists `docs/qa/README.md` and `docs/qa/TEMPLATE-flow.md` as drifted from the plugin's copy and offers the new ones.
+
+## QAS-006 qa-test-build stops when a test needs more than its case's Needs
+
+- **Level:** unit
+- **Priority:** P2
+- **Status:** active
+- **Tickets:** TICKET009
+- **Automated:** `scripts/check_skills.py::QAS-006 qa-test-build stops when a test needs more than its case's Needs`
+- **Needs:** none
+- **Preconditions:** none
+
+**Steps**
+
+1. Read `skills/qa-test-build/SKILL.md` step 4.
+
+**Expected**
+
+- A test that needs more than its case's `Needs:` (a service, a browser) stops that case before the test is written.
+- It asks per ask.md with three choices: move it down a level (saying what that takes), keep it and update `Needs:`, or leave it `manual`.
+- A case with no `Needs:` line (written before the rule) is built as before.

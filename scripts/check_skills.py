@@ -125,6 +125,18 @@ def qas_003(root: Path) -> list[str]:
     return missing(step.group(0), rules, "skills/qa-test-cases/SKILL.md step 3")
 
 
+def qas_006(root: Path) -> list[str]:
+    text = (root / "skills/qa-test-build/SKILL.md").read_text()
+    step = re.search(r"(?ms)^4\. \*\*Build\.\*\*.*?(?=^\d+\. )", text)
+    if not step:
+        return ["skills/qa-test-build/SKILL.md has no step 4 **Build.**"]
+    rules = {"it compares the test with `Needs:`": r"(?i)more than[^.]*`Needs:`",
+             "it stops and asks": r"(?i)stop[^.]*(\.[^.]*)?\bask",  # the ask may be the next sentence
+             "the three choices": r"Move down a level[^.]*Keep and update `?Needs:?`?[^.]*Leave manual",
+             "old cases build as before": r"(?i)no `Needs:` line[^.]*as before"}
+    return missing(step.group(0), rules, "skills/qa-test-build/SKILL.md step 4")
+
+
 CHECKS = {
     "IMP-004 implement names no domain": imp_004,
     "IMP-005 each loop commits through its domain implement skill": imp_005,
@@ -136,6 +148,7 @@ CHECKS = {
     "QAS-001 the QA README states the test pyramid and priority rules": qas_001,
     "QAS-002 the flow template has a Needs line": qas_002,
     "QAS-003 qa-test-cases writes cases by priority, level and Needs": qas_003,
+    "QAS-006 qa-test-build stops when a test needs more than its case's Needs": qas_006,
 }
 
 
@@ -162,6 +175,12 @@ GOOD_STEP3 = """3. **Write cases.**
 4. **Approve.**
 """
 
+GOOD_BUILD = """4. **Build.**
+   - The test needs more than the case's `Needs:`: stop on that case and ask per ask.md:
+     `Move down a level`, `Keep and update Needs:`, `Leave manual`. No `Needs:` line: build as before.
+5. **Gates.**
+"""
+
 
 def self_test() -> None:
     """Each check passes on a minimal good tree and fails when its rule is broken."""
@@ -177,6 +196,7 @@ def self_test() -> None:
             "shared/qa/README.md": GOOD_README,
             "shared/qa/TEMPLATE-flow.md": "- **Automated:** pending\n- **Needs:** none\n",
             "skills/qa-test-cases/SKILL.md": GOOD_STEP3,
+            "skills/qa-test-build/SKILL.md": GOOD_BUILD,
         }
         for loop, skill in LOOPS.items():
             files[f"skills/{loop}/SKILL.md"] = f"1. `{skill}` with the ticket.\n"
@@ -196,6 +216,7 @@ def self_test() -> None:
             qas_001: ("shared/qa/README.md", GOOD_README.replace("always automated", "automated")),
             qas_002: ("shared/qa/TEMPLATE-flow.md", "- **Automated:** pending\n"),
             qas_003: ("skills/qa-test-cases/SKILL.md", GOOD_STEP3.replace("manual (P3)", "manual")),
+            qas_006: ("skills/qa-test-build/SKILL.md", GOOD_BUILD.replace("Leave manual", "Skip")),
         }
         for check, (path, body) in breaks.items():
             good = (root / path).read_text()

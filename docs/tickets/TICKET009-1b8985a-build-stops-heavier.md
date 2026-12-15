@@ -1,7 +1,7 @@
 ---
 id: 1b8985a
 title: TICKET009 - skills: building stops when a test is heavier than planned
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:qa-test-cost, skills]
 created: 2026-12-14
 ---
@@ -15,3 +15,6 @@ Technical notes:
 - Depends on: TICKET008 (9adf644).
 
 ## Comments
+
+### 2026-12-15 claude
+Landed on main in the squash commit "skills: building stops when a test is heavier".

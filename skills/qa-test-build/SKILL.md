@@ -32,6 +32,13 @@ automated), for code that already exists.
    `floatman:docs-review` on it before building. Returns: command and framework per level.
 4. **Build.** Per case, in the level's guide's style. Single writer: write the tests yourself; never
    delegate edits.
+   - First weigh the cost: what must the test start (a service, a container, a browser, the full
+     app)? More than the case's `Needs:` says: stop on that case before writing it; the other
+     cases go on. Ask once for all such cases per ask.md: `Move down a level` (say what that
+     takes), `Keep and update Needs:`, `Leave manual`. Apply each answer to its case (level,
+     `Needs:`, or `Automated: manual (<why>)`). Moved down: run step 3 for the new level if it
+     was not set up, then build it there and report it under that level. A case with no
+     `Needs:` line (written before the rule): build as before.
    - Test name starts with the case ID: `<KEY>-012 <what it checks>`.
    - Steps and Expected of the case become the test's arrange, act and assert.
    - Run it. The code exists, so it should pass. Then check it can fail: change the expected value
