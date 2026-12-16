@@ -46,6 +46,11 @@ _Avoid_: hook wrapper, platform hook
 marker file and posts the **Terminal notice**. It knows no agent.
 _Avoid_: notice script, hook runner
 
+**Lite**:
+The project setting (`Flow: lite` in `AGENTS.md`) that makes `/flow` take a short path: a short plan,
+the build and a diff review. Without it a project runs the full flow.
+_Avoid_: lite mode, simple flow
+
 **Native install**:
 The install command a coding agent offers for itself: the Claude Code plugin, the Codex plugin, the
 OpenCode plugin. It installs and updates floatman as one unit.
