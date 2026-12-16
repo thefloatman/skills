@@ -61,11 +61,6 @@ The line on a test case naming what its automated test needs to run: `none`, `po
 `full stack + browser`. It shows the test's cost when the case is approved.
 _Avoid_: dependencies field, cost
 
-**Quick flow**:
-The `/floatman:quick-flow` route: one small request, a plan gate and a diff gate, then a commit on
-`main`. No ticket, no subagents.
-_Avoid_: lite flow, demo flow
-
 **Terminal notice**:
 The Inbox message saying the agent waits in the terminal for something the Inbox cannot answer,
 such as a permission prompt. Posted only while flow or a loop runs.

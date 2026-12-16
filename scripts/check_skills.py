@@ -89,24 +89,6 @@ def imp_014(root: Path) -> list[str]:
     return out
 
 
-def qfl_001(root: Path) -> list[str]:
-    """quick-flow: user-invoked, short, calls only implement and commit (TICKET014)."""
-    f = "skills/quick-flow/SKILL.md"
-    text = (root / f).read_text()
-    out = [f"{f} is not user-invoked"] if not re.search(
-        r"(?m)^disable-model-invocation: true$", text) else []
-    if len(text.split()) >= 400:
-        out.append(f"{f} has {len(text.split())} words (limit 400)")
-    out += [f"{f} does not name `{n}`" for n in ("implement", "floatman:commit") if f"`{n}`" not in text]
-    # a slash command it suggests (/floatman:flow) is fine; a skill it runs is not
-    out += [f"{f} runs `{m}`" for m in sorted(set(re.findall(r"(?<!/)floatman:(?!commit\b)[\w-]+", text)))]
-    if "**delegate-read**" in text:
-        out.append(f"{f} starts subagents (**delegate-read**)")
-    out += [f"{doc} does not list `quick-flow`" for doc in ("README.md", "CLAUDE.md")
-            if "`quick-flow" not in (root / doc).read_text()]
-    return out
-
-
 def missing(text: str, rules: dict[str, str], where: str) -> list[str]:
     flat = re.sub(r"\s*\n\s*", " ", text)  # prose rules may wrap; the table rule needs the lines
     return [f"{where} does not say {name}" for name, rx in rules.items()
@@ -302,7 +284,6 @@ CHECKS = {
     "IMP-012 implement asks before it switches branch": imp_012,
     "IMP-013 every floatman:commit call states its ask": imp_013,
     "IMP-014 no skill stages everything": imp_014,
-    "QFL-001 quick-flow is user-invoked, short and self-contained": qfl_001,
     "FLW-001 only flow reads the setting, and no line means full": flw_001,
     "FLW-002 the short path starts no subagent, writes no document and keeps both gates": flw_002,
     "FLW-009 init asks for full or lite and writes the line": flw_009,
@@ -366,8 +347,6 @@ GOOD_CLAUDE_HOOKS = '{"hooks": {"Notification": [{"hooks": [{"type": "command"}]
 GOOD_UPGRADE = ("1. **Find the install.** Codex plugin: ... OpenCode plugin: ...\n"
                 "2. Codex plugin: `codex plugin marketplace upgrade floatman`. "
                 "OpenCode plugin: `opencode plugin update floatman`.\n")
-GOOD_QUICK = ("---\nname: quick-flow\ndisable-model-invocation: true\n---\n"
-              "Too big: suggest `/floatman:flow <request>`. Run `implement`, then `floatman:commit`.\n")
 GOOD_FLOW = "`Flow: lite`: follow [lite.md](reference/lite.md). No line means `full`.\n"
 GOOD_LITE = ("Start no subagent. `pm-ticket-pick` or `pm-ticket-creation`. Edit no project file before "
              "the yes. No: a branch with changes or commits, keeps it.\nRun `implement`, never its commit. Code: test first.\n"
@@ -387,9 +366,8 @@ def self_test() -> None:
                                          "first `git switch -c x`.\n2. Run `floatman:commit` "
                                          "(it asks yes or no). Never `git add -A`.\n",
             "shared/harness.md": "| `implement` | Build, check, commit. |\n",
-            "README.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + GOOD_FLOW_DOC,
-            "CLAUDE.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + "\n",
-            "skills/quick-flow/SKILL.md": GOOD_QUICK,
+            "README.md": " ".join(f"`{n}`" for n in LISTED) + GOOD_FLOW_DOC,
+            "CLAUDE.md": " ".join(f"`{n}`" for n in LISTED) + "\n",
             "skills/flow/SKILL.md": GOOD_FLOW,
             "skills/flow/reference/lite.md": GOOD_LITE,
             "skills/pm-init-project/SKILL.md": GOOD_INIT,
@@ -438,7 +416,6 @@ def self_test() -> None:
             ins_004: ("skills/upgrade-floatman-skills/SKILL.md",
                       GOOD_UPGRADE.replace("opencode plugin update", "git pull")),
             hook_005: ("hooks/hooks.json", GOOD_CLAUDE_HOOKS.replace("Notification", "PermissionRequest")),
-            qfl_001: ("skills/quick-flow/SKILL.md", GOOD_QUICK.replace(": true", ": false")),
             flw_001: ("skills/loop-qa/SKILL.md", "1. `qa-implement`, unless `Flow: lite`.\n"),
             flw_002: ("skills/flow/reference/lite.md", GOOD_LITE + "Use **delegate-read**.\n"),
         }
@@ -464,14 +441,6 @@ def self_test() -> None:
                 (root / path).write_text(bad)
                 assert check(root), f"{check.__name__} must fail on: {bad}"
             (root / path).write_text(good)
-        for bad in (GOOD_QUICK + "word " * 400, GOOD_QUICK.replace("`implement`", "it"),
-                    GOOD_QUICK + "Run `floatman:eng-review`.\n", GOOD_QUICK + "Use **delegate-read**.\n"):
-            (root / "skills/quick-flow/SKILL.md").write_text(bad)
-            assert qfl_001(root), f"qfl_001 must fail on: {bad[-40:].strip()}"
-        (root / "skills/quick-flow/SKILL.md").write_text(GOOD_QUICK)
-        (root / "README.md").write_text("`fix`\n")
-        assert qfl_001(root) == ["README.md does not list `quick-flow`"], qfl_001(root)
-        (root / "README.md").write_text(" ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + GOOD_FLOW_DOC)
         (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX[:-1] + ', "agents": "./agents/"}')
         assert ins_001(root), "ins_001 must fail when the Codex manifest names agents"
         (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX.replace("codex-hooks", "hooks"))

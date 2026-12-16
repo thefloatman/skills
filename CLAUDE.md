@@ -80,7 +80,7 @@ into another skill's folder.
   `pm-ticket-research`, `pm-ticket-plan`, `eng-implement`, `eng-review`, `eng-ship`. Every step
   states its **Input** and **Leaves** contract, and the next step relies on it. When you change one
   step's output, check the steps that consume it.
-- **Users invoke thirteen skills directly:** `flow`, `idea`, `fix`, `quick-flow`,
+- **Users invoke twelve skills directly:** `flow`, `idea`, `fix`,
   `setup-floatman-skills`, `upgrade-floatman-skills`, `pm-init-project`, `pm-upgrade-project` and
   the five `loop-*` skills have `disable-model-invocation: true`. Claude cannot invoke them, so `flow` reads a loop's
   `SKILL.md` and follows it instead of calling it. The design, docs and QA loops ship their ticket

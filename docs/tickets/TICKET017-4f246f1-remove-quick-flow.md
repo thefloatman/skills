@@ -1,7 +1,7 @@
 ---
 id: 4f246f1
 title: TICKET017 - skills: remove /quick-flow
-status: open
+status: closed
 labels: [type:chore, subset:engineering, story:lite, skills]
 created: 2026-12-16
 ---
@@ -23,3 +23,6 @@ Technical notes:
 - Depends on c4955d6 (TICKET016)
 
 ## Comments
+
+### 2026-12-16 claude
+Landed on main in the squash commit "skills: remove /quick-flow".
