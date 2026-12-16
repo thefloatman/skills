@@ -29,12 +29,18 @@ Every question, stop and summary goes to the user per [ask.md](reference/ask.md)
 file ask.md names before the first message, so terminal prompts reach the thread too; the loops
 reuse it. Ticket operations (**bold**): [project files](reference/harness.md#project-files).
 
+**Full or lite:** read the `Flow:` line in the project's `AGENTS.md`. No line means `full`
+(no `AGENTS.md` too): skip the **Lite** lines below. `Flow: lite`: follow them; they send the work
+down the short path in [lite.md](reference/lite.md).
+
 ## Steps
 
 0. Run the [version check](reference/harness.md#version-check); it never blocks.
 1. **Resume.** A ticket branch whose ticket has `in-progress`, or uncommitted changes: ask per
    ask.md whether to resume that ticket (step 4 with its ID) or stop. Never start a second ticket.
    Stop: say what is open and to run `/floatman:flow` again when it is done.
+   **Lite:** resume in lite.md, with or without a ticket. The branch has commits ahead of `main`: its
+   loop started it, so step 4.
 2. **Read the request** from `$ARGUMENTS`:
    - A ticket ID (**show** finds it): step 4 with it.
    - Grill words ("grill me", "poke holes in"): `pm-grill` with the topic, then stop.
@@ -50,8 +56,13 @@ reuse it. Ticket operations (**bold**): [project files](reference/harness.md#pro
    - An idea, a feature or a product ("build X", "I want users to Y"): step 3.
    - Unclear between the last two: ask per ask.md, "One ticket" or "Spec and split (loop-pm)".
      Unclear between a broken thing and a change: ask "Quick fix (fix)" or "One ticket".
+   - **Lite:** a ticket ID, a small change or an idea: follow lite.md with it, then stop. A ticket
+     from `pm-ticket-recommend` too; rank the tickets yourself, no subagent. Unclear between a
+     small change and an idea: ask `Small change` or `One ticket`. The other requests: as above.
 3. **Plan the idea.** Follow loop-pm with the idea. It ends with the story's tickets and the one to
    start. Ask per ask.md before going on: `Start <ticket> (<subset>)`, `Stop`.
+   **Lite:** only for an idea whose user picked `Full flow for this idea`. It stays full to its
+   end: steps 4-6 as they are.
 4. **Run the ticket's loop.** Read its `subset:` (none: propose one, `type:test` → `qa`,
    `type:docs` → `docs`, else `engineering`; ask per ask.md, then **label-add** it). Follow that
    loop's `SKILL.md` with the ticket ID, up to its summary. Skip the loop's own "next ticket"
@@ -63,5 +74,7 @@ reuse it. Ticket operations (**bold**): [project files](reference/harness.md#pro
      `/floatman:flow <next ticket>`. End here.
    - `Continue here`: step 4 with the next ticket.
    - `Stop`: tell the user to run `/floatman:flow <next ticket>` when ready. End here.
+   - **Lite:** `Clear and continue` and `Stop` name `/floatman:loop-<subset> <next ticket>` instead
+     (`other`: `loop-engineering`), since flow would take the short path.
 6. **Done.** Summary: the story, its tickets with their commits on `main`, anything left open.
    Delete the marker.

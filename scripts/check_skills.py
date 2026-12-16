@@ -113,6 +113,40 @@ def missing(text: str, rules: dict[str, str], where: str) -> list[str]:
             if not (re.search(rx, text) or re.search(rx, flat))]
 
 
+def flw_001(root: Path) -> list[str]:
+    """Only flow reads the Flow: setting; no line means full (TICKET015)."""
+    out = missing((root / "skills/flow/SKILL.md").read_text(), {
+        "`Flow: lite`": r"`Flow: lite`",
+        "that no line means full": r"(?i)no line[^.]*`full`",
+        "where the short path is": r"\(reference/lite\.md\)"}, "skills/flow/SKILL.md")
+    full = [*sorted((root / "skills").glob("loop-*")), root / "skills/fix", root / "skills/idea"]
+    return out + [f"skills/{d.name}/SKILL.md reads `Flow: lite`" for d in full
+                  if "Flow: lite" in (d / "SKILL.md").read_text()]
+
+
+# skills that start subagents or write the documents lite leaves out
+NOT_LITE = re.compile(r"\b(?:(?:loop|eng|qa|docs|design)-[a-z][\w-]*"
+                      r"|pm-(?:grill|spec|implement|ticket-(?:recommend|research|plan|split)))\b")
+
+
+def flw_002(root: Path) -> list[str]:
+    """The short path: no subagent, no document, both gates, push asked (TICKET015)."""
+    f = "skills/flow/reference/lite.md"
+    text = (root / f).read_text()
+    out = [f"{f} names `{m}`" for m in sorted(set(NOT_LITE.findall(text)))]
+    if "**delegate-read**" in text:
+        out.append(f"{f} starts subagents (**delegate-read**)")
+    rules = {f"`{n}`": rf"`{n}`" for n in ("pm-ticket-creation", "pm-ticket-pick", "implement",
+                                          "floatman:commit", "Approve", "Change", "Drop")}
+    rules |= {"that it starts no subagent": r"(?i)start no subagent",
+              "that the plan comes before any edit": r"(?i)edit no project file before the yes",
+              "the test-first rule": r"(?i)test first",
+              "that it stops before implement's commit": r"(?i)never its commit",
+              "that a branch with work is never deleted": r"(?i)a branch with changes or commits, keeps",
+              "that push is asked": r"(?i)\*\*Push\.\*\*[^.]*\bask\b"}
+    return out + missing(text, rules, f)
+
+
 # QDR003: the test pyramid and what priority decides
 PYRAMID = {
     "the pyramid table": r"(?im)^\|\s*unit\b.*\n\|\s*integration\b.*\n\|\s*(e2e|end-to-end)\b",
@@ -240,6 +274,8 @@ CHECKS = {
     "IMP-013 every floatman:commit call states its ask": imp_013,
     "IMP-014 no skill stages everything": imp_014,
     "QFL-001 quick-flow is user-invoked, short and self-contained": qfl_001,
+    "FLW-001 only flow reads the setting, and no line means full": flw_001,
+    "FLW-002 the short path starts no subagent, writes no document and keeps both gates": flw_002,
     "QAS-001 the QA README states the test pyramid and priority rules": qas_001,
     "QAS-002 the flow template has a Needs line": qas_002,
     "QAS-003 qa-test-cases writes cases by priority, level and Needs": qas_003,
@@ -300,6 +336,10 @@ GOOD_UPGRADE = ("1. **Find the install.** Codex plugin: ... OpenCode plugin: ...
                 "OpenCode plugin: `opencode plugin update floatman`.\n")
 GOOD_QUICK = ("---\nname: quick-flow\ndisable-model-invocation: true\n---\n"
               "Too big: suggest `/floatman:flow <request>`. Run `implement`, then `floatman:commit`.\n")
+GOOD_FLOW = "`Flow: lite`: follow [lite.md](reference/lite.md). No line means `full`.\n"
+GOOD_LITE = ("Start no subagent. `pm-ticket-pick` or `pm-ticket-creation`. Edit no project file before "
+             "the yes. No: a branch with changes or commits, keeps it.\nRun `implement`, never its commit. Code: test first.\n"
+             "Ask `Approve`, `Change`, `Drop`. Yes: run `floatman:commit`.\n**Push.** Show it and ask.\n")
 
 
 def self_test() -> None:
@@ -314,6 +354,10 @@ def self_test() -> None:
             "README.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + "\n",
             "CLAUDE.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + "\n",
             "skills/quick-flow/SKILL.md": GOOD_QUICK,
+            "skills/flow/SKILL.md": GOOD_FLOW,
+            "skills/flow/reference/lite.md": GOOD_LITE,
+            "skills/fix/SKILL.md": "fix\n",
+            "skills/idea/SKILL.md": "idea\n",
             "shared/qa/README.md": GOOD_README,
             "shared/qa/TEMPLATE-flow.md": "- **Automated:** pending\n- **Needs:** none\n",
             "skills/qa-test-cases/SKILL.md": GOOD_STEP3,
@@ -356,7 +400,23 @@ def self_test() -> None:
                       GOOD_UPGRADE.replace("opencode plugin update", "git pull")),
             hook_005: ("hooks/hooks.json", GOOD_CLAUDE_HOOKS.replace("Notification", "PermissionRequest")),
             qfl_001: ("skills/quick-flow/SKILL.md", GOOD_QUICK.replace(": true", ": false")),
+            flw_001: ("skills/loop-qa/SKILL.md", "1. `qa-implement`, unless `Flow: lite`.\n"),
+            flw_002: ("skills/flow/reference/lite.md", GOOD_LITE + "Use **delegate-read**.\n"),
         }
+        for check, path, good, bads in (
+                (flw_001, "skills/flow/SKILL.md", GOOD_FLOW,
+                 [GOOD_FLOW.replace(w, "x") for w in ("`Flow: lite`", "No line", "reference/lite.md")]),
+                (flw_002, "skills/flow/reference/lite.md", GOOD_LITE,
+                 [GOOD_LITE + f"Run `{n}`.\n" for n in ("loop-pm", "eng-review", "pm-ticket-plan",
+                                                        "pm-ticket-recommend")]
+                 + [GOOD_LITE.replace(w, "x") for w in (
+                     "Start no subagent", "before the yes", "never its commit", "test first",
+                     "`pm-ticket-creation`", "`pm-ticket-pick`", "`implement`", "`floatman:commit`",
+                     "`Approve`", "`Change`", "`Drop`", "keeps it", "and ask.")])):
+            for bad in bads:
+                (root / path).write_text(bad)
+                assert check(root), f"{check.__name__} must fail on: {bad}"
+            (root / path).write_text(good)
         for bad in (GOOD_QUICK + "word " * 400, GOOD_QUICK.replace("`implement`", "it"),
                     GOOD_QUICK + "Run `floatman:eng-review`.\n", GOOD_QUICK + "Use **delegate-read**.\n"):
             (root / "skills/quick-flow/SKILL.md").write_text(bad)

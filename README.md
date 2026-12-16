@@ -115,6 +115,9 @@ goes to `fix`: fixed at the root cause with one review from you at the end. Ever
 carries one `subset:` label (`engineering`, `design`, `docs`, `qa`, `other`), set when it is created,
 so a ticket ID goes straight to the right subset.
 
+`Flow: lite` in the project's `AGENTS.md` makes `flow` shorter: you approve a short plan, then the
+diff, and it lands on main. No subagents, specs or AI review.
+
 ## Requirements
 
 floatman works with just an agent and git. Each extra tool makes a step nicer or cheaper; without

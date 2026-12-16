@@ -1,7 +1,7 @@
 ---
 id: 4254641
 title: TICKET015 - skills: /flow takes the short path in a lite project
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:lite, skills]
 created: 2026-12-16
 ---
@@ -32,3 +32,6 @@ Technical notes:
 - Related: 6f1babf (TICKET014)
 
 ## Comments
+
+### 2026-12-16 claude
+Landed on main in the squash commit "skills: /flow takes a short path in lite".
