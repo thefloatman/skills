@@ -54,6 +54,11 @@ Code stays where it is. This skill never moves, creates or restructures code fol
      - `.floatman/`: one hidden folder.
      Default: an existing `Floatman folder:` line, else `floatman/` when step 2 found a clash,
      else `Repo root`. Put the default first and say why.
+   - Flow, how much `/floatman:flow` does for each request, options in this order:
+     - `Full`: spec, tickets, research, an approved plan, AI review.
+     - `Lite`: you approve a short plan, then the diff; no subagents, specs or AI review.
+     Default: an existing `Flow:` line, else `Full`. Both create the same files;
+     `/floatman:pm-upgrade-project` switches it later.
    - Components: labels for tickets and test hooks, not folders. Default: `$ARGUMENTS`, else the
      code folders found, else `backend, cli, frontend`.
    - Initial `story:` labels (epics). Free text through "Other".
@@ -66,7 +71,7 @@ Code stays where it is. This skill never moves, creates or restructures code fol
    - Store AI session transcripts as git notes (trimmed, no PII; the `## AI Session Logs`
      section of the template)? Yes: keep that section in step 4 and run
      `git config notes.rewriteRef refs/notes/ai-logs`. No: leave the section out.
-   - Returns: `<fm>`, components, stories, platform, UI yes/no, git notes yes/no.
+   - Returns: `<fm>`, flow, components, stories, platform, UI yes/no, git notes yes/no.
 4. **Scaffold.** Never overwrite an existing file. Copy from `templates/`, each path under `<fm>`:
    - `docs/DR/TEMPLATE.md`, `docs/specs/TEMPLATE-product.md`, `docs/specs/TEMPLATE-tech.md`,
      `docs/qa/README.md`, `docs/qa/TEMPLATE-flow.md`, `docs/GLOSSARY.md`.
@@ -74,11 +79,14 @@ Code stays where it is. This skill never moves, creates or restructures code fol
      Skip it when the project has a UI (step 8 writes it).
    - `.gitignore`: append `<fm>.logs/` if missing. Sessions create the folder.
    - Root `AGENTS.md` from `templates/AGENTS.md`, placeholders filled (`{{project}}`, `{{fm}}`,
-     `{{fm_dir}}`, `{{version}}`, `{{components}}`, `{{stories}}`; `{{ticket_platform_block}}` in step 5, `{{design_tool_block}}` in step 8).
+     `{{fm_dir}}`, `{{version}}`, `{{flow}}`, `{{components}}`, `{{stories}}`; `{{ticket_platform_block}}` in step 5, `{{design_tool_block}}` in step 8).
      `{{fm}}` is `<fm>`; `{{fm_dir}}` is `.`, `floatman` or `.floatman`.
      `{{version}}` is `version` from `../../.claude-plugin/plugin.json`, else `unknown`.
+     `{{flow}}` is `full` or `lite`.
      Fill the component table: one row per component, its folder (`.` for root code, `TBD` when
-     none yet) and test command. Root `AGENTS.md` exists: add the missing sections only, then show the diff.
+     none yet) and test command. Root `AGENTS.md` exists: add the missing sections only, and
+     set its `Flow:` line to the choice (none: add it under `Floatman version:`, else
+     `Floatman folder:`, else first in `## Repo Layout`), then show the diff.
      Fill the `## Quality Assurance` table: per level, the command and framework found in the repo
      (test scripts, `playwright.config.*`, `cypress.config.*`, test folders), `TBD` when none.
    - `.pre-commit-config.yaml`: only if missing, from `templates/pre-commit-config.yaml`.
@@ -107,6 +115,6 @@ Code stays where it is. This skill never moves, creates or restructures code fol
    - Run `floatman:commit` (it asks yes or no).
    - git-bug: ticket data is pushed separately: `scripts/gb push <remote>`.
 
-End with: mode (new/existing), floatman folder, components, files created, moved paths (if any),
+End with: mode (new/existing), floatman folder, flow, components, files created, moved paths (if any),
 ticket platform and its settings (git-bug identity IDs, Jira site and project, Trello board), design
 tool and mode, and anything skipped.

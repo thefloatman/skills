@@ -147,6 +147,35 @@ def flw_002(root: Path) -> list[str]:
     return out + missing(text, rules, f)
 
 
+def flw_009(root: Path) -> list[str]:
+    """Init asks for full or lite and writes the line flow reads (TICKET016)."""
+    d = "skills/pm-init-project"
+    return (missing((root / d / "templates/AGENTS.md").read_text(),
+                    {"`Flow: {{flow}}`": r"(?m)^Flow: \{\{flow\}\}$"}, f"{d}/templates/AGENTS.md")
+            + missing((root / d / "SKILL.md").read_text(),
+                      {"`Full`": r"`Full`", "`Lite`": r"`Lite`", "how `{{flow}}` is filled": r"`\{\{flow\}\}`"},
+                      f"{d}/SKILL.md"))
+
+
+def flw_010(root: Path) -> list[str]:
+    """Upgrade reports a missing Flow: line, shows the setting and can switch it (TICKET016)."""
+    f = "skills/pm-upgrade-project/SKILL.md"
+    return missing((root / f).read_text(), {
+        "that no `Flow:` line is missing": r"\*\*Flow:\*\*[^.]*no line[^.]*`missing`",
+        "the current setting with `Full` / `Lite`": r"(?i)flow `<current>`[^.]*`Full` / `Lite`",
+        "that a missing line is a fix on any pick": r"(?i)missing or `drift` line is a fix"}, f)
+
+
+def flw_011(root: Path) -> list[str]:
+    """The README explains full, lite and the switch, with no saving nobody measured (TICKET016)."""
+    paras = [p for p in (root / "README.md").read_text().split("\n\n")
+             if all(w in p for w in ("`Flow: full`", "`Flow: lite`", "`pm-upgrade-project`"))]
+    if not paras:
+        return ["README.md has no paragraph with `Flow: full`, `Flow: lite` and `pm-upgrade-project`"]
+    return [f"README.md claims a saving: {m[0]}" for p in paras
+            for m in re.finditer(r"(?i)\d[\d.,]*\s*(?:%|percent|k?\s*tokens|x\b|times\b)|\b(?:cheaper|saves?|(?:fewer|less) tokens)\b", p)]
+
+
 # QDR003: the test pyramid and what priority decides
 PYRAMID = {
     "the pyramid table": r"(?im)^\|\s*unit\b.*\n\|\s*integration\b.*\n\|\s*(e2e|end-to-end)\b",
@@ -276,6 +305,9 @@ CHECKS = {
     "QFL-001 quick-flow is user-invoked, short and self-contained": qfl_001,
     "FLW-001 only flow reads the setting, and no line means full": flw_001,
     "FLW-002 the short path starts no subagent, writes no document and keeps both gates": flw_002,
+    "FLW-009 init asks for full or lite and writes the line": flw_009,
+    "FLW-010 upgrade reports a missing line and can switch the setting": flw_010,
+    "FLW-011 the README explains full, lite and how to switch": flw_011,
     "QAS-001 the QA README states the test pyramid and priority rules": qas_001,
     "QAS-002 the flow template has a Needs line": qas_002,
     "QAS-003 qa-test-cases writes cases by priority, level and Needs": qas_003,
@@ -340,6 +372,10 @@ GOOD_FLOW = "`Flow: lite`: follow [lite.md](reference/lite.md). No line means `f
 GOOD_LITE = ("Start no subagent. `pm-ticket-pick` or `pm-ticket-creation`. Edit no project file before "
              "the yes. No: a branch with changes or commits, keeps it.\nRun `implement`, never its commit. Code: test first.\n"
              "Ask `Approve`, `Change`, `Drop`. Yes: run `floatman:commit`.\n**Push.** Show it and ask.\n")
+GOOD_INIT = "Ask `Full` or `Lite`; fill `{{flow}}`.\n"
+GOOD_FLOW_LINE = "Flow: {{flow}}\n"
+GOOD_SWITCH = "- **Flow:** no line is `missing`.\n- Flow `<current>`: `Full` / `Lite`. A missing or `drift` line is a fix.\n"
+GOOD_FLOW_DOC = "\n\n`Flow: full` or `Flow: lite`; switch with `pm-upgrade-project`.\n\n"
 
 
 def self_test() -> None:
@@ -351,11 +387,14 @@ def self_test() -> None:
                                          "first `git switch -c x`.\n2. Run `floatman:commit` "
                                          "(it asks yes or no). Never `git add -A`.\n",
             "shared/harness.md": "| `implement` | Build, check, commit. |\n",
-            "README.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + "\n",
+            "README.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + GOOD_FLOW_DOC,
             "CLAUDE.md": " ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + "\n",
             "skills/quick-flow/SKILL.md": GOOD_QUICK,
             "skills/flow/SKILL.md": GOOD_FLOW,
             "skills/flow/reference/lite.md": GOOD_LITE,
+            "skills/pm-init-project/SKILL.md": GOOD_INIT,
+            "skills/pm-init-project/templates/AGENTS.md": GOOD_FLOW_LINE,
+            "skills/pm-upgrade-project/SKILL.md": GOOD_SWITCH,
             "skills/fix/SKILL.md": "fix\n",
             "skills/idea/SKILL.md": "idea\n",
             "shared/qa/README.md": GOOD_README,
@@ -412,7 +451,15 @@ def self_test() -> None:
                  + [GOOD_LITE.replace(w, "x") for w in (
                      "Start no subagent", "before the yes", "never its commit", "test first",
                      "`pm-ticket-creation`", "`pm-ticket-pick`", "`implement`", "`floatman:commit`",
-                     "`Approve`", "`Change`", "`Drop`", "keeps it", "and ask.")])):
+                     "`Approve`", "`Change`", "`Drop`", "keeps it", "and ask.")]),
+                (flw_009, "skills/pm-init-project/SKILL.md", GOOD_INIT,
+                 [GOOD_INIT.replace(w, "x") for w in ("`Full`", "`Lite`", "`{{flow}}`")]),
+                (flw_009, "skills/pm-init-project/templates/AGENTS.md", GOOD_FLOW_LINE, ["Flow: lite\n"]),
+                (flw_010, "skills/pm-upgrade-project/SKILL.md", GOOD_SWITCH,
+                 [GOOD_SWITCH.replace(w, "x") for w in ("no line", "`<current>`", "`Lite`", "is a fix")]),
+                (flw_011, "README.md", (root / "README.md").read_text(),
+                 ["`Flow: lite` only\n"] + [GOOD_FLOW_DOC.replace("; switch", f", {n}; switch") for n in (
+                     "40% cheaper", "20k tokens less", "3x less", "cheaper", "saves tokens", "fewer tokens")])):
             for bad in bads:
                 (root / path).write_text(bad)
                 assert check(root), f"{check.__name__} must fail on: {bad}"
@@ -424,7 +471,7 @@ def self_test() -> None:
         (root / "skills/quick-flow/SKILL.md").write_text(GOOD_QUICK)
         (root / "README.md").write_text("`fix`\n")
         assert qfl_001(root) == ["README.md does not list `quick-flow`"], qfl_001(root)
-        (root / "README.md").write_text(" ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + "\n")
+        (root / "README.md").write_text(" ".join(f"`{n}`" for n in LISTED + ["quick-flow"]) + GOOD_FLOW_DOC)
         (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX[:-1] + ', "agents": "./agents/"}')
         assert ins_001(root), "ins_001 must fail when the Codex manifest names agents"
         (root / ".codex-plugin/plugin.json").write_text(GOOD_CODEX.replace("codex-hooks", "hooks"))

@@ -1,7 +1,7 @@
 ---
 id: c4955d6
 title: TICKET016 - skills: choose full or lite in init and upgrade
-status: open
+status: closed
 labels: [type:feature, subset:engineering, story:lite, skills]
 created: 2026-12-16
 ---
@@ -25,3 +25,6 @@ Technical notes:
 - Depends on 4254641 (TICKET015), so the choice works from the day it is offered.
 
 ## Comments
+
+### 2026-12-16 claude
+Landed on main in the squash commit "skills: init and upgrade ask full or lite".

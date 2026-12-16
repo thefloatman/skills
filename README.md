@@ -101,9 +101,10 @@ you say yes to.
 
 ### 3. Run floatman `pm-init-project`
 
-Once per repo. It asks where floatman keeps its docs, your components and stories, where tickets
-live (Markdown, git-bug, Jira, Trello) and, for a UI, how screens are designed (code, Markdown,
-HTML, or a design tool through MCP). Change any of it later with floatman `pm-upgrade-project`.
+Once per repo. It asks where floatman keeps its docs, whether `flow` runs in full or lite, your
+components and stories, where tickets live (Markdown, git-bug, Jira, Trello) and, for a UI, how
+screens are designed (code, Markdown, HTML, or a design tool through MCP). Change any of it later
+with floatman `pm-upgrade-project`.
 
 ### 4. Run floatman `flow`
 
@@ -115,8 +116,11 @@ goes to `fix`: fixed at the root cause with one review from you at the end. Ever
 carries one `subset:` label (`engineering`, `design`, `docs`, `qa`, `other`), set when it is created,
 so a ticket ID goes straight to the right subset.
 
-`Flow: lite` in the project's `AGENTS.md` makes `flow` shorter: you approve a short plan, then the
-diff, and it lands on main. No subagents, specs or AI review.
+The `Flow:` line in the project's `AGENTS.md` sets how much `flow` does. `Flow: full` (also when
+there is no line) is everything above. `Flow: lite` is shorter: you approve a short plan, then the
+diff, and it lands on main, with no subagents, specs or AI review. `pm-init-project` asks which one
+you want; to switch later, run floatman `pm-upgrade-project` or edit the line. Both use the same
+files, so switching moves nothing.
 
 ## Requirements
 

@@ -1,6 +1,6 @@
 ---
 name: pm-upgrade-project
-description: Bring a repo already using floatman up to the latest flow - check its setup from pm-init-project against the current templates (floatman folder, docs/ and design/ templates, .logs/, AGENTS.md sections, components, stories, ticket platform, design tool, AI session logs, pre-commit, test repository) - ask the user to confirm what only they know (including the ticket platform and design tool), then fix the parts they pick. Use when the user asks for floatman pm-upgrade-project.
+description: Bring a repo already using floatman up to the latest flow - check its setup from pm-init-project against the current templates (floatman folder, full or lite flow, docs/ and design/ templates, .logs/, AGENTS.md sections, components, stories, ticket platform, design tool, AI session logs, pre-commit, test repository) - ask the user to confirm what only they know (including the ticket platform and design tool), then fix the parts they pick. Use when the user asks for floatman pm-upgrade-project.
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,7 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
 
 1. **Preflight.**
    - No root `AGENTS.md`: stop. Tell the user to run `/floatman:pm-init-project`.
-   - Read `AGENTS.md`: `Floatman folder:` (`<fm>`, none: `.`), components table, stories,
+   - Read `AGENTS.md`: `Floatman folder:` (`<fm>`, none: `.`), `Flow:`, components table, stories,
      `Ticket platform:`, `Design tool:` (and `Design mode:`), `## AI Session Logs` present or not.
    - Returns: the setup as `AGENTS.md` describes it.
 2. **Check.** Run each check, mark it `ok`, `missing` or `drift` with one line of evidence
@@ -39,6 +39,8 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    - **AGENTS.md:** every `##` section of `templates/AGENTS.md` is present; no `{{...}}` left; no
      `codebase/` paths or other paths that no longer exist (`git ls-files` / `test -e`).
      `Floatman version:` matches the plugin's ([harness.md, Version check](reference/harness.md#version-check)).
+   - **Flow:** the `Flow:` line says `full` or `lite`: `ok`; no line (it counts as `full`): `missing`;
+     another value: `drift`.
    - **Components:** each table row's folder exists; its test command is filled (`TBD` is drift).
      Code folders with a build manifest that no row names: list them.
    - **Stories:** `story:` labels on open tickets (**list-open**) that `AGENTS.md` does not list,
@@ -79,6 +81,9 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    [ask.md](reference/ask.md):
    - Floatman folder `<fm>`: still where you want it? `Yes` / `Change` (then repo root,
      `floatman/`, `.floatman/`).
+   - Flow `<current>` (no line: say it is missing and counts as full): `Full` / `Lite`, with the
+     one-line descriptions of pm-init-project step 3. Picking the current one keeps it;
+     a missing or `drift` line is a fix for step 4 whatever the pick, `Full` included.
    - Components (show the table): still right? `Yes` / `Edit` (open answer).
    - Stories (show the list and the step-2 gaps): still right? `Yes` / `Edit` (open answer).
    - Ticket platform `<platform>`: still right? `Yes` / `Change` (then the menu in
@@ -105,6 +110,9 @@ Checks are read-only. Nothing changes before the user picks the fixes in step 4.
    - Floatman folder change: pm-init-project step 6 (`git mv`, then path edits; asks "Apply").
    - Design tool set, changed or UI turned on: invoke `floatman:design-init` (it asks for the tool,
      runs its **setup** and rewrites the AGENTS.md block). UI turned off: `Design tool: none`.
+   - Flow: set the `Flow:` line in `AGENTS.md` to `full` or `lite`; none: add it under
+     `Floatman version:` (no such line: under `Floatman folder:`, else first in `## Repo Layout`).
+     Nothing else changes.
    - Components, stories, AI session logs: edit `AGENTS.md` and `.pre-commit-config.yaml`; git
      notes on: `git config notes.rewriteRef refs/notes/ai-logs`.
    - Subsets: propose one `subset:` per ticket (`type:test` → `qa`, `type:docs` → `docs`, else

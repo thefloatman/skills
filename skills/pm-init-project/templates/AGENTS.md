@@ -4,6 +4,7 @@
 
 Floatman folder: {{fm_dir}}
 Floatman version: {{version}}
+Flow: {{flow}}
 
 ```
 AGENTS.md                    this file: workflow rules

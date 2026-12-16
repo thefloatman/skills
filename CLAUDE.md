@@ -74,7 +74,9 @@ into another skill's folder.
 - **Ticket workflow:** `flow` picks the subset, routes a request to `pm-ticket-creation`,
   `pm-ticket-recommend` or a ticket ID, then follows `loop-engineering` (or runs `design-ticket`,
   the docs skills, or follows `loop-qa`). `Flow: lite` in the target repo's `AGENTS.md` sends it down
-  `flow/reference/lite.md` instead (only `flow` reads that line; none means `full`). The loop runs these steps in order: `pm-ticket-pick`,
+  `flow/reference/lite.md` instead (only `flow` acts on that line; none means
+  `full`; `pm-init-project` writes it, `pm-upgrade-project` switches it). The loop runs these steps
+  in order: `pm-ticket-pick`,
   `pm-ticket-research`, `pm-ticket-plan`, `eng-implement`, `eng-review`, `eng-ship`. Every step
   states its **Input** and **Leaves** contract, and the next step relies on it. When you change one
   step's output, check the steps that consume it.
