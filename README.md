@@ -20,17 +20,17 @@ changes it). Only the `eng-reviewer` subagent is Claude Code only.
 **Claude Code** (plugin; update it from the `/plugin` menu):
 
 ```
-claude plugin marketplace add thefloatman/floatman-skills
+claude plugin marketplace add thefloatman/skills
 claude plugin install floatman@floatman
 ```
 
-Or inside a session: `/plugin marketplace add thefloatman/floatman-skills`, then
+Or inside a session: `/plugin marketplace add thefloatman/skills`, then
 `/plugin install floatman@floatman`. Skills are invoked as `/floatman:<name>`.
 
 **Codex** (plugin; update with `codex plugin marketplace upgrade floatman`):
 
 ```
-codex plugin marketplace add thefloatman/floatman-skills
+codex plugin marketplace add thefloatman/skills
 ```
 
 Then enable `floatman` in `/plugins`. Skills are invoked as `$<name>`.
@@ -38,14 +38,14 @@ Then enable `floatman` in `/plugins`. Skills are invoked as `$<name>`.
 **OpenCode** (plugin; updates itself, or run `opencode plugin update floatman`):
 
 ```
-opencode plugin add github:thefloatman/floatman-skills
+opencode plugin add github:thefloatman/skills
 ```
 
 Or, without the plugin, clone the repo and add its `skills/` folder to
 `~/.config/opencode/opencode.json` (update with `git pull`):
 
 ```
-git clone https://github.com/thefloatman/floatman-skills ~/floatman-skills
+git clone https://github.com/thefloatman/skills ~/floatman-skills
 ```
 
 ```jsonc
@@ -57,7 +57,7 @@ git clone https://github.com/thefloatman/floatman-skills ~/floatman-skills
 **Any agent** (OpenCode, Codex, Pi, Cursor, ...; copies editable files, updated by hand):
 
 ```
-npx skills@latest add thefloatman/floatman-skills --skill '*' -a <agent>   # omit -a to choose
+npx skills@latest add thefloatman/skills --skill '*' -a <agent>   # omit -a to choose
 ```
 
 Update with `npx skills@latest update`. Every skill runs there too, with chat fallbacks where the
@@ -67,12 +67,12 @@ agent lacks a tool: see [Best setup vs minimal setup](#best-setup-vs-minimal-set
 and a skill it calls that is not installed falls back to a plain step or tells you what to install.
 
 ```
-npx skills@latest add thefloatman/floatman-skills --skill commit                          # one skill
-npx skills@latest add thefloatman/floatman-skills --skill 'pm-*' --skill loop-pm          # one role
-npx skills@latest add thefloatman/floatman-skills --skill 'design-*' --skill loop-design
-npx skills@latest add thefloatman/floatman-skills --skill 'eng-*' --skill loop-engineering
-npx skills@latest add thefloatman/floatman-skills --skill 'qa-*' --skill loop-qa
-npx skills@latest add thefloatman/floatman-skills --skill 'docs-*' --skill loop-docs
+npx skills@latest add thefloatman/skills --skill commit                          # one skill
+npx skills@latest add thefloatman/skills --skill 'pm-*' --skill loop-pm          # one role
+npx skills@latest add thefloatman/skills --skill 'design-*' --skill loop-design
+npx skills@latest add thefloatman/skills --skill 'eng-*' --skill loop-engineering
+npx skills@latest add thefloatman/skills --skill 'qa-*' --skill loop-qa
+npx skills@latest add thefloatman/skills --skill 'docs-*' --skill loop-docs
 ```
 
 Ticket skills read the project's ticket files, so run `pm-init-project` (role `pm-*`) once per repo
@@ -178,7 +178,7 @@ cost, cheapest first; change your pick later with `pm-upgrade-project`.
 
 External trackers and design tools may not be 100% compatible with the floatman flow, especially
 with custom workflows or other MCP servers. If something does not fit, open an
-[issue](https://github.com/thefloatman/floatman-skills/issues), or write your own adapter and point
+[issue](https://github.com/thefloatman/skills/issues), or write your own adapter and point
 `AGENTS.md` at it (`Ticket adapter: <path>`, `Design driver: <path>`).
 
 ## Workflow

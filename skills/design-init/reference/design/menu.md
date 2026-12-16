@@ -37,6 +37,6 @@ D picked: ask which tool, then the mode.
 - A cloud tool (Figma, hosted Penpot): say the designs live in that service's cloud before the user confirms.
 - Always say, with option D: "External tools may not be 100% compatible with the floatman flow,
   especially with custom tooling or MCP servers other than the ones named here. If something does
-  not fit, raise an issue at https://github.com/thefloatman/floatman-skills/issues, or write your
+  not fit, raise an issue at https://github.com/thefloatman/skills/issues, or write your
   own driver (start from the plugin's `shared/design/mcp.md`, keep it in
   the repo and set `Design driver: <path>` in `AGENTS.md`)."

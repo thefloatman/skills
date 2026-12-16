@@ -10,7 +10,7 @@ disable-model-invocation: true
 Request (optional): `$ARGUMENTS`
 
 Routes the request to the floatman loops and runs them one after another. Each skill's own rules
-apply. flow needs every floatman skill installed (`npx skills add thefloatman/floatman-skills
+apply. flow needs every floatman skill installed (`npx skills add thefloatman/skills
 --skill '*'`, or the Claude Code plugin): the loops are user-invoked skills, so flow reads their
 `SKILL.md` next to its own folder and follows it.
 

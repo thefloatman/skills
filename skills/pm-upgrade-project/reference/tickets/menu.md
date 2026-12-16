@@ -25,6 +25,6 @@ Name the cost and what each needs; never mark one as recommended. The user picks
 
 With options C and D, always say: "External trackers may not be 100% compatible with the floatman
 flow, especially with custom workflows, fields or MCP servers other than the ones named here. If
-something does not fit, raise an issue at https://github.com/thefloatman/floatman-skills/issues,
+something does not fit, raise an issue at https://github.com/thefloatman/skills/issues,
 or write your own adapter (start from the plugin's `shared/tickets/jira.md`, keep it
 in the repo and set `Ticket adapter: <path>` in `AGENTS.md`)."

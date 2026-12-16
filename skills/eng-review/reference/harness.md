@@ -74,7 +74,7 @@ Ticket and design files live in the project, so every skill reads the same ones:
 
 Each floatman skill installs on its own, so a skill a step names may be missing. Use its fallback
 below and say in one line that you did; no fallback: tell the user to install it and stop at that
-step. Install one: `npx skills add thefloatman/floatman-skills --skill <name>`; all of them:
+step. Install one: `npx skills add thefloatman/skills --skill <name>`; all of them:
 `--skill '*'` (the Claude Code plugin always has all of them).
 
 | Missing skill | Fallback |

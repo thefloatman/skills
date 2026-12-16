@@ -1,7 +1,7 @@
 ---
 id: dc9eb83
 title: TICKET018 - skills: Use the new repo address thefloatman/skills
-status: open
+status: closed
 labels: [type:chore, subset:engineering, story:native-install, skills]
 created: 2026-12-16
 ---
@@ -23,3 +23,6 @@ Technical notes:
 - The plugin name `floatman`, the marketplace name and all skill names stay.
 
 ## Comments
+
+### 2026-12-16 claude
+Landed on main in the squash commit "skills: use the new repo address".

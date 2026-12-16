@@ -45,7 +45,7 @@ python3 evals/run.py --self-test         # free, in pre-commit
 
 ## Each skill installs alone
 
-`npx skills add thefloatman/floatman-skills@<skill>` copies one skill folder, so a skill never links
+`npx skills add thefloatman/skills@<skill>` copies one skill folder, so a skill never links
 into another skill's folder.
 
 - **Behaviour files** live in `shared/` (`ask.md`, `harness.md`, `grilling.md`, `GLOSSARY.md`,
